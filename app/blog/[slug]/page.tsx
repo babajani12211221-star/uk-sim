@@ -104,7 +104,7 @@ export default function BlogPostDetail({
   };
 
   // Related Articles
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  const relatedPosts = posts.filter((p) => p.slug !== post.slug);
 
   // Article JSON-LD Schema
   const articleSchema = {

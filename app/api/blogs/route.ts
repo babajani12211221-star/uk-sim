@@ -107,3 +107,52 @@ export async function POST(request: Request) {
     );
   }
 }
+
+// DELETE blog article by id or slug
+export async function DELETE(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+    const slug = searchParams.get("slug");
+
+    if (!id && !slug) {
+      return NextResponse.json(
+        { success: false, error: "ID or Slug is required for deletion." },
+        { status: 400 }
+      );
+    }
+
+    let blogs = readBlogs();
+    const initialLength = blogs.length;
+
+    blogs = blogs.filter((b: any) => {
+      if (id && b.id === id) return false;
+      if (slug && b.slug === slug) return false;
+      return true;
+    });
+
+    if (blogs.length === initialLength) {
+      return NextResponse.json(
+        { success: false, error: "Blog post not found." },
+        { status: 404 }
+      );
+    }
+
+    const saved = writeBlogs(blogs);
+    if (!saved) {
+      return NextResponse.json(
+        { success: false, error: "Failed to delete blog from disk." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ success: true, message: "Blog post deleted successfully." });
+  } catch (error: any) {
+    console.error("API /api/blogs DELETE error:", error);
+    return NextResponse.json(
+      { success: false, error: error.message || "Server error" },
+      { status: 500 }
+    );
+  }
+}
+

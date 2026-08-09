@@ -705,6 +705,71 @@ function AdminOrdersDashboardContent() {
     fetchAdminBlogs();
   }, []);
 
+  const handleDeleteBlog = async (id: string, title?: string) => {
+    setConfirmModal({
+      isOpen: true,
+      title: "Delete Blog Article",
+      message: `Are you sure you want to permanently delete "${title || "this article"}"? This action cannot be undone.`,
+      type: "danger",
+      confirmText: "Delete Article",
+      cancelText: "Cancel",
+      onConfirm: async () => {
+        try {
+          const res = await fetch(`/api/blogs?id=${encodeURIComponent(id)}`, {
+            method: "DELETE",
+          });
+          const data = await res.json();
+          if (data.success) {
+            setBlogsList((prev) => prev.filter((b) => b.id !== id));
+          } else {
+            alert(data.error || "Failed to delete blog article.");
+          }
+        } catch (err) {
+          console.error("Error deleting blog:", err);
+          alert("Network error while deleting blog article.");
+        } finally {
+          setConfirmModal((prev) => ({ ...prev, isOpen: false }));
+        }
+      },
+    });
+  };
+
+  const handleSaveBlog = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBlogLoading(true);
+    try {
+      const res = await fetch("/api/blogs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(blogForm),
+      });
+      const data = await res.json();
+      if (data.success && data.blog) {
+        setBlogsList((prev) => [data.blog, ...prev]);
+        setShowBlogModal(false);
+        setBlogForm({
+          title: "",
+          category: "TikTok Live",
+          excerpt: "",
+          content: "",
+          coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.17 AM.jpeg",
+          author: "Vodafone SIM Desk",
+          readTime: "5 min read",
+          keywords: "Vodafone, TikTok Live, Pakistan",
+        });
+      } else {
+        alert(data.error || "Failed to save blog post.");
+      }
+    } catch (err) {
+      console.error("Error saving blog:", err);
+      alert("Network error saving blog post.");
+    } finally {
+      setBlogLoading(false);
+    }
+  };
+
+
+
   // Ranking & Analytics Filter state
   const [rankFilter, setRankFilter] = useState<"all" | "sales" | "demand">("all");
   const [selectedAnalyticsProductId, setSelectedAnalyticsProductId] = useState<string | null>(null);
