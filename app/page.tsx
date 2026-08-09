@@ -4,8 +4,7 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
-import ProductCardVodafone from "./components/ProductCardVodafone";
-import ProductCardTMobile from "./components/ProductCardTMobile";
+import ProductCard, { Product } from "./components/ProductCard";
 import CountdownPromo from "./components/CountdownPromo";
 import FeaturesGrid from "./components/FeaturesGrid";
 import Testimonials from "./components/Testimonials";
@@ -16,7 +15,54 @@ import { useCart } from "./components/CartProvider";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import SalesToast from "./components/SalesToast";
+import StatsCounterStrip from "./components/StatsCounterStrip";
 import Script from "next/script";
+
+// Structured Product Data for Homepage
+const homeProducts: Product[] = [
+  {
+    id: "vodafone-uk-official",
+    title: "Official Vodafone UK Pay-As-You-Go SIM",
+    carrier: "Vodafone UK",
+    salePrice: 3500,
+    originalPrice: 6000,
+    rating: 5.0,
+    reviewsCount: 1248,
+    description:
+      "Works perfectly for TikTok Live in Pakistan, UK number verification for PayPal/Stripe, and international roaming without monthly contracts.",
+    images: [
+      "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
+      "/vodafone/WhatsApp Image 2026-08-04 at 3.18.07 AM.jpeg",
+      "/vodafone/WhatsApp Image 2026-08-04 at 3.19.15 AM.jpeg",
+      "/vodafone/WhatsApp Image 2026-08-04 at 3.20.28 AM.jpeg",
+      "/product pictures/Vodafone_img1_202304.jpg",
+      "/vodafone/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+    ],
+    badge: "Best Seller",
+    isStock: true,
+  },
+  {
+    id: "tmobile-usa-official",
+    title: "Official T-Mobile USA Pay-As-You-Go SIM",
+    carrier: "T-Mobile USA",
+    salePrice: 10500,
+    originalPrice: 15000,
+    rating: 4.9,
+    reviewsCount: 180,
+    description:
+      "Works for PayPal, US bank verification, genuine US phone numbers (+1), TikTok Live, and global roaming in 210+ countries without monthly contracts.",
+    images: [
+      "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
+      "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
+      "/t-mobile/images (1).jpg",
+      "/t-mobile/images (7).jpg",
+      "/t-mobile/new-iphone-purchase-came-with-four-extra-sim-cards-v0-2pp8piqk1pcc1.webp",
+      "/WhatsApp Image 2026-08-04 at 3.28.43 AM.jpeg",
+    ],
+    badge: "US Carrier",
+    isStock: true,
+  },
+];
 
 // JSON-LD Structured Data
 const productSchemaVodafone = {
@@ -99,7 +145,7 @@ const faqSchema = {
       name: "Can I use the SIM for TikTok Live streaming?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Absolutely! Both Vodafone UK and T-Mobile USA SIM cards are fully compatible with TikTok Live. The T-Mobile USA SIM provides a US IP address.",
+        text: "Absolute! Both Vodafone UK and T-Mobile USA SIM cards are fully compatible with TikTok Live. The T-Mobile USA SIM provides a US IP address.",
       },
     },
   ],
@@ -110,7 +156,7 @@ export default function Home() {
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(0);
 
-  // Global Cart State (shared across the whole site)
+  // Global Cart State
   const { addToCart } = useCart();
 
   const openCheckout = (pkg?: string, price?: number) => {
@@ -118,7 +164,6 @@ export default function Home() {
     if (price) setSelectedPrice(price);
     setModalOpen(true);
   };
-
 
   return (
     <>
@@ -150,24 +195,23 @@ export default function Home() {
         <Hero onOrderClick={() => openCheckout()} />
         <Marquee />
 
-        <article>
-          <ProductCardVodafone
-            onOrderClick={(pkg, price) => openCheckout(pkg, price)}
-            onAddToCart={addToCart}
-          />
-        </article>
-
-        <article>
-          <ProductCardTMobile
-            onOrderClick={(pkg, price) => openCheckout(pkg, price)}
-            onAddToCart={addToCart}
-          />
-        </article>
+        {/* Dynamic Product Cards Rendering */}
+        {homeProducts.map((product, index) => (
+          <article key={product.id}>
+            <ProductCard
+              product={product}
+              onOrderClick={(pkg, price) => openCheckout(pkg, price)}
+              onAddToCart={addToCart}
+              layoutReverse={index % 2 !== 0}
+            />
+          </article>
+        ))}
 
         <CountdownPromo onOrderClick={() => openCheckout()} />
         <FeaturesGrid />
         <Testimonials />
         <PhotoReviews />
+        <StatsCounterStrip />
         <FAQAccordion />
       </main>
 

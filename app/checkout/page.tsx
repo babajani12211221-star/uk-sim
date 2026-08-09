@@ -145,13 +145,21 @@ function CheckoutContent() {
       alert("Please fill in your name, phone number, and delivery address.");
       return;
     }
+
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    if (phoneDigits.length !== 11) {
+      alert("Phone number must be exactly 11 digits (e.g. 03001234567).");
+      return;
+    }
+
     if (orderItems.length === 0) {
       alert("Please select a SIM package first before checking out.");
       return;
     }
 
-    setIsSubmitting(true);
-    const orderId = `VOD-${Math.floor(100000 + Math.random() * 900000)}`;
+    const now = new Date();
+    const dateTag = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+    const orderId = `VOD-${dateTag}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
       const res = await fetch("/api/orders", {
@@ -255,9 +263,13 @@ function CheckoutContent() {
                       <input
                         type="tel"
                         required
+                        maxLength={11}
                         placeholder="03001234567"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => {
+                          const cleanVal = e.target.value.replace(/\D/g, "").slice(0, 11);
+                          setFormData({ ...formData, phone: cleanVal });
+                        }}
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-xs text-slate-900 font-semibold focus:outline-none focus:border-[#E60000] focus:bg-white transition-all"
                       />
                     </div>

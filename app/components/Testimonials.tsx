@@ -252,9 +252,6 @@ export default function Testimonials() {
                 </div>
               </motion.div>
             </AnimatePresence>
-
-            {/* Stacked Card Layer Effect Behind Main Card */}
-            <div className="absolute inset-x-4 sm:inset-x-6 bottom-0 top-10 bg-white/60 rounded-[32px] scale-[0.96] translate-y-3 blur-[0.5px] border border-slate-100 -z-10 shadow-2xs" />
           </div>
         </div>
 

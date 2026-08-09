@@ -111,10 +111,6 @@ function TrackContent() {
         
         {/* Header & Title */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#E60000] text-xs font-black uppercase tracking-wider">
-            <Wifi className="w-4 h-4" />
-            <span>Official Order Tracker</span>
-          </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Track Your Vodafone SIM Order
           </h1>
@@ -184,6 +180,8 @@ function TrackContent() {
                         className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider border ${
                           foundOrder.status === "Pending"
                             ? "bg-amber-50 text-amber-800 border-amber-300"
+                            : foundOrder.status === "Confirmed"
+                            ? "bg-purple-50 text-purple-800 border-purple-300"
                             : foundOrder.status === "Dispatched"
                             ? "bg-blue-50 text-blue-800 border-blue-300"
                             : foundOrder.status === "Delivered"
@@ -192,12 +190,14 @@ function TrackContent() {
                         }`}
                       >
                         {foundOrder.status === "Pending"
-                          ? "⏳ Pending Verification"
+                          ? "Pending Verification"
+                          : foundOrder.status === "Confirmed"
+                          ? "Address Verified"
                           : foundOrder.status === "Dispatched"
-                          ? "🚚 Courier In-Transit"
+                          ? "Courier In-Transit"
                           : foundOrder.status === "Delivered"
-                          ? "✅ Delivered"
-                          : "❌ Cancelled"}
+                          ? "Delivered"
+                          : "Cancelled"}
                       </span>
                     </div>
                   </div>

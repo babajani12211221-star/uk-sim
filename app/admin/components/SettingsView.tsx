@@ -1,0 +1,112 @@
+"use client";
+
+import { useState } from "react";
+import { Settings, ShieldCheck, Check } from "lucide-react";
+
+interface SettingsViewProps {
+  isDarkMode?: boolean;
+}
+
+export default function SettingsView({ isDarkMode }: SettingsViewProps) {
+  const [storeName, setStoreName] = useState("Vodafone SIM Hub Pakistan");
+  const [currency, setCurrency] = useState("PKR");
+  const [enableVoice, setEnableVoice] = useState(true);
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaved(true);
+    setTimeout(() => setSaved(false), 3000);
+  };
+
+  return (
+    <div className="space-y-6 font-sans">
+      <div className="border-b border-slate-200/80 pb-4">
+        <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+          <Settings className="w-6 h-6 text-[#E60000]" />
+          System Configuration &amp; Global Operational Rules
+        </h1>
+        <p className="text-xs font-semibold text-slate-400 mt-1">
+          Configure store parameters, currency formatting, sound defaults, and API integration endpoints.
+        </p>
+      </div>
+
+      <div
+        className={`max-w-2xl p-6 rounded-3xl border shadow-2xs space-y-5 ${
+          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+        }`}
+      >
+        <h3 className="text-sm font-black flex items-center gap-2 text-[#E60000]">
+          <ShieldCheck className="w-4 h-4" /> Global Portal Preferences
+        </h3>
+
+        {saved && (
+          <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-600" />
+            <span>Settings saved successfully!</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSave} className="space-y-4 text-xs">
+          <div>
+            <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">
+              Store / Portal Brand Name
+            </label>
+            <input
+              type="text"
+              value={storeName}
+              onChange={(e) => setStoreName(e.target.value)}
+              className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+              }`}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">
+                Display Currency
+              </label>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              >
+                <option value="PKR">PKR (Pakistani Rupee)</option>
+                <option value="USD">USD (US Dollar)</option>
+                <option value="GBP">GBP (British Pound)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">
+                Voice Alert Default
+              </label>
+              <select
+                value={enableVoice ? "yes" : "no"}
+                onChange={(e) => setEnableVoice(e.target.value === "yes")}
+                className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              >
+                <option value="yes">Enabled (AI Voice Synthesizer)</option>
+                <option value="no">Disabled</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="submit"
+              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-full transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer"
+            >
+              Save Configuration Settings
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

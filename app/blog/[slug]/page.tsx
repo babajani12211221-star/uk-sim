@@ -30,9 +30,9 @@ import Script from "next/script";
 export default function BlogPostDetail({
   params,
 }: {
-  params: Promise<{ slug: string }> | { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const unwrappedParams = typeof (params as any)?.then === "function" ? use(params as Promise<{ slug: string }>) : (params as { slug: string });
+  const unwrappedParams = use(params);
   const rawSlug = unwrappedParams?.slug || "";
   const slug = decodeURIComponent(rawSlug);
 

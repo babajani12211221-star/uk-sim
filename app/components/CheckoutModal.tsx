@@ -69,10 +69,17 @@ export default function CheckoutModal({
   const validate = () => {
     const errs: Record<string, string> = {};
     if (!form.fullName.trim()) errs.fullName = "Full name is required";
-    if (!form.phone.trim() || form.phone.length < 10)
-      errs.phone = "Valid phone number is required";
-    if (!form.whatsapp.trim() || form.whatsapp.length < 10)
-      errs.whatsapp = "Valid WhatsApp number is required";
+
+    const phoneDigits = form.phone.replace(/\D/g, "");
+    if (!form.phone.trim() || phoneDigits.length !== 11) {
+      errs.phone = "Phone number must be exactly 11 digits (e.g. 03001234567)";
+    }
+
+    const whatsappDigits = form.whatsapp.replace(/\D/g, "");
+    if (!form.whatsapp.trim() || whatsappDigits.length !== 11) {
+      errs.whatsapp = "WhatsApp number must be exactly 11 digits (e.g. 03001234567)";
+    }
+
     if (!form.address.trim()) errs.address = "Delivery address is required";
     if (!form.city.trim()) errs.city = "City is required";
     setErrors(errs);
@@ -102,7 +109,9 @@ export default function CheckoutModal({
         setOrderId(data.orderId);
       }
     } catch {
-      const localId = `VOD-${Math.floor(100000 + Math.random() * 900000)}`;
+      const now = new Date();
+      const dateTag = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+      const localId = `VOD-${dateTag}-${Math.floor(1000 + Math.random() * 9000)}`;
       setSuccess(true);
       setOrderId(localId);
     } finally {
@@ -120,7 +129,11 @@ export default function CheckoutModal({
   };
 
   const handleChange = (field: string, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    let cleanValue = value;
+    if (field === "phone" || field === "whatsapp") {
+      cleanValue = value.replace(/\D/g, "").slice(0, 11);
+    }
+    setForm((prev) => ({ ...prev, [field]: cleanValue }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
@@ -255,6 +268,7 @@ export default function CheckoutModal({
                       <field.icon className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type={field.type}
+                        maxLength={field.key === "phone" || field.key === "whatsapp" ? 11 : undefined}
                         placeholder={field.placeholder}
                         value={form[field.key as keyof typeof form]}
                         onChange={(e) => handleChange(field.key, e.target.value)}

@@ -1,0 +1,208 @@
+"use client";
+
+import { useState } from "react";
+import { X, RefreshCw } from "lucide-react";
+
+interface BlogFormModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSaveSuccess: () => void;
+  isDarkMode?: boolean;
+}
+
+export default function BlogFormModal({
+  isOpen,
+  onClose,
+  onSaveSuccess,
+  isDarkMode,
+}: BlogFormModalProps) {
+  const [blogForm, setBlogForm] = useState({
+    title: "",
+    category: "TikTok Live",
+    author: "Vodafone SIM Desk",
+    coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+    readTime: "5 min read",
+    excerpt: "",
+    content: "",
+    keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
+  });
+  const [saving, setSaving] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch("/api/blogs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(blogForm),
+      });
+      if (res.ok) {
+        onSaveSuccess();
+        onClose();
+      }
+    } catch (err) {
+      console.error("Failed to publish article:", err);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-sans animate-in fade-in">
+      <div
+        className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
+          isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
+        }`}
+      >
+        <div className="p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs">
+          <div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-white/80">SEO Content Publishing</div>
+            <h2 className="text-xl font-black">Upload New Blog Article</h2>
+          </div>
+          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
+          <div>
+            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              Article Title
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. How to Enable TikTok Live in Pakistan in 2026..."
+              value={blogForm.title}
+              onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
+              className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+              }`}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+                Category
+              </label>
+              <select
+                value={blogForm.category}
+                onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })}
+                className={`w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              >
+                <option value="TikTok Live">TikTok Live</option>
+                <option value="UK Banking">UK Banking</option>
+                <option value="US Verification">US Verification</option>
+                <option value="SIM Guide">SIM Guide</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+                Author Name
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. Vodafone SIM Desk"
+                value={blogForm.author}
+                onChange={(e) => setBlogForm({ ...blogForm, author: e.target.value })}
+                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+                Cover Image URL
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="/reviews/... or https://..."
+                value={blogForm.coverImage}
+                onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
+                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+                Read Time
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. 5 min read"
+                value={blogForm.readTime}
+                onChange={(e) => setBlogForm({ ...blogForm, readTime: e.target.value })}
+                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                }`}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              Short Excerpt (Summary for Cards)
+            </label>
+            <textarea
+              rows={2}
+              required
+              placeholder="Brief 1-2 sentence overview of the article..."
+              value={blogForm.excerpt}
+              onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
+              className={`w-full border rounded-2xl p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+              }`}
+            />
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              Article Content
+            </label>
+            <textarea
+              rows={6}
+              required
+              placeholder="Write your article content here..."
+              value={blogForm.content}
+              onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
+              className={`w-full border rounded-2xl p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+              }`}
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/40">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-full transition-all shadow-lg shadow-red-600/30 uppercase tracking-wider cursor-pointer flex items-center gap-2"
+            >
+              {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "🚀 Publish Article"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import { prisma } from "./prisma";
 
 export interface OrderItem {
@@ -22,26 +20,32 @@ export interface Order {
   notes?: string;
   items: OrderItem[];
   totalAmount: number;
-  paymentMethod: "Cash on Delivery";
+  paymentMethod?: string;
   status: "Pending" | "Confirmed" | "Dispatched" | "Delivered" | "Cancelled";
   createdAt: string;
 }
 
-const ORDERS_FILE_PATH = path.join(process.cwd(), "data", "orders.json");
+export function generateEnterpriseOrderId(): string {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const dateTag = `${yy}${mm}${dd}`;
+  const randCode = Math.floor(1000 + Math.random() * 9000);
+  return `VOD-${dateTag}-${randCode}`;
+}
 
-// Default initial orders
-const defaultOrders: Order[] = [
+export const INITIAL_MOCK_ORDERS: Order[] = [
   {
-    id: "VOD-849201",
-    customerName: "Muhammad Ali Khan",
-    phone: "03001234567",
-    email: "ali.khan@gmail.com",
-    city: "Karachi",
-    address: "House 45, Street 12, Block 5, Clifton",
-    landmark: "Near Bilawal House",
+    id: "VOD-965182",
+    customerName: "Maiores impedit ame",
+    phone: "+1 (522) 443-7104",
+    email: "customer1@gmail.com",
+    city: "Islamabad",
+    address: "House 42, Sector F-7/2, Islamabad",
     items: [
       {
-        id: "vodafone-uk-official",
+        id: "voda-30",
         name: "Official Vodafone UK Pay-As-You-Go SIM Card",
         qty: 1,
         price: 3500,
@@ -52,75 +56,239 @@ const defaultOrders: Order[] = [
     totalAmount: 3500,
     paymentMethod: "Cash on Delivery",
     status: "Pending",
-    createdAt: new Date().toISOString(),
+    createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
   },
   {
-    id: "VOD-739102",
-    customerName: "Hamza Ahmed",
-    phone: "03218765432",
-    email: "hamza@agency.pk",
-    city: "Lahore",
-    address: "Flat 302, Al-Hafeez Heights, Gulberg III",
-    landmark: "Near Pace Shopping Mall",
+    id: "VOD-786323",
+    customerName: "SYED IRTIZA HUSSAIN RIZVI",
+    phone: "0347342",
+    email: "agha.irtiza.rizvi@gmail.com",
+    city: "Karachi",
+    address: "Vodafone Hub, Main Shahrah-e-Faisal, Karachi",
     items: [
       {
-        id: "tmobile-usa-official",
+        id: "voda-30",
+        name: "Official Vodafone UK Pay-As-You-Go SIM Card",
+        qty: 1,
+        price: 3500,
+        image: "/product pictures/Vodafone_img1_202304.jpg",
+        carrier: "Vodafone UK",
+      },
+    ],
+    totalAmount: 3500,
+    paymentMethod: "Cash on Delivery",
+    status: "Pending",
+    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+  },
+  {
+    id: "VOD-891814",
+    customerName: "Hamza",
+    phone: "0343738",
+    email: "hamza@gmail.com",
+    city: "Karachi",
+    address: "Block 13-D, Gulshan-e-Iqbal, Karachi",
+    items: [
+      {
+        id: "tmo-unlimited",
         name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
         qty: 1,
         price: 10500,
-        image: "/t mobile/images (1).jpg",
+        image: "/product pictures/TMobile_img1_202304.jpg",
         carrier: "T-Mobile USA",
       },
     ],
     totalAmount: 10500,
     paymentMethod: "Cash on Delivery",
+    status: "Delivered",
+    createdAt: new Date(Date.now() - 3600000 * 12).toISOString(),
+  },
+  {
+    id: "VOD-508741",
+    customerName: "Saqib Niazai",
+    phone: "023443342",
+    email: "saqib@gmail.com",
+    city: "Karachi",
+    address: "Phase 6, DHA, Karachi",
+    items: [
+      {
+        id: "voda-30",
+        name: "Official Vodafone UK Pay-As-You-Go SIM Card",
+        qty: 1,
+        price: 3500,
+        image: "/product pictures/Vodafone_img1_202304.jpg",
+        carrier: "Vodafone UK",
+      },
+    ],
+    totalAmount: 3500,
+    paymentMethod: "Cash on Delivery",
+    status: "Delivered",
+    createdAt: new Date(Date.now() - 3600000 * 18).toISOString(),
+  },
+  {
+    id: "VOD-135541",
+    customerName: "Khan Sab",
+    phone: "03009998877",
+    email: "khansab@gmail.com",
+    city: "Peshawar",
+    address: "University Road, Peshawar",
+    items: [
+      {
+        id: "voda-unlimited",
+        name: "USA sim card for Only TikTok audience target & Increase RPM",
+        qty: 1,
+        price: 6500,
+        image: "/product pictures/Vodafone_img2_202304.jpg",
+        carrier: "Vodafone UK",
+      },
+    ],
+    totalAmount: 6500,
+    paymentMethod: "Cash on Delivery",
+    status: "Pending",
+    createdAt: new Date(Date.now() - 3600000 * 24).toISOString(),
+  },
+  {
+    id: "VOD-739102",
+    customerName: "Hamza Ahmed",
+    phone: "03218765432",
+    email: "hamza.ahmed@gmail.com",
+    city: "Lahore",
+    address: "Main Boulevard, Gulberg III, Lahore",
+    items: [
+      {
+        id: "voda-unlimited",
+        name: "Vodafone UK Unlimited Data",
+        qty: 1,
+        price: 5500,
+        image: "/product pictures/Vodafone_img2_202304.jpg",
+        carrier: "Vodafone UK",
+      },
+    ],
+    totalAmount: 5500,
+    paymentMethod: "Cash on Delivery",
     status: "Dispatched",
-    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+    createdAt: new Date(Date.now() - 3600000 * 30).toISOString(),
+  },
+  {
+    id: "VOD-849201",
+    customerName: "Muhammad Ali Khan",
+    phone: "03001234567",
+    email: "ali.khan@gmail.com",
+    city: "Karachi",
+    address: "PECHS Block 6, Karachi",
+    items: [
+      {
+        id: "voda-30",
+        name: "Official Vodafone UK Pay-As-You-Go SIM Card",
+        qty: 3,
+        price: 16500,
+        image: "/product pictures/Vodafone_img1_202304.jpg",
+        carrier: "Vodafone UK",
+      },
+    ],
+    totalAmount: 16500,
+    paymentMethod: "Cash on Delivery",
+    status: "Pending",
+    createdAt: new Date(Date.now() - 3600000 * 36).toISOString(),
   },
 ];
 
-function ensureOrdersFileExists() {
+function mapPrismaOrder(o: any): Order {
+  return {
+    id: o.orderNumber,
+    customerName: o.customerName,
+    phone: o.phone,
+    email: o.email || "",
+    city: o.city,
+    address: o.address,
+    landmark: o.landmark || "",
+    notes: o.notes || "",
+    totalAmount: o.totalAmount,
+    paymentMethod: (o.paymentMethod as "Cash on Delivery") || "Cash on Delivery",
+    status: (o.status as Order["status"]) || "Pending",
+    createdAt: o.createdAt instanceof Date ? o.createdAt.toISOString() : o.createdAt || new Date().toISOString(),
+    items: (o.items || []).map((i: any) => ({
+      id: i.id,
+      name: i.name,
+      qty: i.qty,
+      price: i.price,
+      image: i.image,
+      carrier: i.carrier,
+    })),
+  };
+}
+
+export const IN_MEMORY_NEW_ORDERS: Order[] = [];
+
+export async function getStoredOrdersAsync(): Promise<Order[]> {
   try {
-    const dir = path.dirname(ORDERS_FILE_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    const dbOrders = await prisma.order.findMany({
+      include: { items: true },
+      orderBy: { createdAt: "desc" },
+    });
+
+    const mappedDbOrders = dbOrders.map(mapPrismaOrder);
+
+    // Combine in-memory new orders, database orders, and initial mock orders
+    const allCombined = [...IN_MEMORY_NEW_ORDERS, ...mappedDbOrders, ...INITIAL_MOCK_ORDERS];
+    const seen = new Set<string>();
+    const uniqueOrders: Order[] = [];
+    for (const o of allCombined) {
+      if (!seen.has(o.id)) {
+        seen.add(o.id);
+        uniqueOrders.push(o);
+      }
     }
-    if (!fs.existsSync(ORDERS_FILE_PATH)) {
-      fs.writeFileSync(ORDERS_FILE_PATH, JSON.stringify(defaultOrders, null, 2), "utf-8");
+
+    return uniqueOrders;
+  } catch (err) {
+    console.error("[Prisma ORM Warning] Using fallback initial orders:", err);
+    const allCombined = [...IN_MEMORY_NEW_ORDERS, ...INITIAL_MOCK_ORDERS];
+    const seen = new Set<string>();
+    const uniqueOrders: Order[] = [];
+    for (const o of allCombined) {
+      if (!seen.has(o.id)) {
+        seen.add(o.id);
+        uniqueOrders.push(o);
+      }
     }
-  } catch (err) {
-    console.error("Failed to initialize orders.json file:", err);
+    return uniqueOrders;
   }
 }
 
-export function getStoredOrders(): Order[] {
-  ensureOrdersFileExists();
+export async function getOrderById(orderNumber: string): Promise<Order | null> {
   try {
-    const fileData = fs.readFileSync(ORDERS_FILE_PATH, "utf-8");
-    return JSON.parse(fileData);
+    const memoryMatch = IN_MEMORY_NEW_ORDERS.find((o) => o.id === orderNumber);
+    if (memoryMatch) return memoryMatch;
+
+    const dbOrder = await prisma.order.findUnique({
+      where: { orderNumber },
+      include: { items: true },
+    });
+
+    if (!dbOrder) {
+      return INITIAL_MOCK_ORDERS.find((o) => o.id === orderNumber) || null;
+    }
+    return mapPrismaOrder(dbOrder);
   } catch (err) {
-    console.error("Error reading orders file:", err);
-    return defaultOrders;
+    return (
+      IN_MEMORY_NEW_ORDERS.find((o) => o.id === orderNumber) ||
+      INITIAL_MOCK_ORDERS.find((o) => o.id === orderNumber) ||
+      null
+    );
   }
 }
 
-function saveOrdersToFile(orders: Order[]) {
-  ensureOrdersFileExists();
+export async function addOrderAsync(order: Order): Promise<Order> {
+  // Push into memory first for immediate zero-latency sync
+  const existingIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === order.id);
+  if (existingIdx >= 0) {
+    IN_MEMORY_NEW_ORDERS[existingIdx] = order;
+  } else {
+    IN_MEMORY_NEW_ORDERS.unshift(order);
+  }
+
   try {
-    fs.writeFileSync(ORDERS_FILE_PATH, JSON.stringify(orders, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error writing to orders file:", err);
-  }
-}
-
-export function addOrder(order: Order): Order {
-  const orders = getStoredOrders();
-  const updatedOrders = [order, ...orders];
-  saveOrdersToFile(updatedOrders);
-
-  // Async sync to PostgreSQL database
-  prisma.order
-    .create({
+    const created = await prisma.order.create({
       data: {
         orderNumber: order.id,
         customerName: order.customerName,
@@ -143,88 +311,55 @@ export function addOrder(order: Order): Order {
           })),
         },
       },
-    })
-    .catch((pgErr) => console.error("[PostgreSQL Save Order Error]:", pgErr));
+      include: { items: true },
+    });
 
+    return mapPrismaOrder(created);
+  } catch (err) {
+    console.error("[Prisma ORM Error] Failed to create order in DB (memory fallback active):", err);
+    return order;
+  }
+}
+
+export function addOrder(order: Order): Order {
+  const existingIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === order.id);
+  if (existingIdx >= 0) {
+    IN_MEMORY_NEW_ORDERS[existingIdx] = order;
+  } else {
+    IN_MEMORY_NEW_ORDERS.unshift(order);
+  }
+
+  addOrderAsync(order).catch((err) =>
+    console.error("[Prisma Sync Error] Background addOrder failed:", err)
+  );
   return order;
 }
 
-export function updateOrderStatus(
-  id: string,
+export async function updateOrderStatus(
+  orderNumber: string,
   status: Order["status"]
-): Order | null {
-  const orders = getStoredOrders();
-  const index = orders.findIndex((o) => o.id === id);
-  if (index !== -1) {
-    orders[index] = { ...orders[index], status };
-    saveOrdersToFile(orders);
-
-    // Sync status update to PostgreSQL database
-    prisma.order
-      .updateMany({
-        where: { orderNumber: id },
-        data: { status },
-      })
-      .catch((pgErr) => console.error("[PostgreSQL Update Status Error]:", pgErr));
-
-    return orders[index];
-  }
-  return null;
-}
-
-export function deleteOrder(id: string): boolean {
-  const orders = getStoredOrders();
-  const initialLen = orders.length;
-  const filtered = orders.filter((o) => o.id !== id);
-  if (filtered.length < initialLen) {
-    saveOrdersToFile(filtered);
-
-    // Sync delete to PostgreSQL database
-    prisma.order
-      .deleteMany({
-        where: { orderNumber: id },
-      })
-      .catch((pgErr) => console.error("[PostgreSQL Delete Order Error]:", pgErr));
-
-    return true;
-  }
-  return false;
-}
-
-// Async PostgreSQL fetching helper
-export async function getStoredOrdersAsync(): Promise<Order[]> {
+): Promise<Order | null> {
   try {
-    const dbOrders = await prisma.order.findMany({
-      include: { items: true },
-      orderBy: { createdAt: "desc" },
+    await prisma.order.updateMany({
+      where: { orderNumber },
+      data: { status },
     });
 
-    if (dbOrders && dbOrders.length > 0) {
-      return dbOrders.map((o) => ({
-        id: o.orderNumber,
-        customerName: o.customerName,
-        phone: o.phone,
-        email: o.email || "",
-        city: o.city,
-        address: o.address,
-        landmark: o.landmark || "",
-        notes: o.notes || "",
-        totalAmount: o.totalAmount,
-        paymentMethod: o.paymentMethod as "Cash on Delivery",
-        status: o.status as Order["status"],
-        createdAt: o.createdAt.toISOString(),
-        items: o.items.map((i) => ({
-          id: i.id,
-          name: i.name,
-          qty: i.qty,
-          price: i.price,
-          image: i.image,
-          carrier: i.carrier,
-        })),
-      }));
-    }
+    return await getOrderById(orderNumber);
   } catch (err) {
-    console.error("[PostgreSQL Fetch Orders Error]:", err);
+    console.error(`[Prisma ORM Error] Failed to update order status for ${orderNumber}:`, err);
+    return null;
   }
-  return getStoredOrders();
+}
+
+export async function deleteOrder(orderNumber: string): Promise<boolean> {
+  try {
+    const res = await prisma.order.deleteMany({
+      where: { orderNumber },
+    });
+    return res.count > 0;
+  } catch (err) {
+    console.error(`[Prisma ORM Error] Failed to delete order ${orderNumber}:`, err);
+    return false;
+  }
 }

@@ -17,7 +17,7 @@ export async function PATCH(
       );
     }
 
-    const updated = updateOrderStatus(resolvedParams.id, status);
+    const updated = await updateOrderStatus(resolvedParams.id, status);
 
     if (!updated) {
       return NextResponse.json(
@@ -42,7 +42,7 @@ export async function DELETE(
 ) {
   try {
     const resolvedParams = await params;
-    const success = deleteOrder(resolvedParams.id);
+    const success = await deleteOrder(resolvedParams.id);
 
     if (!success) {
       return NextResponse.json(

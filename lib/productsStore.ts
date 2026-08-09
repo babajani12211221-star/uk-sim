@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import { prisma } from "./prisma";
 
 export interface ProductItem {
@@ -15,9 +13,7 @@ export interface ProductItem {
   isBestSeller?: boolean;
 }
 
-const DATA_FILE_PATH = path.join(process.cwd(), "data", "products.json");
-
-const defaultProducts: ProductItem[] = [
+export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
   {
     id: "vodafone-uk-official",
     name: "Official Vodafone UK Pay-As-You-Go SIM Card",
@@ -51,92 +47,102 @@ const defaultProducts: ProductItem[] = [
     rating: 4.9,
     reviewsCount: 214,
     image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
-    description: "Dedicated USA SIM Card designed exclusively for Pakistani TikTokers to unlock USA-only audience targeting, maximize your RPM earnings, and go LIVE on TikTok with a genuine US number (+1). No VPN needed — just insert and start earning higher CPM from US viewers.",
+    description: "Dedicated USA SIM Card designed exclusively for Pakistani TikTokers to unlock USA-only audience targeting, maximize your RPM earnings, and go LIVE on TikTok with a genuine US number (+1).",
     isBestSeller: true,
   },
 ];
 
-function ensureFileExists() {
+function mapPrismaProduct(p: any): ProductItem {
+  return {
+    id: p.id,
+    name: p.name,
+    category: p.category,
+    price: p.price,
+    originalPrice: p.originalPrice,
+    rating: p.rating,
+    reviewsCount: p.reviewsCount,
+    image: p.image,
+    description: p.description,
+    isBestSeller: p.isBestSeller,
+  };
+}
+
+export async function getStoredProductsAsync(): Promise<ProductItem[]> {
   try {
-    const dir = path.dirname(DATA_FILE_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+    const dbProducts = await prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (dbProducts.length === 0) {
+      return INITIAL_MOCK_PRODUCTS;
     }
-    if (!fs.existsSync(DATA_FILE_PATH)) {
-      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(defaultProducts, null, 2), "utf-8");
-    }
+
+    return dbProducts.map(mapPrismaProduct);
   } catch (err) {
-    console.error("Failed to initialize products.json file:", err);
+    console.error("[Prisma ORM Warning] Using fallback initial products:", err);
+    return INITIAL_MOCK_PRODUCTS;
   }
 }
 
-export function getStoredProducts(): ProductItem[] {
-  ensureFileExists();
+export async function getProductBySlug(id: string): Promise<ProductItem | null> {
   try {
-    const fileData = fs.readFileSync(DATA_FILE_PATH, "utf-8");
-    return JSON.parse(fileData);
+    const dbProduct = await prisma.product.findUnique({
+      where: { id },
+    });
+
+    if (!dbProduct) {
+      return INITIAL_MOCK_PRODUCTS.find((p) => p.id === id) || null;
+    }
+    return mapPrismaProduct(dbProduct);
   } catch (err) {
-    return defaultProducts;
+    return INITIAL_MOCK_PRODUCTS.find((p) => p.id === id) || null;
   }
 }
 
-function saveProductsToFile(products: ProductItem[]) {
-  ensureFileExists();
+export async function addProductAsync(
+  newProductData: Omit<ProductItem, "id">
+): Promise<ProductItem> {
   try {
-    fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(products, null, 2), "utf-8");
+    const newId = `product-${Date.now()}`;
+    const created = await prisma.product.create({
+      data: {
+        id: newId,
+        name: newProductData.name,
+        category: newProductData.category,
+        price: newProductData.price,
+        originalPrice: newProductData.originalPrice,
+        rating: newProductData.rating || 5.0,
+        reviewsCount: newProductData.reviewsCount || 0,
+        image: newProductData.image,
+        description: newProductData.description,
+        isBestSeller: newProductData.isBestSeller || false,
+      },
+    });
+
+    return mapPrismaProduct(created);
   } catch (err) {
-    console.error("Error writing to products file:", err);
+    console.error("[Prisma ORM Error] Failed to add product:", err);
+    throw err;
   }
 }
 
 export function addProduct(newProductData: Omit<ProductItem, "id">): ProductItem {
-  const products = getStoredProducts();
-  const newId = `product-${Date.now()}`;
-  const newProduct: ProductItem = {
-    id: newId,
-    ...newProductData,
-  };
-  const updatedList = [newProduct, ...products];
-  saveProductsToFile(updatedList);
+  const tempId = `product-${Date.now()}`;
+  const tempProduct: ProductItem = { id: tempId, ...newProductData };
 
-  // Sync to PostgreSQL database
-  prisma.product
-    .create({
-      data: {
-        id: newProduct.id,
-        name: newProduct.name,
-        category: newProduct.category,
-        price: newProduct.price,
-        originalPrice: newProduct.originalPrice,
-        rating: newProduct.rating || 5.0,
-        reviewsCount: newProduct.reviewsCount || 0,
-        image: newProduct.image,
-        description: newProduct.description,
-        isBestSeller: newProduct.isBestSeller || false,
-      },
-    })
-    .catch((pgErr) => console.error("[PostgreSQL Save Product Error]:", pgErr));
+  addProductAsync(newProductData).catch((err) =>
+    console.error("[Prisma Sync Error] Background addProduct failed:", err)
+  );
 
-  return newProduct;
+  return tempProduct;
 }
 
-export async function updateProduct(id: string, updatedFields: Partial<ProductItem>): Promise<ProductItem | null> {
-  const products = getStoredProducts();
-  const index = products.findIndex((p) => p.id === id);
-  let fileUpdated: ProductItem | null = null;
-
-  if (index !== -1) {
-    products[index] = {
-      ...products[index],
-      ...updatedFields,
-    };
-    saveProductsToFile(products);
-    fileUpdated = products[index];
-  }
-
-  // Sync update to PostgreSQL database (always run — product may exist only in DB on Vercel)
+export async function updateProduct(
+  id: string,
+  updatedFields: Partial<ProductItem>
+): Promise<ProductItem | null> {
   try {
-    await prisma.product.updateMany({
+    const updated = await prisma.product.update({
       where: { id },
       data: {
         ...(updatedFields.name !== undefined && { name: updatedFields.name }),
@@ -151,75 +157,21 @@ export async function updateProduct(id: string, updatedFields: Partial<ProductIt
       },
     });
 
-    // If not found in file, try to return the DB record so the API responds correctly
-    if (!fileUpdated) {
-      const dbProduct = await prisma.product.findUnique({ where: { id } });
-      if (dbProduct) {
-        fileUpdated = {
-          id: dbProduct.id,
-          name: dbProduct.name,
-          category: dbProduct.category,
-          price: dbProduct.price,
-          originalPrice: dbProduct.originalPrice,
-          rating: dbProduct.rating,
-          reviewsCount: dbProduct.reviewsCount,
-          image: dbProduct.image,
-          description: dbProduct.description,
-          isBestSeller: dbProduct.isBestSeller,
-        };
-      }
-    }
-  } catch (pgErr) {
-    console.error("[PostgreSQL Update Product Error]:", pgErr);
+    return mapPrismaProduct(updated);
+  } catch (err) {
+    console.error(`[Prisma ORM Error] Failed to update product ${id}:`, err);
+    return null;
   }
-
-  return fileUpdated;
 }
 
 export async function deleteProduct(id: string): Promise<boolean> {
-  const products = getStoredProducts();
-  const initialLength = products.length;
-  const filtered = products.filter((p) => p.id !== id);
-  const foundInFile = filtered.length < initialLength;
-
-  if (foundInFile) {
-    saveProductsToFile(filtered);
-  }
-
-  // Sync delete to PostgreSQL database (always run — product may exist only in DB on Vercel)
   try {
-    const res = await prisma.product.deleteMany({ where: { id } });
-    if (res.count > 0) return true;
-  } catch (pgErr) {
-    console.error("[PostgreSQL Delete Product Error]:", pgErr);
-  }
-
-  return foundInFile;
-}
-
-// Async PostgreSQL fetching helper (DB first, file fallback)
-export async function getStoredProductsAsync(): Promise<ProductItem[]> {
-  try {
-    const dbProducts = await prisma.product.findMany({
-      orderBy: { createdAt: "desc" },
+    await prisma.product.delete({
+      where: { id },
     });
-
-    if (dbProducts && dbProducts.length > 0) {
-      return dbProducts.map((p) => ({
-        id: p.id,
-        name: p.name,
-        category: p.category,
-        price: p.price,
-        originalPrice: p.originalPrice,
-        rating: p.rating,
-        reviewsCount: p.reviewsCount,
-        image: p.image,
-        description: p.description,
-        isBestSeller: p.isBestSeller,
-      }));
-    }
+    return true;
   } catch (err) {
-    console.error("[PostgreSQL Fetch Products Error]:", err);
+    console.error(`[Prisma ORM Error] Failed to delete product ${id}:`, err);
+    return false;
   }
-  return getStoredProducts();
 }

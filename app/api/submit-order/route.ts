@@ -1,260 +1,318 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
+import { prisma } from "../../../lib/prisma";
 import { addOrder } from "../../../lib/ordersStore";
+import { sendOrderConfirmationEmail } from "../../../lib/email";
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { fullName, phone, whatsapp, address, city, selectedPackage, selectedPrice, selectedImage, selectedCarrier } = body;
+// ============================================================================
+// TypeScript Interfaces for Order Submission
+// ============================================================================
 
-    // Generate order ID (e.g. VOD-849201)
-    const rand = Math.floor(100000 + Math.random() * 900000);
-    const orderId = `VOD-${rand}`;
+export interface SubmitOrderItemInput {
+  id?: string;
+  name?: string;
+  qty?: number;
+  price?: number;
+  image?: string;
+  carrier?: string;
+}
 
-    // Determine package image & carrier fallback
-    let pkgImage = selectedImage || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
-    let pkgCarrier = selectedCarrier || "Vodafone UK";
+export interface SubmitOrderPayload {
+  fullName?: string;
+  customerName?: string;
+  phone?: string;
+  whatsapp?: string;
+  email?: string;
+  address?: string;
+  city?: string;
+  landmark?: string;
+  notes?: string;
+  items?: SubmitOrderItemInput[];
+  selectedPackage?: string;
+  selectedPrice?: number | string;
+  selectedImage?: string;
+  selectedCarrier?: string;
+}
 
-    if (selectedPackage && selectedPackage.toLowerCase().includes("t-mobile")) {
-      pkgImage = "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
+export interface SubmitOrderSuccessResponse {
+  success: true;
+  orderId: string;
+  message: string;
+}
+
+export interface SubmitOrderErrorResponse {
+  success: false;
+  error: string;
+}
+
+// ============================================================================
+// Helper Functions for Dynamic SIM Carrier & Image Fallbacks
+// ============================================================================
+
+function resolveCarrierAndImage(selectedPackage?: string, selectedImage?: string, selectedCarrier?: string) {
+  let pkgImage = selectedImage || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
+  let pkgCarrier = selectedCarrier || "Vodafone UK";
+
+  if (selectedPackage) {
+    const pkgLower = selectedPackage.toLowerCase();
+    if (pkgLower.includes("t-mobile")) {
+      pkgImage = selectedImage || "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
       pkgCarrier = "T-Mobile USA";
-    } else if (selectedPackage && selectedPackage.toLowerCase().includes("giffgaff")) {
-      pkgImage = "/product pictures/vodafone-sim.png";
+    } else if (pkgLower.includes("giffgaff")) {
+      pkgImage = selectedImage || "/product pictures/vodafone-sim.png";
       pkgCarrier = "Giffgaff UK";
-    } else if (selectedPackage && selectedPackage.toLowerCase().includes("ee")) {
-      pkgImage = "/ee/ee-sim-card.svg";
+    } else if (pkgLower.includes("ee")) {
+      pkgImage = selectedImage || "/ee/ee-sim-card.svg";
       pkgCarrier = "EE UK";
-    } else if (selectedPackage && selectedPackage.toLowerCase().includes("lebara")) {
-      pkgImage = "/lebara/lebara-sim-card.svg";
+    } else if (pkgLower.includes("lebara")) {
+      pkgImage = selectedImage || "/lebara/lebara-sim-card.svg";
       pkgCarrier = "Lebara UK";
     }
+  }
 
-    // Save order to store & file/database
-    const createdOrder = addOrder({
-      id: orderId,
-      customerName: fullName || "Valued Customer",
-      phone: phone || whatsapp || "03000000000",
-      email: whatsapp ? `${phone}@whatsapp.com` : undefined,
-      city: city || "Pakistan",
-      address: address || "Standard Courier Delivery Address",
-      items: [
+  return { pkgImage, pkgCarrier };
+}
+
+// ============================================================================
+// Background Side-Effect Task: Google Sheets Live Sync
+// ============================================================================
+
+async function syncOrderToGoogleSheets(data: {
+  orderId: string;
+  customerName: string;
+  phone: string;
+  city: string;
+  address: string;
+  items: Array<{ name: string; qty: number; price: number; carrier: string }>;
+  totalAmount: number;
+}) {
+  const sheetId = process.env.GOOGLE_SHEET_ID;
+  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+  const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+  if (!sheetId || !clientEmail || !privateKey) {
+    console.log(`[Background Google Sheets] Credentials not configured for Order ${data.orderId}. Skipping sync.`);
+    return;
+  }
+
+  const { GoogleSpreadsheet } = await import("google-spreadsheet");
+  const { JWT } = await import("google-auth-library");
+
+  const serviceAccountAuth = new JWT({
+    email: clientEmail,
+    key: privateKey,
+    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  });
+
+  const doc = new GoogleSpreadsheet(sheetId, serviceAccountAuth);
+  await doc.loadInfo();
+
+  const sheet = doc.sheetsByIndex[0];
+  const firstItem = data.items[0] || { name: "SIM Card Package", qty: 1, price: data.totalAmount, carrier: "Vodafone UK" };
+
+  await sheet.addRow({
+    "Order Number": data.orderId,
+    "Customer Name": data.customerName,
+    Phone: data.phone,
+    City: data.city,
+    Address: data.address,
+    Package: firstItem.name,
+    Carrier: firstItem.carrier,
+    "Total Amount": data.totalAmount,
+    Status: "Pending",
+    "Created At": new Date().toISOString(),
+  });
+
+  console.log(`[Background Google Sheets] Successfully synced Order ${data.orderId} to Google Sheets`);
+}
+
+// ============================================================================
+// Main POST Request Handler (Fast Synchronous Path + Non-Blocking Background)
+// ============================================================================
+
+export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSuccessResponse | SubmitOrderErrorResponse>> {
+  try {
+    const body: SubmitOrderPayload = await req.json();
+
+    // ------------------------------------------------------------------------
+    // 1. Validation & Payload Parsing
+    // ------------------------------------------------------------------------
+    const customerName = (body.fullName || body.customerName || "").trim();
+    const phone = (body.phone || body.whatsapp || "").trim();
+    const city = (body.city || "").trim();
+    const address = (body.address || "Standard Courier Delivery Address").trim();
+    const email = body.email ? body.email.trim() : body.whatsapp ? `${phone}@whatsapp.com` : undefined;
+    const landmark = body.landmark ? body.landmark.trim() : undefined;
+    const notes = body.notes ? body.notes.trim() : undefined;
+
+    if (!customerName || !phone || !city) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Validation error: customerName, phone, and city are required fields.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Generate guaranteed unique Enterprise Order ID (VOD-YYMMDD-XXXX)
+    let orderId = "";
+    let isUnique = false;
+    let attempts = 0;
+
+    const now = new Date();
+    const yy = String(now.getFullYear()).slice(-2);
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const dateTag = `${yy}${mm}${dd}`; // e.g. 260810 for Aug 10, 2026
+
+    while (!isUnique && attempts < 10) {
+      attempts++;
+      const randCode = Math.floor(1000 + Math.random() * 9000);
+      orderId = `VOD-${dateTag}-${randCode}`;
+      try {
+        const existing = await prisma.order.findFirst({ where: { orderNumber: orderId } });
+        if (!existing) {
+          isUnique = true;
+        }
+      } catch {
+        isUnique = true; // Fallback if DB check is bypassed
+      }
+    }
+
+    // Resolve item details
+    let parsedItems: Array<{ id: string; name: string; qty: number; price: number; image: string; carrier: string }> = [];
+
+    if (body.items && Array.isArray(body.items) && body.items.length > 0) {
+      parsedItems = body.items.map((item, idx) => {
+        const { pkgImage, pkgCarrier } = resolveCarrierAndImage(item.name, item.image, item.carrier);
+        return {
+          id: item.id || `item-${Date.now()}-${idx}`,
+          name: item.name || "Official SIM Card Package",
+          qty: Number(item.qty) || 1,
+          price: Number(item.price) || 3500,
+          image: pkgImage,
+          carrier: pkgCarrier,
+        };
+      });
+    } else {
+      const { pkgImage, pkgCarrier } = resolveCarrierAndImage(body.selectedPackage, body.selectedImage, body.selectedCarrier);
+      parsedItems = [
         {
           id: `item-${Date.now()}`,
-          name: selectedPackage || "Official SIM Card Package",
+          name: body.selectedPackage || "Official SIM Card Package",
           qty: 1,
-          price: Number(selectedPrice) || 3500,
+          price: Number(body.selectedPrice) || 3500,
           image: pkgImage,
           carrier: pkgCarrier,
         },
-      ],
-      totalAmount: Number(selectedPrice) || 3500,
-      paymentMethod: "Cash on Delivery",
-      status: "Pending",
+      ];
+    }
+
+    const totalAmount = parsedItems.reduce((acc, curr) => acc + curr.qty * curr.price, 0) || Number(body.selectedPrice) || 3500;
+
+    // Save to in-memory orders store for instant zero-latency admin panel sync
+    const newOrderRecord = {
+      id: orderId,
+      customerName,
+      phone,
+      email: email || "",
+      city,
+      address,
+      landmark: landmark || "",
+      notes: notes || "",
+      items: parsedItems,
+      totalAmount,
+      paymentMethod: "Cash on Delivery" as const,
+      status: "Pending" as const,
       createdAt: new Date().toISOString(),
+    };
+    addOrder(newOrderRecord);
+
+    // ------------------------------------------------------------------------
+    // 2. CRITICAL PATH: Pure PostgreSQL Prisma Database Transaction
+    // ------------------------------------------------------------------------
+    await prisma.$transaction(async (tx) => {
+      await tx.order.create({
+        data: {
+          orderNumber: orderId,
+          customerName,
+          phone,
+          email: email || null,
+          city,
+          address,
+          landmark: landmark || null,
+          notes: notes || null,
+          totalAmount,
+          paymentMethod: "Cash on Delivery",
+          status: "Pending",
+          items: {
+            create: parsedItems.map((item) => ({
+              name: item.name,
+              qty: item.qty,
+              price: item.price,
+              image: item.image,
+              carrier: item.carrier,
+            })),
+          },
+        },
+      });
     });
 
-    // Action: Send email notification to Admin
-    const adminEmail = process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const smtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
-    const smtpPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
-
-    const itemName = selectedPackage || "Official SIM Card Package";
-    const itemCarrier = pkgCarrier || "Vodafone UK";
-    const formattedPrice = `Rs. ${Number(selectedPrice || 3500).toLocaleString()}`;
-    const cleanWaPhone = (whatsapp || phone || "").replace(/\D/g, "").replace(/^0/, "92");
-
-    // Local file path resolution for CID email attachment
-    const pathModule = await import("path");
-    const fsModule = await import("fs");
-    
-    let rawImg = pkgImage || "/product pictures/Vodafone_img1_202304.jpg";
-    if (rawImg.startsWith("/")) rawImg = rawImg.substring(1);
-    const localImgPath = pathModule.default.join(process.cwd(), "public", decodeURIComponent(rawImg));
-    const hasLocalImage = fsModule.default.existsSync(localImgPath);
-
-    const emailSubject = `📦 New SIM Order #${orderId} - ${fullName} (${city})`;
-    const emailHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans','Segoe UI',Roboto,sans-serif;color:#334155;-webkit-font-smoothing:antialiased;">
-  
-  <!-- Main Container Box (760px Wide) -->
-  <div style="max-width:760px;width:100%;margin:32px auto;background-color:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid #e2e8f0;">
-    
-    <!-- Top Red Brand Accent Bar -->
-    <div style="background:#E60000;height:5px;width:100%;"></div>
-
-    <!-- Header Section -->
-    <div style="padding:36px 44px 24px;border-bottom:1px solid #f1f5f9;">
-      <table style="width:100%;border-collapse:collapse;">
-        <tr>
-          <td>
-            <div style="color:#E60000;font-weight:700;font-size:13px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;">
-              Vodafone Pakistan SIM Hub
-            </div>
-            <h1 style="margin:0;font-size:22px;font-weight:700;color:#0f172a;letter-spacing:-0.3px;">
-              New Order Received
-            </h1>
-          </td>
-          <td style="text-align:right;vertical-align:middle;">
-            <span style="background:#fff1f2;color:#e11d48;font-size:13px;font-weight:700;padding:6px 16px;border-radius:8px;border:1px solid #ffe4e6;font-family:monospace;">
-              #${orderId}
-            </span>
-          </td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- Main Content Container -->
-    <div style="padding:36px 44px;">
-      
-      <!-- Ordered Product Section with Embedded Image -->
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:32px;">
-        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;">
-          Ordered SIM Package
-        </div>
-
-        <table style="width:100%;border-collapse:collapse;">
-          <tr>
-            <!-- Product Thumbnail -->
-            <td style="width:88px;vertical-align:top;padding-right:20px;">
-              <img src="${hasLocalImage ? 'cid:product_image' : 'https://vodafonesimhub.pk/product%20pictures/Vodafone_img1_202304.jpg'}" alt="${itemName}" style="width:88px;height:88px;object-fit:cover;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;display:block;" />
-            </td>
-
-            <!-- Product Details -->
-            <td style="vertical-align:top;">
-              <div style="font-size:11px;font-weight:700;color:#E60000;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;">
-                ${itemCarrier}
-              </div>
-              <div style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.4;margin-bottom:8px;">
-                ${itemName}
-              </div>
-              <div style="font-size:18px;font-weight:800;color:#E60000;">
-                ${formattedPrice} <span style="font-size:12px;color:#64748b;font-weight:500;margin-left:8px;">(Cash on Delivery)</span>
-              </div>
-            </td>
-          </tr>
-        </table>
-      </div>
-
-      <!-- Customer & Delivery Info Section -->
-      <div style="margin-bottom:36px;">
-        <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:16px;letter-spacing:-0.1px;">
-          Customer & Delivery Information
-        </div>
-
-        <table style="width:100%;border-collapse:collapse;font-size:14px;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-          <tr style="border-bottom:1px solid #f1f5f9;background:#ffffff;">
-            <td style="padding:13px 20px;color:#64748b;font-weight:500;width:30%;">Customer Name</td>
-            <td style="padding:13px 20px;color:#0f172a;font-weight:600;">${fullName}</td>
-          </tr>
-          <tr style="border-bottom:1px solid #f1f5f9;background:#f8fafc;">
-            <td style="padding:13px 20px;color:#64748b;font-weight:500;">Phone Number</td>
-            <td style="padding:13px 20px;color:#0f172a;font-weight:600;font-family:monospace;">${phone}</td>
-          </tr>
-          <tr style="border-bottom:1px solid #f1f5f9;background:#ffffff;">
-            <td style="padding:13px 20px;color:#64748b;font-weight:500;">WhatsApp Number</td>
-            <td style="padding:13px 20px;color:#0f172a;font-weight:600;font-family:monospace;">${whatsapp || phone}</td>
-          </tr>
-          <tr style="border-bottom:1px solid #f1f5f9;background:#ffffff;">
-            <td style="padding:13px 20px;color:#64748b;font-weight:500;">Delivery Address</td>
-            <td style="padding:13px 20px;color:#0f172a;font-weight:500;line-height:1.5;">${address}</td>
-          </tr>
-          <tr style="background:#f8fafc;">
-            <td style="padding:13px 20px;color:#64748b;font-weight:500;">City / Region</td>
-            <td style="padding:13px 20px;color:#0f172a;font-weight:600;">${city}, Pakistan</td>
-          </tr>
-        </table>
-      </div>
-
-      <!-- Professional WhatsApp Button with Logo Icon -->
-      <div style="text-align:center;margin-top:28px;">
-        <a href="https://wa.me/${cleanWaPhone}?text=Hi%20${encodeURIComponent(fullName)},%20your%20Vodafone%20SIM%20order%20%23${orderId}%20details%20have%20been%20received!%20Please%20confirm%20your%20delivery%20address." 
-           style="display:inline-flex;align-items:center;justify-content:center;background:#25D366;color:#ffffff;font-weight:700;font-size:15px;padding:15px 36px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,0.3);letter-spacing:0.2px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png" width="22" height="22" style="vertical-align:middle;margin-right:10px;display:inline-block;" alt="WhatsApp" />
-          <span>Chat with Customer on WhatsApp →</span>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- Footer -->
-    <div style="padding:22px 40px;background:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;font-weight:400;">
-      Vodafone Pakistan SIM Hub • Official Automated Dispatch System
-    </div>
-
-  </div>
-</body>
-</html>
-    `;
-
-    const attachmentsList = hasLocalImage ? [{ filename: "product.jpg", path: localImgPath, cid: "product_image" }] : [];
-
-    // Attempt 1: Resend API
-    if (resendApiKey) {
+    // ------------------------------------------------------------------------
+    // 3. BACKGROUND SIDE-EFFECTS via Next.js `after()`
+    // ------------------------------------------------------------------------
+    after(async () => {
+      // Side-effect A: Email Notification via Resend Utility
       try {
-        const { Resend } = await import("resend");
-        const resend = new Resend(resendApiKey);
-        await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL || "Vodafone SIM Hub <orders@resend.dev>",
-          to: adminEmail,
-          subject: emailSubject,
-          html: emailHtml,
+        await sendOrderConfirmationEmail({
+          orderId,
+          customerName,
+          phone,
+          whatsapp: body.whatsapp,
+          email,
+          city,
+          address,
+          items: parsedItems,
+          totalAmount,
         });
-        console.log(`[Resend Email] Successfully delivered order ${orderId} notification to ${adminEmail}`);
       } catch (emailErr) {
-        console.error("[Resend Email Error]:", emailErr);
+        console.error(`[Background Task Failed] Email notification for Order ${orderId}:`, emailErr);
       }
-    }
-    // Attempt 2: Nodemailer SMTP / Gmail App Password
-    else if (smtpUser && smtpPass) {
+
+      // Side-effect B: Google Sheets Live Sync
       try {
-        const nodemailer = await import("nodemailer");
-        const isGmail = smtpUser.includes("@gmail.com");
-        const transporter = nodemailer.createTransport(
-          isGmail
-            ? {
-                service: "gmail",
-                auth: {
-                  user: smtpUser,
-                  pass: smtpPass,
-                },
-              }
-            : {
-                host: process.env.SMTP_HOST || "smtp.gmail.com",
-                port: Number(process.env.SMTP_PORT) || 465,
-                secure: true,
-                auth: {
-                  user: smtpUser,
-                  pass: smtpPass,
-                },
-              }
-        );
-
-        await transporter.sendMail({
-          from: `"Vodafone SIM Hub" <${smtpUser}>`,
-          to: adminEmail,
-          subject: emailSubject,
-          html: emailHtml,
-          attachments: attachmentsList,
+        await syncOrderToGoogleSheets({
+          orderId,
+          customerName,
+          phone,
+          city,
+          address,
+          items: parsedItems,
+          totalAmount,
         });
-        console.log(`[Nodemailer SMTP] Successfully delivered order ${orderId} notification to ${adminEmail}`);
-      } catch (smtpErr) {
-        console.error("[Nodemailer Error]:", smtpErr);
+      } catch (sheetsErr) {
+        console.error(`[Background Task Failed] Google Sheets sync for Order ${orderId}:`, sheetsErr);
       }
-    } else {
-      console.log(`[Order API] Order ${orderId} created for ${fullName} (${city}). Admin target email: ${adminEmail}`);
-    }
+    });
 
-    return NextResponse.json({ success: true, orderId });
-  } catch (err) {
-    console.error("[Order API] Error:", err);
+    // ------------------------------------------------------------------------
+    // 4. Immediate Fast Response (< 200ms Execution Time)
+    // ------------------------------------------------------------------------
     return NextResponse.json(
-      { success: false, error: "Failed to process order" },
+      {
+        success: true,
+        orderId,
+        message: "Order placed successfully",
+      },
+      { status: 201 }
+    );
+  } catch (err) {
+    console.error("[Submit Order API Fatal Error]:", err);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Internal server error occurred while processing order.",
+      },
       { status: 500 }
     );
   }

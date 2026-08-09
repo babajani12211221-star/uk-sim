@@ -85,9 +85,9 @@ const defaultProducts: ProductItem[] = [
 export default function ProductDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }> | { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const unwrappedParams = typeof (params as any)?.then === "function" ? use(params as Promise<{ slug: string }>) : (params as { slug: string });
+  const unwrappedParams = use(params);
   const rawSlug = unwrappedParams?.slug || "";
   const slug = decodeURIComponent(rawSlug);
 

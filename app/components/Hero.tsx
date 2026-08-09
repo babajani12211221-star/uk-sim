@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, MessageCircle, Shield, Truck } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -134,21 +134,6 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
               <MessageCircle className="w-4 h-4" />
               Order via WhatsApp
             </motion.a>
-          </div>
-
-          {/* Trust Badges */}
-          <div className="mt-10 flex items-center justify-center gap-6 text-white/50 text-xs">
-            <span className="flex items-center gap-1.5">
-              <Truck className="w-4 h-4" />
-              Free Shipping
-            </span>
-            <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span className="flex items-center gap-1.5">
-              <Shield className="w-4 h-4" />
-              100% Genuine
-            </span>
-            <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span>10,000+ Sold</span>
           </div>
         </motion.div>
       </div>
