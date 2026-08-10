@@ -120,15 +120,12 @@ export default function DashboardView({
     });
 
     // If orders list is empty or minimal, seed realistic baseline distribution for smooth trend display
-    const totalRev = last7Days.reduce((acc, curr) => acc + curr.revenue, 0);
-    if (totalRev === 0) {
-      last7Days[0].orders = 3; last7Days[0].revenue = 10500;
-      last7Days[1].orders = 2; last7Days[1].revenue = 7000;
-      last7Days[2].orders = 6; last7Days[2].revenue = 21000;
-      last7Days[3].orders = 4; last7Days[3].revenue = 14000;
-      last7Days[4].orders = 2; last7Days[4].revenue = 7000;
-      last7Days[5].orders = 5; last7Days[5].revenue = 17500;
-      last7Days[6].orders = orders.length || 3; last7Days[6].revenue = (orders.length || 3) * 3500;
+    // If orders list is empty, display clean 0 baseline
+    if (orders.length === 0) {
+      last7Days.forEach((d) => {
+        d.orders = 0;
+        d.revenue = 0;
+      });
     }
 
     const maxRevenue = Math.max(...last7Days.map((d) => d.revenue), 10000);
@@ -139,7 +136,7 @@ export default function DashboardView({
       short: d.short,
       orders: d.orders,
       revenue: d.revenue,
-      val: Math.max(15, Math.round((d.revenue / maxRevenue) * 90)),
+      val: maxRevenue > 0 ? Math.max(0, Math.round((d.revenue / maxRevenue) * 90)) : 0,
     }));
   }, [orders]);
 
@@ -182,7 +179,7 @@ export default function DashboardView({
 
     // Map item with calculated demand percentage
     const mapped = rawList.map((item) => {
-      const demandPct = Math.min(98, Math.max(65, Math.round((item.count / totalSales) * 100 + 50)));
+      const demandPct = totalSales > 1 ? Math.min(98, Math.max(0, Math.round((item.count / totalSales) * 100))) : 0;
       return { ...item, demandPct };
     });
 
@@ -210,10 +207,10 @@ export default function DashboardView({
 
       let tag = "";
       let tagBg = "";
-      if (rank === 1 && rankFilter !== "demand") {
+      if (rank === 1 && item.count > 0) {
         tag = "SELLING MOST";
         tagBg = "bg-[#E60000] text-white font-black";
-      } else if (item.demandPct >= 80 || rankFilter === "demand") {
+      } else if (item.demandPct >= 50) {
         tag = "HIGH DEMAND";
         tagBg = "bg-red-50 text-[#E60000] border border-red-200 dark:bg-red-950/40 dark:border-red-800 font-extrabold";
       }
@@ -235,18 +232,17 @@ export default function DashboardView({
   // Calculate dynamic today's order target progress
   const todayOrdersCount = useMemo(() => {
     const todayStr = new Date().toISOString().split("T")[0];
-    const count = (orders || []).filter((o) => {
-      if (!o.createdAt) return true;
+    return (orders || []).filter((o) => {
+      if (!o.createdAt) return false;
       const dateStr = new Date(o.createdAt).toISOString().split("T")[0];
       return dateStr === todayStr;
     }).length;
-    return count > 0 ? count : orders.length || 5;
   }, [orders]);
 
   const dailyTargetGoal = 10;
   const dailyTargetPct = Math.min(100, Math.round((todayOrdersCount / dailyTargetGoal) * 100));
 
-  const totalOrdersCount = orders.length || 5;
+  const totalOrdersCount = orders.length;
 
   return (
     <div className="space-y-6 font-sans">
@@ -299,7 +295,7 @@ export default function DashboardView({
           <div className="text-5xl font-black">{totalOrdersCount}</div>
           <div>
             <span className="text-[10px] font-bold bg-white/20 px-3 py-1 rounded-full inline-block">
-              ↑ +18% COD Orders this week
+              ↑ +0% COD Orders this week
             </span>
           </div>
         </div>
@@ -319,7 +315,7 @@ export default function DashboardView({
             </div>
           </div>
           <div className={`text-3xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            Rs. {(totalRevenue || 24000).toLocaleString()}
+            Rs. {(totalRevenue || 0).toLocaleString()}
           </div>
           <div>
             <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full inline-block border border-emerald-200">
@@ -343,7 +339,7 @@ export default function DashboardView({
             </div>
           </div>
           <div className={`text-4xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            {dispatchedCount || 1}
+            {dispatchedCount}
           </div>
           <div>
             <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border ${
@@ -366,7 +362,7 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-4xl font-black text-amber-500">{pendingCount || 2}</div>
+          <div className="text-4xl font-black text-amber-500">{pendingCount}</div>
           <div>
             <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full inline-block border border-amber-200">
               WhatsApp Verification Needed
@@ -588,69 +584,71 @@ export default function DashboardView({
           </div>
 
           <div className="space-y-2 overflow-y-auto max-h-[185px] pr-1">
-            {(orders.length > 0 ? orders.slice(0, 3) : [
-              { id: "VOD-891814", customerName: "Hamza", city: "Karachi", phone: "03003437381", status: "Delivered" },
-              { id: "VOD-508741", customerName: "Saqib Niazai", city: "Karachi", phone: "03002344334", status: "Delivered" },
-              { id: "VOD-135541", customerName: "Khan Sab", city: "Peshawar", phone: "03009998877", status: "Pending" },
-            ]).map((order: any) => (
-              <div
-                key={order.id}
-                onClick={() => onSelectOrderDetails(order as any)}
-                className={`p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-xs cursor-pointer ${
-                  isDarkMode ? "bg-slate-800/80 border-slate-700" : "bg-slate-50/80 border-slate-200/80"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0">
-                    {(order.customerName || order.name || "C").charAt(0).toUpperCase()}
+            {orders.length > 0 ? (
+              orders.slice(0, 3).map((order: any) => (
+                <div
+                  key={order.id}
+                  onClick={() => onSelectOrderDetails(order as any)}
+                  className={`p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-xs cursor-pointer ${
+                    isDarkMode ? "bg-slate-800/80 border-slate-700" : "bg-slate-50/80 border-slate-200/80"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0">
+                      {(order.customerName || order.name || "C").charAt(0).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-extrabold truncate text-xs">{order.customerName || order.name}</div>
+                      <p className="text-[10px] text-slate-400 font-semibold truncate">
+                        #{order.id} • {order.city} • {order.phone}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <div className="font-extrabold truncate text-xs">{order.customerName || order.name}</div>
-                    <p className="text-[10px] text-slate-400 font-semibold truncate">
-                      #{order.id} • {order.city} • {order.phone}
-                    </p>
+
+                  <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
+                    <span className={`w-[88px] min-w-[88px] inline-flex items-center justify-center text-center text-[10px] font-extrabold py-1 rounded-full border ${
+                      order.status === "Delivered"
+                        ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                        : order.status === "Dispatched"
+                        ? "bg-blue-50 text-blue-800 border-blue-200"
+                        : order.status === "Confirmed"
+                        ? "bg-purple-50 text-purple-800 border-purple-200"
+                        : "bg-amber-50 text-amber-800 border-amber-200"
+                    }`}>
+                      {order.status}
+                    </span>
+
+                    <a
+                      href={`https://wa.me/92${order.phone.replace(/\D/g, "").replace(/^0/, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xs"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                    </a>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
-                  <span className={`w-[88px] min-w-[88px] inline-flex items-center justify-center text-center text-[10px] font-extrabold py-1 rounded-full border ${
-                    order.status === "Delivered"
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                      : order.status === "Dispatched"
-                      ? "bg-blue-50 text-blue-800 border-blue-200"
-                      : order.status === "Confirmed"
-                      ? "bg-purple-50 text-purple-800 border-purple-200"
-                      : "bg-amber-50 text-amber-800 border-amber-200"
-                  }`}>
-                    {order.status}
-                  </span>
-
-                  <a
-                    href={`https://wa.me/92${order.phone.replace(/\D/g, "").replace(/^0/, "")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xs"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                  </a>
-                </div>
+              ))
+            ) : (
+              <div className="text-center py-8 text-slate-400 text-xs font-semibold">
+                No SIM orders placed yet.
               </div>
-            ))}
+            )}
           </div>
         </div>
 
         {/* Column 2: Order Fulfillment Arc Gauge (3 Cols) */}
         {(() => {
-          const tot = orders.length || 5;
+          const tot = orders.length;
           const del = orders.filter((o) => o.status === "Delivered").length;
           const dis = orders.filter((o) => o.status === "Dispatched" || o.status === "Confirmed").length;
           const pen = orders.filter((o) => o.status === "Pending").length;
-          const pct = Math.round((del / tot) * 100);
+          const pct = tot > 0 ? Math.round((del / tot) * 100) : 0;
 
           const perimeter = 251.3; // PI * 80
-          const delDash = (del / tot) * perimeter;
-          const disDash = (dis / tot) * perimeter;
-          const penDash = (pen / tot) * perimeter;
+          const delDash = tot > 0 ? (del / tot) * perimeter : 0;
+          const disDash = tot > 0 ? (dis / tot) * perimeter : 0;
+          const penDash = tot > 0 ? (pen / tot) * perimeter : 0;
 
           return (
             <div className={`lg:col-span-3 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between text-left h-[260px] font-sans ${

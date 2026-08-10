@@ -143,7 +143,7 @@ export default function AdminSidebar({
             "All SIM Orders",
             ShoppingBag,
             <span className="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-              {ordersCount || 5}
+              {ordersCount}
             </span>
           )}
 
@@ -152,7 +152,7 @@ export default function AdminSidebar({
             "Pending COD",
             Clock,
             <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-200">
-              {pendingCount || 2}
+              {pendingCount}
             </span>
           )}
 
@@ -161,7 +161,7 @@ export default function AdminSidebar({
             "Courier In-Transit",
             Truck,
             <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-blue-200">
-              {dispatchedCount || 1}
+              {dispatchedCount}
             </span>
           )}
 
@@ -170,7 +170,7 @@ export default function AdminSidebar({
             "Completed Deliveries",
             CheckCircle2,
             <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-200">
-              {deliveredCount || 2}
+              {deliveredCount}
             </span>
           )}
         </div>
@@ -188,7 +188,7 @@ export default function AdminSidebar({
             "Manage SIM Catalog",
             Package,
             <span className="bg-[#E60000] text-white text-[10px] font-black px-2 py-0.5 rounded-full">
-              {productsCount || 3}
+              {productsCount}
             </span>
           )}
         </div>
