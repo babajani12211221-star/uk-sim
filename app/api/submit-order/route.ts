@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "../../../lib/prisma";
-import { addOrder } from "../../../lib/ordersStore";
+import { addOrderAsync } from "../../../lib/ordersStore";
 import { sendOrderConfirmationEmail } from "../../../lib/email";
 
 // ============================================================================
