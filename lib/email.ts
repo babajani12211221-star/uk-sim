@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 // ============================================================================
 // TypeScript Interfaces for Transactional Emails
@@ -135,57 +136,79 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 }
 
 // ============================================================================
-// Core Email Dispatcher via Resend API
+// Core Email Dispatcher via Resend API or Gmail SMTP
 // ============================================================================
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
-  try {
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const adminEmail = process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
-    const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone SIM Hub <orders@resend.dev>";
+  const adminEmail = process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
+  const gmailUser = process.env.GMAIL_USER || adminEmail;
+  const gmailPass = process.env.GMAIL_PASS;
+  const resendApiKey = process.env.RESEND_API_KEY;
 
-    if (!resendApiKey) {
-      console.warn(`[Resend Email Warning] RESEND_API_KEY is not set in environment. Skipping email for Order ${orderData.orderId}.`);
-      return false;
+  // 1. Try Gmail SMTP first if GMAIL_PASS is configured
+  if (gmailUser && gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: gmailUser,
+          pass: gmailPass,
+        },
+      });
+
+      const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
+      const html = buildOrderEmailHtml(orderData);
+
+      await transporter.sendMail({
+        from: `Vodafone SIM Hub <${gmailUser}>`,
+        to: adminEmail,
+        subject: emailSubject,
+        html,
+      });
+
+      console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${adminEmail}`);
+      return true;
+    } catch (gmailErr) {
+      console.error(`[Gmail SMTP Error] Order ${orderData.orderId}:`, gmailErr);
     }
-
-    const resend = new Resend(resendApiKey);
-    const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
-    const html = buildOrderEmailHtml(orderData);
-
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: adminEmail,
-      subject: emailSubject,
-      html,
-    });
-
-    if (error) {
-      console.error(`[Resend Email Error] Order ${orderData.orderId}:`, error);
-      return false;
-    }
-
-    console.log(`[Resend Email Success] Delivered notification for Order ${orderData.orderId} to ${adminEmail}`);
-    return true;
-  } catch (err) {
-    console.error(`[Resend Email Exception] Order ${orderData.orderId}:`, err);
-    return false;
   }
+
+  // 2. Try Resend API if RESEND_API_KEY is configured
+  if (resendApiKey) {
+    try {
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone SIM Hub <orders@resend.dev>";
+      const resend = new Resend(resendApiKey);
+      const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
+      const html = buildOrderEmailHtml(orderData);
+
+      const { error } = await resend.emails.send({
+        from: fromEmail,
+        to: adminEmail,
+        subject: emailSubject,
+        html,
+      });
+
+      if (!error) {
+        console.log(`[Resend Email Success] Delivered notification for Order ${orderData.orderId} to ${adminEmail}`);
+        return true;
+      }
+      console.error(`[Resend Email Error] Order ${orderData.orderId}:`, error);
+    } catch (resendErr) {
+      console.error(`[Resend Email Exception] Order ${orderData.orderId}:`, resendErr);
+    }
+  }
+
+  console.warn(`[Email Notice] Neither Gmail App Password nor Resend API Key succeeded for Order ${orderData.orderId}.`);
+  return false;
 }
 
 export async function sendOtpEmailResend(email: string, otp: string): Promise<boolean> {
-  try {
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone Admin Security <security@resend.dev>";
+  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
+  const gmailPass = process.env.GMAIL_PASS;
+  const resendApiKey = process.env.RESEND_API_KEY;
 
-    if (!resendApiKey) {
-      console.warn(`[Resend OTP Warning] RESEND_API_KEY is not set. OTP code: ${otp}`);
-      return false;
-    }
-
-    const resend = new Resend(resendApiKey);
-    const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
-    const html = `
+  const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
+  const html = `
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
@@ -198,19 +221,43 @@ export async function sendOtpEmailResend(email: string, otp: string): Promise<bo
   </div>
 </body>
 </html>
-    `;
+  `;
 
-    await resend.emails.send({
-      from: fromEmail,
-      to: email,
-      subject,
-      html,
-    });
-
-    console.log(`[Resend OTP Success] Sent reset code to ${email}`);
-    return true;
-  } catch (err) {
-    console.error(`[Resend OTP Error] Failed to send OTP to ${email}:`, err);
-    return false;
+  if (gmailUser && gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: { user: gmailUser, pass: gmailPass },
+      });
+      await transporter.sendMail({
+        from: `Vodafone Admin Security <${gmailUser}>`,
+        to: email,
+        subject,
+        html,
+      });
+      console.log(`[Gmail SMTP Success] Sent reset code to ${email}`);
+      return true;
+    } catch (err) {
+      console.error(`[Gmail SMTP Error] Failed to send OTP to ${email}:`, err);
+    }
   }
+
+  if (resendApiKey) {
+    try {
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone Admin Security <security@resend.dev>";
+      const resend = new Resend(resendApiKey);
+      await resend.emails.send({
+        from: fromEmail,
+        to: email,
+        subject,
+        html,
+      });
+      console.log(`[Resend OTP Success] Sent reset code to ${email}`);
+      return true;
+    } catch (err) {
+      console.error(`[Resend OTP Error] Failed to send OTP to ${email}:`, err);
+    }
+  }
+
+  return false;
 }
