@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 
 const supabaseUrl =
-  "postgresql://postgres.iiyyclaurudjyfjgpzvp:4%21%3D%40.SGj%21%26%26RszL@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true";
+  "postgresql://postgres.iiyyclaurudjyfjgpzvp:4%21%3D%40.SGj%21%26%26RszL@aws-0-ap-south-1.pooler.supabase.com:5432/postgres";
 
 const dbUrl = process.env.DATABASE_URL || supabaseUrl;
 
@@ -19,6 +19,7 @@ export const prisma =
   });
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
+
 
 
 
