@@ -229,33 +229,31 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
     addOrder(newOrderRecord);
 
     // ------------------------------------------------------------------------
-    // 2. CRITICAL PATH: Pure PostgreSQL Prisma Database Transaction
+    // 2. CRITICAL PATH: Pure PostgreSQL Prisma Database Insertion
     // ------------------------------------------------------------------------
-    await prisma.$transaction(async (tx) => {
-      await tx.order.create({
-        data: {
-          orderNumber: orderId,
-          customerName,
-          phone,
-          email: email || null,
-          city,
-          address,
-          landmark: landmark || null,
-          notes: notes || null,
-          totalAmount,
-          paymentMethod: "Cash on Delivery",
-          status: "Pending",
-          items: {
-            create: parsedItems.map((item) => ({
-              name: item.name,
-              qty: item.qty,
-              price: item.price,
-              image: item.image,
-              carrier: item.carrier,
-            })),
-          },
+    await prisma.order.create({
+      data: {
+        orderNumber: orderId,
+        customerName,
+        phone,
+        email: email || null,
+        city,
+        address,
+        landmark: landmark || null,
+        notes: notes || null,
+        totalAmount,
+        paymentMethod: "Cash on Delivery",
+        status: "Pending",
+        items: {
+          create: parsedItems.map((item) => ({
+            name: item.name,
+            qty: item.qty,
+            price: item.price,
+            image: item.image,
+            carrier: item.carrier,
+          })),
         },
-      });
+      },
     });
 
     // ------------------------------------------------------------------------
