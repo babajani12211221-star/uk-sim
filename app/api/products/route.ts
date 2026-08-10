@@ -1,9 +1,19 @@
 import { NextResponse } from "next/server";
-import { getStoredProductsAsync, addProduct } from "../../../lib/productsStore";
+import { getStoredProductsAsync, addProductAsync } from "../../../lib/productsStore";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   const products = await getStoredProductsAsync();
-  return NextResponse.json({ success: true, products });
+  return NextResponse.json(
+    { success: true, products },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+      },
+    }
+  );
 }
 
 export async function POST(request: Request) {
@@ -18,7 +28,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const createdProduct = addProduct({
+    const createdProduct = await addProductAsync({
       name,
       category: category || "Vodafone UK",
       price: Number(price),
@@ -30,7 +40,14 @@ export async function POST(request: Request) {
       isBestSeller: Boolean(isBestSeller),
     });
 
-    return NextResponse.json({ success: true, product: createdProduct });
+    return NextResponse.json(
+      { success: true, product: createdProduct },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to create product." },

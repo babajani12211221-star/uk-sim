@@ -99,7 +99,7 @@ function AdminOrdersDashboardContent() {
   const fetchOrdersData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/orders");
+      const res = await fetch("/api/orders", { cache: "no-store" });
       const data = await res.json();
       const fetchedOrders: Order[] = Array.isArray(data) ? data : data?.orders || [];
       
@@ -134,7 +134,7 @@ function AdminOrdersDashboardContent() {
   const fetchProductsData = async () => {
     setProductLoading(true);
     try {
-      const res = await fetch("/api/products");
+      const res = await fetch("/api/products", { cache: "no-store" });
       const data = await res.json();
       if (Array.isArray(data)) {
         setProducts(data);
@@ -150,7 +150,7 @@ function AdminOrdersDashboardContent() {
 
   const fetchBlogsData = async () => {
     try {
-      const res = await fetch("/api/blogs");
+      const res = await fetch("/api/blogs", { cache: "no-store" });
       const data = await res.json();
       if (Array.isArray(data)) setBlogs(data);
     } catch (err) {
@@ -227,13 +227,20 @@ function AdminOrdersDashboardContent() {
 
   // Handlers
   const handleStatusChange = async (id: string, newStatus: Order["status"]) => {
+    // 1. Optimistic UI update for immediate response
+    setOrders((prevOrders) =>
+      prevOrders.map((o) => (o.id === id ? { ...o, status: newStatus } : o))
+    );
+
     try {
       const res = await fetch(`/api/orders/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
-      if (res.ok) fetchOrdersData();
+      if (res.ok) {
+        await fetchOrdersData();
+      }
     } catch (err) {
       console.error("Failed to update status:", err);
     }
@@ -241,6 +248,7 @@ function AdminOrdersDashboardContent() {
 
   const handleDeleteOrder = async (id: string) => {
     if (!confirm("Are you sure you want to delete this order?")) return;
+    setOrders((prevOrders) => prevOrders.filter((o) => o.id !== id));
     try {
       const res = await fetch(`/api/orders/${id}`, { method: "DELETE" });
       if (res.ok) fetchOrdersData();

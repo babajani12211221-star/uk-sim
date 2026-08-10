@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { updateOrderStatus, deleteOrder } from "../../../../lib/ordersStore";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // PATCH /api/orders/[id] - Update order status (Pending -> Dispatched -> Delivered)
 export async function PATCH(
   request: Request,
@@ -26,7 +29,15 @@ export async function PATCH(
       );
     }
 
-    return NextResponse.json({ success: true, order: updated }, { status: 200 });
+    return NextResponse.json(
+      { success: true, order: updated },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to update order" },
@@ -53,7 +64,12 @@ export async function DELETE(
 
     return NextResponse.json(
       { success: true, message: "Order deleted successfully" },
-      { status: 200 }
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
     );
   } catch (error) {
     return NextResponse.json(

@@ -1,12 +1,23 @@
 import { NextResponse } from "next/server";
-import { getStoredOrdersAsync, addOrder, Order } from "../../../lib/ordersStore";
+import { getStoredOrdersAsync, addOrderAsync, Order } from "../../../lib/ordersStore";
 import { sendOrderConfirmationEmail } from "../../../lib/email";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 // GET /api/orders - Fetch all orders live from PostgreSQL / store for Admin & Trackers
 export async function GET() {
   try {
     const orders = await getStoredOrdersAsync();
-    return NextResponse.json({ success: true, orders }, { status: 200 });
+    return NextResponse.json(
+      { success: true, orders },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to fetch orders" },
@@ -47,7 +58,7 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    const savedOrder = addOrder(newOrder);
+    const savedOrder = await addOrderAsync(newOrder);
 
     // Send real-time email notification via Resend utility (non-blocking)
     sendOrderConfirmationEmail({
@@ -67,7 +78,12 @@ export async function POST(request: Request) {
         message: "Order placed successfully",
         order: savedOrder,
       },
-      { status: 201 }
+      {
+        status: 201,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
     );
   } catch (error) {
     return NextResponse.json(

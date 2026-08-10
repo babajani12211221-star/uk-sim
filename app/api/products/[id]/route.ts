@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { updateProduct, deleteProduct } from "../../../../lib/productsStore";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
@@ -17,7 +20,14 @@ export async function PATCH(
       );
     }
 
-    return NextResponse.json({ success: true, product: updated });
+    return NextResponse.json(
+      { success: true, product: updated },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to update product." },
@@ -41,7 +51,14 @@ export async function DELETE(
       );
     }
 
-    return NextResponse.json({ success: true, message: "Product deleted successfully." });
+    return NextResponse.json(
+      { success: true, message: "Product deleted successfully." },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
   } catch (error) {
     return NextResponse.json(
       { success: false, message: "Failed to delete product." },

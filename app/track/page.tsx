@@ -68,7 +68,7 @@ function TrackContent() {
     setSearched(true);
 
     try {
-      const res = await fetch("/api/orders");
+      const res = await fetch("/api/orders", { cache: "no-store" });
       const data = await res.json();
 
       if (data.success && Array.isArray(data.orders)) {
