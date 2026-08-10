@@ -228,19 +228,22 @@ export async function getStoredOrdersAsync(): Promise<Order[]> {
 
     const mappedDbOrders = dbOrders.map(mapPrismaOrder);
 
-    // Combine database orders FIRST, followed by in-memory new orders and initial mock orders
-    // This ensures updated PostgreSQL status overrides stale mock or memory entries
-    const allCombined = [...mappedDbOrders, ...IN_MEMORY_NEW_ORDERS, ...INITIAL_MOCK_ORDERS];
-    const seen = new Set<string>();
-    const uniqueOrders: Order[] = [];
-    for (const o of allCombined) {
-      if (!seen.has(o.id)) {
-        seen.add(o.id);
-        uniqueOrders.push(o);
+    // If PostgreSQL database has records, DB is our SINGLE SOURCE OF TRUTH!
+    if (mappedDbOrders.length > 0) {
+      const allCombined = [...mappedDbOrders, ...IN_MEMORY_NEW_ORDERS];
+      const seen = new Set<string>();
+      const uniqueOrders: Order[] = [];
+      for (const o of allCombined) {
+        if (!seen.has(o.id)) {
+          seen.add(o.id);
+          uniqueOrders.push(o);
+        }
       }
+      return uniqueOrders;
     }
 
-    return uniqueOrders;
+    // Only if database has 0 records, fallback to initial mock list
+    return INITIAL_MOCK_ORDERS;
   } catch (err) {
     console.error("[Prisma ORM Warning] Using fallback initial orders:", err);
     const allCombined = [...IN_MEMORY_NEW_ORDERS, ...INITIAL_MOCK_ORDERS];
