@@ -257,32 +257,61 @@ export async function getStoredOrdersAsync(): Promise<Order[]> {
 }
 
 export async function getOrderById(orderNumber: string): Promise<Order | null> {
+  const cleanId = orderNumber.trim().replace(/^#/, "");
+  const normDashSearch = cleanId.replace(/[\u2010-\u2015\u2212]/g, "-");
+
   try {
     // 1. Always check database FIRST for ground truth
-    const dbOrder = await prisma.order.findUnique({
-      where: { orderNumber },
+    let dbOrder = await prisma.order.findUnique({
+      where: { orderNumber: normDashSearch },
       include: { items: true },
     });
+
+    if (!dbOrder) {
+      dbOrder = await prisma.order.findFirst({
+        where: {
+          OR: [
+            { orderNumber: { equals: normDashSearch, mode: "insensitive" } },
+            { orderNumber: { equals: cleanId, mode: "insensitive" } },
+            { phone: { contains: cleanId.replace(/\D/g, "") } },
+          ],
+        },
+        include: { items: true },
+      });
+    }
 
     if (dbOrder) {
       const mapped = mapPrismaOrder(dbOrder);
       // Sync memory cache with DB
-      const memIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === orderNumber);
+      const memIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === mapped.id);
       if (memIdx >= 0) IN_MEMORY_NEW_ORDERS[memIdx] = mapped;
-      const mockIdx = INITIAL_MOCK_ORDERS.findIndex((o) => o.id === orderNumber);
+      const mockIdx = INITIAL_MOCK_ORDERS.findIndex((o) => o.id === mapped.id);
       if (mockIdx >= 0) INITIAL_MOCK_ORDERS[mockIdx] = mapped;
       return mapped;
     }
 
-    // 2. Fallback to memory or initial mock
-    const memoryMatch = IN_MEMORY_NEW_ORDERS.find((o) => o.id === orderNumber);
+    // 2. Fallback to memory or initial mock with normalized comparison
+    const normTarget = cleanId.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+    const memoryMatch = IN_MEMORY_NEW_ORDERS.find(
+      (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
+    );
     if (memoryMatch) return memoryMatch;
 
-    return INITIAL_MOCK_ORDERS.find((o) => o.id === orderNumber) || null;
-  } catch (err) {
     return (
-      IN_MEMORY_NEW_ORDERS.find((o) => o.id === orderNumber) ||
-      INITIAL_MOCK_ORDERS.find((o) => o.id === orderNumber) ||
+      INITIAL_MOCK_ORDERS.find(
+        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
+      ) || null
+    );
+  } catch (err) {
+    const normTarget = cleanId.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    return (
+      IN_MEMORY_NEW_ORDERS.find(
+        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
+      ) ||
+      INITIAL_MOCK_ORDERS.find(
+        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
+      ) ||
       null
     );
   }

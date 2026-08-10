@@ -61,8 +61,8 @@ function TrackContent() {
   // Search function
   const handleTrack = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const cleanQuery = query.trim().replace(/^#/, "");
-    if (!cleanQuery) return;
+    const rawQuery = query.trim();
+    if (!rawQuery) return;
 
     setLoading(true);
     setSearched(true);
@@ -72,12 +72,23 @@ function TrackContent() {
       const data = await res.json();
 
       if (data.success && Array.isArray(data.orders)) {
-        const match = data.orders.find(
-          (o: OrderData) =>
+        const cleanQuery = rawQuery.replace(/^#/, "");
+        const normQuery = cleanQuery.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+        const cleanPhoneQuery = cleanQuery.replace(/\D/g, "");
+
+        const match = data.orders.find((o: OrderData) => {
+          const normId = o.id.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+          const normPhone = o.phone.replace(/\D/g, "");
+
+          return (
+            normId === normQuery ||
             o.id.toLowerCase() === cleanQuery.toLowerCase() ||
-            o.phone.includes(cleanQuery) ||
-            o.customerName.toLowerCase().includes(cleanQuery.toLowerCase())
-        );
+            o.id.toLowerCase().includes(cleanQuery.toLowerCase()) ||
+            (cleanPhoneQuery.length >= 7 && normPhone.includes(cleanPhoneQuery)) ||
+            (cleanQuery.length >= 3 && o.customerName.toLowerCase().includes(cleanQuery.toLowerCase()))
+          );
+        });
+
         setFoundOrder(match || null);
       } else {
         setFoundOrder(null);
