@@ -21,6 +21,17 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const getValidImageUrl = (src?: string) => {
+  if (!src || typeof src !== "string" || src.trim() === "") {
+    return "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80";
+  }
+  const trimmed = src.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+};
+
 export default function BlogListingPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
@@ -182,7 +193,7 @@ export default function BlogListingPage() {
                   <div>
                     <div className="relative aspect-[4/3] w-full bg-[#F6F7F9] overflow-hidden border-b border-slate-100">
                       <Image
-                        src={post.coverImage}
+                        src={getValidImageUrl(post.coverImage)}
                         alt={post.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"

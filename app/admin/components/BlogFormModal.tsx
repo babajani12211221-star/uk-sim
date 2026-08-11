@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, RefreshCw } from "lucide-react";
 
 interface BlogFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSaveSuccess: () => void;
+  editingArticle?: any | null;
   isDarkMode?: boolean;
 }
 
@@ -14,9 +15,11 @@ export default function BlogFormModal({
   isOpen,
   onClose,
   onSaveSuccess,
+  editingArticle,
   isDarkMode,
 }: BlogFormModalProps) {
   const [blogForm, setBlogForm] = useState({
+    id: "",
     title: "",
     category: "TikTok Live",
     author: "Vodafone SIM Desk",
@@ -28,14 +31,43 @@ export default function BlogFormModal({
   });
   const [saving, setSaving] = useState(false);
 
+  useEffect(() => {
+    if (editingArticle) {
+      setBlogForm({
+        id: editingArticle.id || "",
+        title: editingArticle.title || "",
+        category: editingArticle.category || "TikTok Live",
+        author: editingArticle.author || "Vodafone SIM Desk",
+        coverImage: editingArticle.coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+        readTime: editingArticle.readTime || "5 min read",
+        excerpt: editingArticle.excerpt || "",
+        content: editingArticle.content || "",
+        keywords: Array.isArray(editingArticle.keywords) ? editingArticle.keywords.join(", ") : (editingArticle.keywords || ""),
+      });
+    } else {
+      setBlogForm({
+        id: "",
+        title: "",
+        category: "TikTok Live",
+        author: "Vodafone SIM Desk",
+        coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+        readTime: "5 min read",
+        excerpt: "",
+        content: "",
+        keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
+      });
+    }
+  }, [editingArticle, isOpen]);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     try {
+      const isEditing = Boolean(blogForm.id);
       const res = await fetch("/api/blogs", {
-        method: "POST",
+        method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(blogForm),
       });

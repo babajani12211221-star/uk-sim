@@ -210,14 +210,15 @@ export default function OrderDetailModal({
 
         {/* Footer Actions */}
         <div
-          className={`p-4 border-t flex items-center justify-between gap-3 ${isDarkMode ? "bg-slate-900 border-slate-800" : "bg-slate-50 border-slate-200"
-            }`}
+          className={`p-4 border-t flex items-center justify-between gap-3 ${
+            isDarkMode ? "bg-slate-900 border-slate-800" : "bg-slate-50 border-slate-200/80"
+          }`}
         >
           <a
             href={`https://wa.me/92${order.phone.replace(/^0/, "")}?text=Hi%20${encodeURIComponent(order.customerName)},%20your%20Vodafone%20SIM%20order%20%23${order.id}%20details.`}
             target="_blank"
             rel="noreferrer"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black px-4 py-2.5 rounded-full transition-all flex items-center gap-1.5 shadow-md shadow-emerald-600/20"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all flex items-center gap-2 shadow-md shadow-emerald-600/20 uppercase tracking-wider cursor-pointer"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp Customer</span>
@@ -225,9 +226,9 @@ export default function OrderDetailModal({
 
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-extrabold rounded-full transition-all cursor-pointer"
+            className="px-7 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-black rounded-full transition-all cursor-pointer shadow-md uppercase tracking-wider border border-slate-800"
           >
-            Close
+            Close Window
           </button>
         </div>
       </div>

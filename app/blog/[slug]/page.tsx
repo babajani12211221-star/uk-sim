@@ -27,6 +27,17 @@ import {
 } from "lucide-react";
 import Script from "next/script";
 
+const getValidImageUrl = (src?: string) => {
+  if (!src || typeof src !== "string" || src.trim() === "") {
+    return "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80";
+  }
+  const trimmed = src.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
+    return trimmed;
+  }
+  return `/${trimmed}`;
+};
+
 export default function BlogPostDetail({
   params,
 }: {
@@ -263,7 +274,7 @@ export default function BlogPostDetail({
               {/* Main Featured Cover Image */}
               <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-md">
                 <Image
-                  src={post.coverImage}
+                  src={getValidImageUrl(post.coverImage)}
                   alt={post.title}
                   fill
                   className="object-cover"
@@ -455,7 +466,7 @@ export default function BlogPostDetail({
                       className="flex items-start gap-3 group"
                     >
                       <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                        <Image src={rPost.coverImage} alt={rPost.title} fill className="object-cover group-hover:scale-105 transition-transform" />
+                        <Image src={getValidImageUrl(rPost.coverImage)} alt={rPost.title} fill className="object-cover group-hover:scale-105 transition-transform" />
                       </div>
                       <div className="space-y-0.5">
                         <h4 className="text-xs font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 leading-snug">

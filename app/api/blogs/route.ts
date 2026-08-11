@@ -108,6 +108,54 @@ export async function POST(request: Request) {
   }
 }
 
+// PUT update existing blog
+export async function PUT(request: Request) {
+  try {
+    const body = await request.json();
+    const { id, title, excerpt, content, coverImage, category, author, readTime, keywords } = body;
+
+    if (!id) {
+      return NextResponse.json(
+        { success: false, error: "Blog ID is required for editing." },
+        { status: 400 }
+      );
+    }
+
+    let blogs = readBlogs();
+    const index = blogs.findIndex((b: any) => b.id === id);
+
+    if (index === -1) {
+      return NextResponse.json(
+        { success: false, error: "Blog article not found." },
+        { status: 404 }
+      );
+    }
+
+    blogs[index] = {
+      ...blogs[index],
+      title: title || blogs[index].title,
+      excerpt: excerpt || blogs[index].excerpt,
+      content: content || blogs[index].content,
+      coverImage: coverImage || blogs[index].coverImage,
+      category: category || blogs[index].category,
+      author: author || blogs[index].author,
+      readTime: readTime || blogs[index].readTime,
+      keywords: Array.isArray(keywords)
+        ? keywords
+        : (keywords || "").split(",").map((k: string) => k.trim()).filter(Boolean),
+    };
+
+    writeBlogs(blogs);
+    return NextResponse.json({ success: true, blog: blogs[index] });
+  } catch (error: any) {
+    console.error("API /api/blogs PUT error:", error);
+    return NextResponse.json(
+      { success: false, error: error.message || "Server error" },
+      { status: 500 }
+    );
+  }
+}
+
 // DELETE blog article by id or slug
 export async function DELETE(request: Request) {
   try {

@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useEffect, useMemo, ReactNode } fr
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Order, INITIAL_MOCK_ORDERS } from "../../lib/ordersStore";
 import { ProductItem, INITIAL_MOCK_PRODUCTS } from "../../lib/productsStore";
+import { blogPosts } from "../../lib/blogData";
 import { useOrderAudioAlert } from "./hooks/useOrderAudioAlert";
 import AdminSidebar from "./components/AdminSidebar";
 import AdminHeader from "./components/AdminHeader";
@@ -54,6 +55,8 @@ interface AdminContextType {
   setEditingProductData: React.Dispatch<React.SetStateAction<ProductItem | null>>;
   showBlogModal: boolean;
   setShowBlogModal: React.Dispatch<React.SetStateAction<boolean>>;
+  editingBlogArticle: any | null;
+  setEditingBlogArticle: React.Dispatch<React.SetStateAction<any | null>>;
   showBulkWhatsappModal: boolean;
   setShowBulkWhatsappModal: React.Dispatch<React.SetStateAction<boolean>>;
   profileName: string;
@@ -122,7 +125,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   // Data Collections State
   const [orders, setOrders] = useState<Order[]>(INITIAL_MOCK_ORDERS);
   const [products, setProducts] = useState<ProductItem[]>(INITIAL_MOCK_PRODUCTS);
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<any[]>(blogPosts);
   const [loading, setLoading] = useState(false);
   const [productLoading, setProductLoading] = useState(false);
 
@@ -134,6 +137,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [editingProductData, setEditingProductData] = useState<ProductItem | null>(null);
   const [showBlogModal, setShowBlogModal] = useState(false);
+  const [editingBlogArticle, setEditingBlogArticle] = useState<any | null>(null);
   const [showBulkWhatsappModal, setShowBulkWhatsappModal] = useState(false);
 
   // Profile State
@@ -222,9 +226,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     try {
       const res = await fetch("/api/blogs", { cache: "no-store" });
       const data = await res.json();
-      if (Array.isArray(data)) setBlogs(data);
+      const fetchedBlogs = Array.isArray(data) ? data : (data?.blogs || []);
+      if (fetchedBlogs.length > 0) {
+        setBlogs(fetchedBlogs);
+      } else {
+        setBlogs(blogPosts);
+      }
     } catch (err) {
       console.error("Failed to fetch blogs:", err);
+      setBlogs(blogPosts);
     }
   };
 
@@ -434,6 +444,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     setEditingProductData,
     showBlogModal,
     setShowBlogModal,
+    editingBlogArticle,
+    setEditingBlogArticle,
     showBulkWhatsappModal,
     setShowBulkWhatsappModal,
     profileName,
@@ -582,7 +594,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
         <BlogFormModal
           isOpen={showBlogModal}
-          onClose={() => setShowBlogModal(false)}
+          editingArticle={editingBlogArticle}
+          onClose={() => {
+            setShowBlogModal(false);
+            setEditingBlogArticle(null);
+          }}
           onSaveSuccess={fetchBlogsData}
           isDarkMode={isDarkMode}
         />

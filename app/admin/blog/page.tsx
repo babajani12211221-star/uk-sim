@@ -9,7 +9,10 @@ export default function AdminBlogPage() {
   return (
     <BlogView
       blogs={admin.blogs}
-      onOpenBlogModal={() => admin.setShowBlogModal(true)}
+      onOpenBlogModal={(articleToEdit) => {
+        admin.setEditingBlogArticle(articleToEdit || null);
+        admin.setShowBlogModal(true);
+      }}
       onDeleteBlog={admin.handleDeleteBlog}
       isDarkMode={admin.isDarkMode}
     />

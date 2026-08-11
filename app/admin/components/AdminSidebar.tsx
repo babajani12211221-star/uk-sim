@@ -15,6 +15,7 @@ import {
   Globe,
   LogOut,
   TrendingUp,
+  FileText,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -47,6 +48,7 @@ export default function AdminSidebar({
   dispatchedCount,
   deliveredCount,
   productsCount,
+  blogsCount = 0,
   onLogout,
 }: AdminSidebarProps) {
   // Helper to render navigation item: INACTIVE items use simple clean icons, ACTIVE items get red circle icon + indicator line + pink pill background
@@ -194,6 +196,15 @@ export default function AdminSidebar({
           )}
 
           {renderNavItem("analytics", "Sales & Analytics", TrendingUp)}
+
+          {renderNavItem(
+            "blog",
+            "Blog Articles",
+            FileText,
+            <span className="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-purple-200">
+              {blogsCount}
+            </span>
+          )}
         </div>
 
         {/* SECTION 3: CUSTOMER & SYSTEM */}
