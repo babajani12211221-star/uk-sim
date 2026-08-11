@@ -252,10 +252,6 @@ export default function DashboardView({
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
             <LayoutDashboard className="w-6 h-6 text-[#E60000]" />
             SIM Hub Executive Dashboard
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 flex items-center gap-1.5 ml-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Pipeline
-            </span>
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
             Live Cash on Delivery order pipeline, SIM inventory, &amp; dispatch tracking.
