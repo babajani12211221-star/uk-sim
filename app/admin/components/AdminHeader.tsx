@@ -13,7 +13,7 @@ import {
   CheckCheck,
   Trash2,
 } from "lucide-react";
-import { AdminNotif } from "../page";
+import { AdminNotif } from "../AdminContext";
 
 interface AdminHeaderProps {
   isDarkMode: boolean;

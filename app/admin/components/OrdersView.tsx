@@ -374,7 +374,7 @@ export default function OrdersView({
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            const trackMsg = `Hi ${order.customerName}! 🚚 Track your Vodafone SIM Order #${order.id} live courier status: https://ukusasims.pk/track?orderId=${order.id}`;
+                            const trackMsg = `Hi ${order.customerName}! Track your Vodafone SIM Order #${order.id} live courier status: https://ukusasims.pk/track?orderId=${order.id}`;
                             const cleanPhone = order.phone.replace(/\D/g, "").replace(/^0/, "92");
                             window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(trackMsg)}`, "_blank");
                           }}

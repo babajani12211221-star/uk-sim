@@ -14,6 +14,7 @@ import {
   Settings,
   Globe,
   LogOut,
+  TrendingUp,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -60,15 +61,14 @@ export default function AdminSidebar({
       <button
         key={tabKey}
         onClick={() => setActiveTab(tabKey)}
-        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer relative group outline-none focus:outline-none select-none ${
-          isActive
+        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer relative group outline-none focus:outline-none select-none ${isActive
             ? isDarkMode
               ? "bg-slate-800 text-white shadow-xs font-black"
               : "bg-red-50/90 text-[#E60000] shadow-2xs border border-red-200/60 font-black"
             : isDarkMode
-            ? "text-slate-400 hover:bg-red-950/30 hover:text-red-400"
-            : "text-slate-600 hover:bg-red-50/70 hover:text-[#E60000]"
-        }`}
+              ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
+              : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+          }`}
       >
         {isActive && (
           <span className="absolute left-0 top-2 bottom-2 w-1.5 rounded-r-full bg-[#E60000]" />
@@ -79,7 +79,10 @@ export default function AdminSidebar({
               <IconComponent className="w-4 h-4" />
             </div>
           ) : (
-            <IconComponent className="w-4 h-4 text-slate-400 group-hover:text-[#E60000] dark:group-hover:text-red-400 shrink-0 transition-colors" />
+            <IconComponent className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
+                ? "text-slate-400 group-hover:text-red-400"
+                : "text-slate-500 group-hover:text-[#E60000]"
+              }`} />
           )}
           {!sidebarCollapsed && <span className="truncate">{label}</span>}
         </div>
@@ -90,13 +93,11 @@ export default function AdminSidebar({
 
   return (
     <aside
-      className={`transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-[36px] p-4 border shadow-2xs self-stretch h-auto ${
-        sidebarCollapsed ? "w-20" : "w-[270px]"
-      } ${
-        isDarkMode
+      className={`transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-[36px] p-4 border shadow-2xs self-stretch h-auto ${sidebarCollapsed ? "w-20" : "w-[270px]"
+        } ${isDarkMode
           ? "bg-[#111827] border-slate-800 text-white"
           : "bg-white border-slate-200/80 text-slate-900"
-      }`}
+        }`}
     >
       <div className="space-y-6">
         {/* Logo Header */}
@@ -120,8 +121,8 @@ export default function AdminSidebar({
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
             className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer border ${isDarkMode
-                ? "bg-slate-800 border-slate-700 text-slate-400 hover:text-white"
-                : "bg-slate-100 border-slate-200/80 text-slate-500 hover:text-slate-900"
+              ? "bg-slate-800 border-slate-700 text-slate-400 hover:text-white"
+              : "bg-slate-100 border-slate-200/80 text-slate-500 hover:text-slate-900"
               }`}
           >
             <ChevronLeft className={`w-4 h-4 transition-transform ${sidebarCollapsed ? "rotate-180" : ""}`} />
@@ -191,6 +192,8 @@ export default function AdminSidebar({
               {productsCount}
             </span>
           )}
+
+          {renderNavItem("analytics", "Sales & Analytics", TrendingUp)}
         </div>
 
         {/* SECTION 3: CUSTOMER & SYSTEM */}
@@ -211,18 +214,30 @@ export default function AdminSidebar({
           <Link
             href="/"
             target="_blank"
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all group outline-none focus:outline-none select-none text-slate-600 dark:text-slate-400 hover:bg-red-50/70 hover:text-[#E60000] dark:hover:bg-red-950/30 dark:hover:text-red-400"
+            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all group outline-none focus:outline-none select-none ${isDarkMode
+                ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
+                : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+              }`}
           >
-            <Globe className="w-4 h-4 text-slate-400 group-hover:text-[#E60000] dark:group-hover:text-red-400 shrink-0 transition-colors" />
+            <Globe className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
+                ? "text-slate-400 group-hover:text-red-400"
+                : "text-slate-500 group-hover:text-[#E60000]"
+              }`} />
             {!sidebarCollapsed && <span>Live Storefront</span>}
           </Link>
 
           {/* Logout */}
           <button
             onClick={onLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer group outline-none focus:outline-none select-none text-slate-600 dark:text-slate-400 hover:bg-red-50/70 hover:text-[#E60000] dark:hover:bg-red-950/30 dark:hover:text-red-400"
+            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer group outline-none focus:outline-none select-none ${isDarkMode
+                ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
+                : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+              }`}
           >
-            <LogOut className="w-4 h-4 text-slate-400 group-hover:text-[#E60000] dark:group-hover:text-red-400 shrink-0 transition-colors" />
+            <LogOut className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
+                ? "text-slate-400 group-hover:text-red-400"
+                : "text-slate-500 group-hover:text-[#E60000]"
+              }`} />
             {!sidebarCollapsed && <span>Logout</span>}
           </button>
         </div>

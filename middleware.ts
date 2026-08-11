@@ -5,10 +5,10 @@ const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "vodafone_super_secret_jwt_key_2026"
 );
 
-export async function proxy(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // 1. Public Auth routes exemption
+  // 1. Exempt public auth endpoints and assets
   if (
     pathname === "/admin/login" ||
     pathname === "/api/admin/auth" ||

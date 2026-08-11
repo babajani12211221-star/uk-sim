@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  LayoutDashboard,
 } from "lucide-react";
 import Image from "next/image";
 import {
@@ -67,7 +68,7 @@ export default function DashboardView({
   useEffect(() => {
     if (timerPaused) return;
     const interval = setInterval(() => {
-      setTimerSeconds((prev) => (prev > 0 ? prev - 1 : 14400));
+      setTimerSeconds((prev) => (prev > 0 ? prev - 1 : 4983));
     }, 1000);
     return () => clearInterval(interval);
   }, [timerPaused]);
@@ -241,41 +242,39 @@ export default function DashboardView({
 
   const dailyTargetGoal = 10;
   const dailyTargetPct = Math.min(100, Math.round((todayOrdersCount / dailyTargetGoal) * 100));
-
   const totalOrdersCount = orders.length;
 
   return (
     <div className="space-y-6 font-sans">
-      {/* Title Row + Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Header & Filter Controls Bar matching Brand Theme */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
-          <h1 className={`text-3xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            SIM Hub Console
+          <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+            <LayoutDashboard className="w-6 h-6 text-[#E60000]" />
+            SIM Hub Executive Dashboard
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
             Live Cash on Delivery order pipeline, SIM inventory, &amp; dispatch tracking.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
-            onClick={onOpenAddProduct}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-full transition-all shadow-md shadow-red-600/30 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            onClick={onExportCSV}
+            className={`border text-xs font-extrabold px-5 py-2 rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-2xs ${
+              isDarkMode ? "border-slate-700 hover:bg-slate-800 text-slate-200" : "border-slate-700 hover:bg-slate-100 text-slate-800"
+            }`}
           >
-            <Plus className="w-4 h-4" />
-            <span>NEW SIM ORDER</span>
+            <Download className="w-4 h-4 text-slate-400" />
+            <span>Export CSV</span>
           </button>
 
           <button
-            onClick={onExportCSV}
-            className={`border text-xs font-extrabold px-6 py-3 rounded-full transition-all flex items-center gap-2 cursor-pointer ${
-              isDarkMode
-                ? "border-slate-700 hover:bg-slate-800 text-slate-200"
-                : "border-slate-300 hover:bg-slate-100 text-slate-800"
-            }`}
+            onClick={onOpenAddProduct}
+            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
-            <Download className="w-4 h-4 text-slate-600" />
-            <span>Export SIM Orders</span>
+            <Plus className="w-4 h-4" />
+            <span>New SIM Order</span>
           </button>
         </div>
       </div>
@@ -301,16 +300,14 @@ export default function DashboardView({
         </div>
 
         {/* Card 2: TOTAL REVENUE */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               TOTAL REVENUE
             </span>
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${
-              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
-            }`}>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
+              }`}>
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
@@ -325,16 +322,14 @@ export default function DashboardView({
         </div>
 
         {/* Card 3: IN-TRANSIT COD */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               IN-TRANSIT COD
             </span>
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${
-              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
-            }`}>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
+              }`}>
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
@@ -342,18 +337,16 @@ export default function DashboardView({
             {dispatchedCount}
           </div>
           <div>
-            <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border ${
-              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-500 border-slate-200/80"
-            }`}>
+            <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-500 border-slate-200/80"
+              }`}>
               Leopard &amp; TCS Dispatched
             </span>
           </div>
         </div>
 
         {/* Card 4: PENDING VERIFICATION */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               PENDING VERIFICATION
@@ -374,9 +367,8 @@ export default function DashboardView({
       {/* MIDDLE GRID (PROJECT ANALYTICS + DAILY SALES TARGET + POPULAR SIM PACKAGES) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Column 1: Project Analytics Bar Chart (5 Cols) */}
-        <div className={`lg:col-span-5 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`lg:col-span-5 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between pb-1">
             <div>
               <h3 className={`text-base font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
@@ -384,24 +376,22 @@ export default function DashboardView({
               </h3>
               <p className="text-[10.5px] font-semibold text-slate-400">Weekly SIM order dispatch volume</p>
             </div>
-            
+
             <div className="flex items-center gap-2">
               <div className={`flex items-center p-0.5 rounded-full text-[9px] font-extrabold border ${isDarkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200/80"}`}>
                 <button
                   type="button"
                   onClick={() => setChartType("area")}
-                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
-                    chartType === "area" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
-                  }`}
+                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${chartType === "area" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
+                    }`}
                 >
                   Wave Graph
                 </button>
                 <button
                   type="button"
                   onClick={() => setChartType("bar")}
-                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
-                    chartType === "bar" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
-                  }`}
+                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${chartType === "bar" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
+                    }`}
                 >
                   Bars
                 </button>
@@ -461,13 +451,12 @@ export default function DashboardView({
 
                       <div
                         style={{ height: `${bar.val}%` }}
-                        className={`w-full rounded-2xl transition-all duration-300 ${
-                          isActive
+                        className={`w-full rounded-2xl transition-all duration-300 ${isActive
                             ? "bg-[#7A0000] shadow-lg shadow-red-950/30"
                             : bar.val > 55
-                            ? "bg-[#D80000] hover:bg-[#C00000]"
-                            : "bg-[#FFE4E4] dark:bg-red-950/50 hover:bg-[#FCD2D2]"
-                        }`}
+                              ? "bg-[#D80000] hover:bg-[#C00000]"
+                              : "bg-[#FFE4E4] dark:bg-red-950/50 hover:bg-[#FCD2D2]"
+                          }`}
                       />
 
                       <span className={`text-xs font-black transition-colors ${isActive ? "text-[#E60000]" : "text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200"}`}>
@@ -482,9 +471,8 @@ export default function DashboardView({
         </div>
 
         {/* Column 2: Daily Sales Target (3 Cols) */}
-        <div className={`lg:col-span-3 p-5 sm:p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`lg:col-span-3 p-5 sm:p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="space-y-1">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
@@ -523,9 +511,8 @@ export default function DashboardView({
         </div>
 
         {/* Column 3: Popular SIM Packages Rankings (4 Cols) */}
-        <div className={`lg:col-span-4 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`lg:col-span-4 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between pb-1">
             <h3 className={`text-sm font-black truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Popular SIM Packages</h3>
             <div className={`flex items-center p-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${isDarkMode ? "bg-slate-800" : "bg-slate-100"}`}>
@@ -568,9 +555,8 @@ export default function DashboardView({
       {/* BOTTOM GRID (LIVE CUSTOMER SIM ORDERS + FULFILLMENT GAUGE + COURIER DISPATCH TIMER) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Column 1: Live Customer SIM Orders (5 Cols) */}
-        <div className={`lg:col-span-5 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${
-          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-        }`}>
+        <div className={`lg:col-span-5 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[260px] font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+          }`}>
           <div className="flex items-center justify-between pb-1">
             <div className="flex items-center gap-2">
               <h3 className={`text-base font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
@@ -589,9 +575,8 @@ export default function DashboardView({
                 <div
                   key={order.id}
                   onClick={() => onSelectOrderDetails(order as any)}
-                  className={`p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-xs cursor-pointer ${
-                    isDarkMode ? "bg-slate-800/80 border-slate-700" : "bg-slate-50/80 border-slate-200/80"
-                  }`}
+                  className={`p-2.5 rounded-2xl border flex items-center justify-between gap-3 text-xs cursor-pointer ${isDarkMode ? "bg-slate-800/80 border-slate-700" : "bg-slate-50/80 border-slate-200/80"
+                    }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0">
@@ -606,15 +591,14 @@ export default function DashboardView({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
-                    <span className={`w-[88px] min-w-[88px] inline-flex items-center justify-center text-center text-[10px] font-extrabold py-1 rounded-full border ${
-                      order.status === "Delivered"
+                    <span className={`w-[88px] min-w-[88px] inline-flex items-center justify-center text-center text-[10px] font-extrabold py-1 rounded-full border ${order.status === "Delivered"
                         ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                         : order.status === "Dispatched"
-                        ? "bg-blue-50 text-blue-800 border-blue-200"
-                        : order.status === "Confirmed"
-                        ? "bg-purple-50 text-purple-800 border-purple-200"
-                        : "bg-amber-50 text-amber-800 border-amber-200"
-                    }`}>
+                          ? "bg-blue-50 text-blue-800 border-blue-200"
+                          : order.status === "Confirmed"
+                            ? "bg-purple-50 text-purple-800 border-purple-200"
+                            : "bg-amber-50 text-amber-800 border-amber-200"
+                      }`}>
                       {order.status}
                     </span>
 
@@ -651,9 +635,8 @@ export default function DashboardView({
           const penDash = tot > 0 ? (pen / tot) * perimeter : 0;
 
           return (
-            <div className={`lg:col-span-3 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between text-left h-[260px] font-sans ${
-              isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-            }`}>
+            <div className={`lg:col-span-3 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between text-left h-[260px] font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+              }`}>
               <div className="flex items-center justify-between">
                 <h3 className={`text-base font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                   Order Fulfillment
@@ -696,7 +679,7 @@ export default function DashboardView({
           );
         })()}
 
-        {/* Column 3: Courier Dispatch Cutoff Timer matching Screenshot (4 Cols) */}
+        {/* Column 3: Courier Dispatch Cutoff Timer (4 Cols) */}
         <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-3xl text-white flex flex-col justify-between h-[260px] shadow-xl border border-red-950/60 relative overflow-hidden">
           {/* Abstract Wave Curve Overlay */}
           <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden">
@@ -719,24 +702,36 @@ export default function DashboardView({
           </div>
 
           {/* Bottom Timer Controls matching screenshot */}
-          <div className="z-10 flex items-center justify-center gap-4 pt-2">
+          <div className="z-20 flex items-center justify-center gap-4 pt-2 relative">
             <button
-              onClick={() => setTimerPaused(!timerPaused)}
-              className="w-10 h-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 flex items-center justify-center shadow-lg transition-all cursor-pointer"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setTimerPaused((prev) => !prev);
+              }}
+              className="w-10 h-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 active:scale-90 flex items-center justify-center shadow-lg transition-all cursor-pointer select-none relative z-30"
               title={timerPaused ? "Resume Timer" : "Pause Timer"}
             >
-              {timerPaused ? <Play className="w-4 h-4 fill-current text-slate-900" /> : <Pause className="w-4 h-4 fill-current text-slate-900" />}
+              {timerPaused ? (
+                <Play className="w-4 h-4 fill-current text-slate-900 pointer-events-none" />
+              ) : (
+                <Pause className="w-4 h-4 fill-current text-slate-900 pointer-events-none" />
+              )}
             </button>
 
             <button
-              onClick={() => {
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 setTimerSeconds(4983);
                 setTimerPaused(false);
               }}
-              className="w-10 h-10 rounded-full bg-[#E60000] hover:bg-[#CC0000] text-white flex items-center justify-center shadow-lg transition-all cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#E60000] hover:bg-[#CC0000] active:scale-90 text-white flex items-center justify-center shadow-lg transition-all cursor-pointer select-none relative z-30"
               title="Reset Timer to 01:23:03"
             >
-              <div className="w-4 h-4 bg-white rounded-xs" />
+              <div className="w-4 h-4 bg-white rounded-xs pointer-events-none" />
             </button>
           </div>
         </div>
