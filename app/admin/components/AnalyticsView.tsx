@@ -540,30 +540,36 @@ export default function AnalyticsView({
             </div>
           </div>
 
-          {/* Bottom Card: Delivery Logistics Network */}
+          {/* Bottom Card: Order Fulfillment Pipeline */}
           <div
-            className={`p-5 rounded-3xl border shadow-2xs flex items-center justify-between h-[125px] ${
+            className={`p-5 rounded-3xl border shadow-2xs space-y-2.5 h-[125px] flex flex-col justify-between ${
               isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >
-            <div>
+            <div className="flex items-center justify-between">
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
-                Delivery Vehicles
+                Order Fulfillment Pipeline
               </h4>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-2xl font-black">{dispatchedCount + 8}</span>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                  +2.29% <TrendingUp className="w-2.5 h-2.5" />
-                </span>
-              </div>
-              <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1 mt-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>On-Route Active (TCS / Leopard)</span>
+              <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live Active
               </span>
             </div>
 
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center text-blue-600 shrink-0 shadow-2xs">
-              <Truck className="w-8 h-8 text-blue-600" />
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/40">
+                <span className="text-[10px] font-bold text-slate-400 block">Delivered</span>
+                <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{deliveredCount}</span>
+              </div>
+
+              <div className="p-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/40">
+                <span className="text-[10px] font-bold text-slate-400 block">In-Transit</span>
+                <span className="text-sm font-black text-blue-600 dark:text-blue-400">{dispatchedCount}</span>
+              </div>
+
+              <div className="p-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/40">
+                <span className="text-[10px] font-bold text-slate-400 block">Pending</span>
+                <span className="text-sm font-black text-amber-600 dark:text-amber-400">{pendingCount}</span>
+              </div>
             </div>
           </div>
         </div>
