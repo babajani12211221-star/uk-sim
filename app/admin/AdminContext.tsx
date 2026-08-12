@@ -489,6 +489,14 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     selectedOrdersForBulk,
   };
 
+  if (pathname === "/admin/login") {
+    return (
+      <AdminContext.Provider value={contextValue}>
+        {children}
+      </AdminContext.Provider>
+    );
+  }
+
   return (
     <AdminContext.Provider value={contextValue}>
       <div

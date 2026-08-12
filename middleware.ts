@@ -8,12 +8,24 @@ const JWT_SECRET = new TextEncoder().encode(
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // 1. Exempt public auth endpoints and assets
-  if (
-    pathname === "/admin/login" ||
-    pathname === "/api/admin/auth" ||
-    pathname === "/api/admin/logout"
-  ) {
+  // 1. If user visits /admin/login while already logged in, redirect to /admin/dashboard
+  if (pathname === "/admin/login") {
+    const token = req.cookies.get("admin_token")?.value;
+    if (token) {
+      try {
+        const { payload } = await jwtVerify(token, JWT_SECRET);
+        if (payload && payload.role === "admin") {
+          return NextResponse.redirect(new URL("/admin/dashboard", req.url));
+        }
+      } catch (err) {
+        // Token expired/invalid, let them see login page
+      }
+    }
+    return NextResponse.next();
+  }
+
+  // Exempt auth APIs
+  if (pathname === "/api/admin/auth" || pathname === "/api/admin/logout") {
     return NextResponse.next();
   }
 

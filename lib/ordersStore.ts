@@ -62,45 +62,17 @@ function mapPrismaOrder(o: any): Order {
   };
 }
 
-export const IN_MEMORY_NEW_ORDERS: Order[] = [];
-
+// Direct 100% PostgreSQL DB Queries via Prisma ORM
 export async function getStoredOrdersAsync(): Promise<Order[]> {
   try {
     const dbOrders = await prisma.order.findMany({
       include: { items: true },
       orderBy: { createdAt: "desc" },
     });
-
-    const mappedDbOrders = dbOrders.map(mapPrismaOrder);
-
-    // If PostgreSQL database has records, DB is our SINGLE SOURCE OF TRUTH!
-    if (mappedDbOrders.length > 0) {
-      const allCombined = [...mappedDbOrders, ...IN_MEMORY_NEW_ORDERS];
-      const seen = new Set<string>();
-      const uniqueOrders: Order[] = [];
-      for (const o of allCombined) {
-        if (!seen.has(o.id)) {
-          seen.add(o.id);
-          uniqueOrders.push(o);
-        }
-      }
-      return uniqueOrders;
-    }
-
-    // Only if database has 0 records, fallback to initial mock list
-    return INITIAL_MOCK_ORDERS;
+    return dbOrders.map(mapPrismaOrder);
   } catch (err) {
-    console.error("[Prisma ORM Warning] Using fallback initial orders:", err);
-    const allCombined = [...IN_MEMORY_NEW_ORDERS, ...INITIAL_MOCK_ORDERS];
-    const seen = new Set<string>();
-    const uniqueOrders: Order[] = [];
-    for (const o of allCombined) {
-      if (!seen.has(o.id)) {
-        seen.add(o.id);
-        uniqueOrders.push(o);
-      }
-    }
-    return uniqueOrders;
+    console.error("[Prisma DB Error] getStoredOrdersAsync failed:", err);
+    return [];
   }
 }
 
@@ -109,7 +81,6 @@ export async function getOrderById(orderNumber: string): Promise<Order | null> {
   const normDashSearch = cleanId.replace(/[\u2010-\u2015\u2212]/g, "-");
 
   try {
-    // 1. Always check database FIRST for ground truth
     let dbOrder = await prisma.order.findUnique({
       where: { orderNumber: normDashSearch },
       include: { items: true },
@@ -129,51 +100,16 @@ export async function getOrderById(orderNumber: string): Promise<Order | null> {
     }
 
     if (dbOrder) {
-      const mapped = mapPrismaOrder(dbOrder);
-      // Sync memory cache with DB
-      const memIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === mapped.id);
-      if (memIdx >= 0) IN_MEMORY_NEW_ORDERS[memIdx] = mapped;
-      const mockIdx = INITIAL_MOCK_ORDERS.findIndex((o) => o.id === mapped.id);
-      if (mockIdx >= 0) INITIAL_MOCK_ORDERS[mockIdx] = mapped;
-      return mapped;
+      return mapPrismaOrder(dbOrder);
     }
-
-    // 2. Fallback to memory or initial mock with normalized comparison
-    const normTarget = cleanId.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-
-    const memoryMatch = IN_MEMORY_NEW_ORDERS.find(
-      (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
-    );
-    if (memoryMatch) return memoryMatch;
-
-    return (
-      INITIAL_MOCK_ORDERS.find(
-        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
-      ) || null
-    );
+    return null;
   } catch (err) {
-    const normTarget = cleanId.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-    return (
-      IN_MEMORY_NEW_ORDERS.find(
-        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
-      ) ||
-      INITIAL_MOCK_ORDERS.find(
-        (o) => o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === normTarget || o.id === cleanId
-      ) ||
-      null
-    );
+    console.error("[Prisma DB Error] getOrderById failed:", err);
+    return null;
   }
 }
 
 export async function addOrderAsync(order: Order): Promise<Order> {
-  // Push into memory first for immediate zero-latency sync
-  const existingIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === order.id);
-  if (existingIdx >= 0) {
-    IN_MEMORY_NEW_ORDERS[existingIdx] = order;
-  } else {
-    IN_MEMORY_NEW_ORDERS.unshift(order);
-  }
-
   try {
     const created = await prisma.order.create({
       data: {
@@ -186,8 +122,8 @@ export async function addOrderAsync(order: Order): Promise<Order> {
         landmark: order.landmark || null,
         notes: order.notes || null,
         totalAmount: order.totalAmount,
-        paymentMethod: order.paymentMethod,
-        status: order.status,
+        paymentMethod: order.paymentMethod || "Cash on Delivery",
+        status: order.status || "Pending",
         items: {
           create: (order.items || []).map((item) => ({
             name: item.name,
@@ -203,21 +139,14 @@ export async function addOrderAsync(order: Order): Promise<Order> {
 
     return mapPrismaOrder(created);
   } catch (err) {
-    console.error("[Prisma ORM Error] Failed to create order in DB (memory fallback active):", err);
+    console.error("[Prisma DB Error] addOrderAsync failed:", err);
     return order;
   }
 }
 
 export function addOrder(order: Order): Order {
-  const existingIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === order.id);
-  if (existingIdx >= 0) {
-    IN_MEMORY_NEW_ORDERS[existingIdx] = order;
-  } else {
-    IN_MEMORY_NEW_ORDERS.unshift(order);
-  }
-
   addOrderAsync(order).catch((err) =>
-    console.error("[Prisma Sync Error] Background addOrder failed:", err)
+    console.error("[Prisma DB Error] Background addOrder failed:", err)
   );
   return order;
 }
@@ -226,82 +155,26 @@ export async function updateOrderStatus(
   orderNumber: string,
   status: Order["status"]
 ): Promise<Order | null> {
-  // 1. Immediately update in-memory cache and initial mock orders
-  let targetOrder: Order | null = null;
-
-  const memMatch = IN_MEMORY_NEW_ORDERS.find((o) => o.id === orderNumber);
-  if (memMatch) {
-    memMatch.status = status;
-    targetOrder = memMatch;
-  }
-
-  const mockMatch = INITIAL_MOCK_ORDERS.find((o) => o.id === orderNumber);
-  if (mockMatch) {
-    mockMatch.status = status;
-    if (!targetOrder) targetOrder = mockMatch;
-  }
-
   try {
-    // 2. Perform DB status update
-    const res = await prisma.order.updateMany({
+    await prisma.order.updateMany({
       where: { orderNumber },
       data: { status },
     });
-
-    // 3. If order existed as a mock order not yet inserted into DB, insert it now with new status!
-    if (res.count === 0 && targetOrder) {
-      try {
-        await prisma.order.create({
-          data: {
-            orderNumber: targetOrder.id,
-            customerName: targetOrder.customerName,
-            phone: targetOrder.phone,
-            email: targetOrder.email || null,
-            city: targetOrder.city,
-            address: targetOrder.address,
-            landmark: targetOrder.landmark || null,
-            notes: targetOrder.notes || null,
-            totalAmount: targetOrder.totalAmount,
-            paymentMethod: targetOrder.paymentMethod || "Cash on Delivery",
-            status: status,
-            items: {
-              create: (targetOrder.items || []).map((item) => ({
-                name: item.name,
-                qty: item.qty,
-                price: item.price,
-                image: item.image,
-                carrier: item.carrier,
-              })),
-            },
-          },
-        });
-      } catch (createErr) {
-        console.error("[Prisma ORM Warning] Failed to insert updated mock order into DB:", createErr);
-      }
-    }
-
     return await getOrderById(orderNumber);
   } catch (err) {
-    console.error(`[Prisma ORM Error] Failed to update order status for ${orderNumber}:`, err);
-    return targetOrder || (await getOrderById(orderNumber));
+    console.error(`[Prisma DB Error] updateOrderStatus failed for ${orderNumber}:`, err);
+    return null;
   }
 }
 
 export async function deleteOrder(orderNumber: string): Promise<boolean> {
-  // Remove from in-memory & mock arrays
-  const memIdx = IN_MEMORY_NEW_ORDERS.findIndex((o) => o.id === orderNumber);
-  if (memIdx >= 0) IN_MEMORY_NEW_ORDERS.splice(memIdx, 1);
-
-  const mockIdx = INITIAL_MOCK_ORDERS.findIndex((o) => o.id === orderNumber);
-  if (mockIdx >= 0) INITIAL_MOCK_ORDERS.splice(mockIdx, 1);
-
   try {
     await prisma.order.deleteMany({
       where: { orderNumber },
     });
     return true;
   } catch (err) {
-    console.error(`[Prisma ORM Error] Failed to delete order ${orderNumber}:`, err);
-    return true;
+    console.error(`[Prisma DB Error] deleteOrder failed for ${orderNumber}:`, err);
+    return false;
   }
 }

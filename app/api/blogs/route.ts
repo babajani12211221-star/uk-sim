@@ -2,35 +2,6 @@ import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "../../../lib/prisma";
 import { blogPosts as fallbackBlogPosts } from "../../../lib/blogData";
-import fs from "fs";
-import path from "path";
-
-const blogsFilePath = path.join(process.cwd(), "data", "blogs.json");
-
-function readBlogsFromFile(): any[] {
-  try {
-    if (!fs.existsSync(blogsFilePath)) return [];
-    const data = fs.readFileSync(blogsFilePath, "utf8");
-    return JSON.parse(data);
-  } catch (error) {
-    console.error("Error reading blogs.json:", error);
-    return [];
-  }
-}
-
-function writeBlogsToFile(blogs: any[]) {
-  try {
-    const dir = path.dirname(blogsFilePath);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(blogsFilePath, JSON.stringify(blogs, null, 2), "utf8");
-    return true;
-  } catch (error) {
-    console.error("Error writing blogs.json:", error);
-    return false;
-  }
-}
 
 function generateSlug(title: string): string {
   return title
@@ -41,7 +12,7 @@ function generateSlug(title: string): string {
     .replace(/-+/g, "-");
 }
 
-// GET all published blogs
+// GET all published blogs directly from Prisma PostgreSQL DB
 export async function GET() {
   try {
     const dbBlogs = await (prisma as any).blogPost.findMany({
@@ -53,19 +24,17 @@ export async function GET() {
       return NextResponse.json({ success: true, blogs: dbBlogs });
     }
   } catch (error) {
-    console.warn("Prisma blog fetch fallback to file/memory:", error);
+    console.warn("Prisma blog fetch fallback to memory:", error);
   }
 
-  const fileBlogs = readBlogsFromFile();
-  const blogs = fileBlogs.length > 0 ? fileBlogs : fallbackBlogPosts;
-  return NextResponse.json({ success: true, blogs });
+  return NextResponse.json({ success: true, blogs: fallbackBlogPosts });
 }
 
-// POST create new blog post
+// POST create new blog post directly in Prisma DB
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { title, excerpt, content, coverImage, category, author, readTime, keywords, featured } = body;
+    const { title, excerpt, content, coverImage, category, author, readTime } = body;
 
     if (!title || !content) {
       return NextResponse.json(
@@ -77,79 +46,49 @@ export async function POST(request: Request) {
     const rawSlug = body.slug || title;
     let slug = generateSlug(rawSlug);
 
-    const formattedDate = new Date().toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    });
-
-    let newBlog: any = null;
-
+    // Check existing slug uniqueness in Prisma DB
     try {
-      // Check existing slug in Prisma DB
       const existing = await (prisma as any).blogPost.findUnique({ where: { slug } });
       if (existing) {
         slug = `${slug}-${Date.now().toString().slice(-4)}`;
       }
-
-      newBlog = await (prisma as any).blogPost.create({
-        data: {
-          slug,
-          title,
-          category: category || "SIM Guide",
-          excerpt: excerpt || title,
-          content,
-          coverImage: coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
-          author: author || "Vodafone SIM Desk",
-          readTime: readTime || "5 min read",
-          published: true,
-        },
-      });
-    } catch (dbError) {
-      console.warn("Prisma blogPost.create fallback to file system:", dbError);
+    } catch (e) {
+      console.warn("Slug check warning:", e);
     }
 
-    // Fallback/Sync to disk JSON file for offline local file support
-    const fileBlogs = readBlogsFromFile();
-    const fileBlogObj = {
-      id: newBlog?.id || `post-${Date.now()}`,
-      slug: newBlog?.slug || slug,
-      title,
-      excerpt: excerpt || title,
-      content,
-      coverImage: coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
-      category: category || "SIM Guide",
-      author: author || "Vodafone SIM Desk",
-      date: formattedDate,
-      readTime: readTime || "5 min read",
-      keywords: Array.isArray(keywords)
-        ? keywords
-        : (keywords || "").split(",").map((k: string) => k.trim()).filter(Boolean),
-      featured: Boolean(featured),
-    };
-
-    fileBlogs.unshift(fileBlogObj);
-    writeBlogsToFile(fileBlogs);
+    const newBlog = await (prisma as any).blogPost.create({
+      data: {
+        slug,
+        title,
+        category: category || "SIM Guide",
+        excerpt: excerpt || title,
+        content,
+        coverImage: coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+        author: author || "Vodafone SIM Desk",
+        readTime: readTime || "5 min read",
+        published: true,
+      },
+    });
 
     // Incremental Static Regeneration Cache Purge
     revalidatePath("/blog");
-    revalidatePath(`/blog/${fileBlogObj.slug}`);
+    revalidatePath(`/blog/${newBlog.slug}`);
 
-    return NextResponse.json({ success: true, blog: newBlog || fileBlogObj });
+    return NextResponse.json({ success: true, blog: newBlog });
   } catch (error: any) {
     console.error("API /api/blogs POST error:", error);
     return NextResponse.json(
-      { success: false, error: error.message || "Server error publishing blog." },
+      { success: false, error: error.message || "Server error publishing blog to database." },
       { status: 500 }
     );
   }
 }
 
-// PUT update existing blog post
+// PUT update existing blog post directly in Prisma DB
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const { id, title, excerpt, content, coverImage, category, author, readTime, keywords } = body;
+    const { id, title, excerpt, content, coverImage, category, author, readTime } = body;
 
     if (!id) {
       return NextResponse.json(
@@ -158,60 +97,34 @@ export async function PUT(request: Request) {
       );
     }
 
-    let updatedBlog: any = null;
-
-    try {
-      updatedBlog = await (prisma as any).blogPost.update({
-        where: { id },
-        data: {
-          title,
-          category,
-          excerpt,
-          content,
-          coverImage,
-          author,
-          readTime,
-        },
-      });
-    } catch (dbErr) {
-      console.warn("Prisma blogPost.update fallback to file:", dbErr);
-    }
-
-    // File JSON sync
-    let fileBlogs = readBlogsFromFile();
-    const index = fileBlogs.findIndex((b: any) => b.id === id || b.slug === id);
-    if (index !== -1) {
-      fileBlogs[index] = {
-        ...fileBlogs[index],
-        title: title || fileBlogs[index].title,
-        excerpt: excerpt || fileBlogs[index].excerpt,
-        content: content || fileBlogs[index].content,
-        coverImage: coverImage || fileBlogs[index].coverImage,
-        category: category || fileBlogs[index].category,
-        author: author || fileBlogs[index].author,
-        readTime: readTime || fileBlogs[index].readTime,
-      };
-      writeBlogsToFile(fileBlogs);
-      updatedBlog = fileBlogs[index];
-    }
-
-    const currentSlug = updatedBlog?.slug || id;
+    const updatedBlog = await (prisma as any).blogPost.update({
+      where: { id },
+      data: {
+        title,
+        category,
+        excerpt,
+        content,
+        coverImage,
+        author,
+        readTime,
+      },
+    });
 
     // Purge ISR Caches
     revalidatePath("/blog");
-    revalidatePath(`/blog/${currentSlug}`);
+    revalidatePath(`/blog/${updatedBlog.slug || id}`);
 
     return NextResponse.json({ success: true, blog: updatedBlog });
   } catch (error: any) {
     console.error("API /api/blogs PUT error:", error);
     return NextResponse.json(
-      { success: false, error: error.message || "Server error updating blog." },
+      { success: false, error: error.message || "Server error updating blog in database." },
       { status: 500 }
     );
   }
 }
 
-// DELETE blog post
+// DELETE blog post directly from Prisma DB
 export async function DELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -227,29 +140,13 @@ export async function DELETE(request: Request) {
 
     let deletedSlug = slug || "";
 
-    try {
-      if (id) {
-        const deleted = await (prisma as any).blogPost.delete({ where: { id } });
-        if (deleted) deletedSlug = deleted.slug;
-      } else if (slug) {
-        await (prisma as any).blogPost.delete({ where: { slug } });
-        deletedSlug = slug;
-      }
-    } catch (dbErr) {
-      console.warn("Prisma blogPost.delete fallback to file system:", dbErr);
+    if (id) {
+      const deleted = await (prisma as any).blogPost.delete({ where: { id } });
+      if (deleted) deletedSlug = deleted.slug;
+    } else if (slug) {
+      await (prisma as any).blogPost.delete({ where: { slug } });
+      deletedSlug = slug;
     }
-
-    // Disk sync
-    let fileBlogs = readBlogsFromFile();
-    fileBlogs = fileBlogs.filter((b: any) => {
-      if (id && b.id === id) {
-        deletedSlug = b.slug;
-        return false;
-      }
-      if (slug && b.slug === slug) return false;
-      return true;
-    });
-    writeBlogsToFile(fileBlogs);
 
     // Purge ISR Caches
     revalidatePath("/blog");
@@ -259,7 +156,7 @@ export async function DELETE(request: Request) {
   } catch (error: any) {
     console.error("API /api/blogs DELETE error:", error);
     return NextResponse.json(
-      { success: false, error: error.message || "Server error deleting blog." },
+      { success: false, error: error.message || "Server error deleting blog from database." },
       { status: 500 }
     );
   }

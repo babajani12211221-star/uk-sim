@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Lock, Mail, KeyRound, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,10 +24,9 @@ export default function AdminLoginPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        router.push("/admin/orders");
-        router.refresh();
+        window.location.href = "/admin/dashboard";
       } else {
-        setErrorMsg(data.message || "Invalid credentials provided.");
+        setErrorMsg(data.message || "Invalid email or password.");
       }
     } catch (err) {
       setErrorMsg("Network error occurred during login. Please try again.");
@@ -39,68 +36,79 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-red-600/10 border border-red-600/20 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-600">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
+      {/* Subtle Ambient Red Background Accent */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-md w-full bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xl relative z-10 space-y-6">
+        {/* Header Icon & Branding */}
+        <div className="text-center space-y-2">
+          <div className="w-16 h-16 bg-red-50 border border-red-200/80 rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#E60000] shadow-2xs">
             <ShieldCheck className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Vodafone Admin Portal</h1>
-          <p className="text-xs font-semibold text-slate-400 mt-1">
-            Secure Edge Authentication & Control System
+          <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] bg-red-50 px-3 py-1 rounded-full border border-red-200/60 inline-block">
+            Official Admin Portal
+          </span>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+            Vodafone SIM Hub Admin
+          </h1>
+          <p className="text-xs font-semibold text-slate-400">
+            Enter administrator credentials to access dashboard
           </p>
         </div>
 
         {errorMsg && (
-          <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold">
+          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-[#E60000] text-xs font-bold animate-in fade-in">
             {errorMsg}
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleLogin} className="space-y-4 font-sans">
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-2">Admin Email Address</label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+            <label className="block text-[11px] font-extrabold uppercase text-slate-400 mb-1.5">
+              Admin Email Address
+            </label>
+            <div className="relative flex items-center">
+              <Mail className="w-4 h-4 text-slate-400 absolute left-4" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="agha.irtiza.rizvi@gmail.com"
-                className="w-full bg-slate-950 border border-slate-800 text-white text-sm font-medium rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-red-600 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-2xl pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-2">Password</label>
-            <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-500 absolute left-4 top-3.5" />
+            <label className="block text-[11px] font-extrabold uppercase text-slate-400 mb-1.5">
+              Password
+            </label>
+            <div className="relative flex items-center">
+              <KeyRound className="w-4 h-4 text-slate-400 absolute left-4" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-950 border border-slate-800 text-white text-sm font-medium rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-red-600 transition-colors"
+                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-2xl pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
               />
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold text-sm py-4 rounded-xl shadow-lg shadow-red-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
-          >
-            <Lock className="w-4 h-4" />
-            {loading ? "Authenticating..." : "Sign In to Admin Dashboard"}
-          </button>
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs py-4 rounded-full shadow-lg shadow-red-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+            >
+              <Lock className="w-4 h-4" />
+              <span>{loading ? "Authenticating..." : "Sign In to Admin Dashboard"}</span>
+            </button>
+          </div>
         </form>
-
-        <div className="mt-8 text-center text-xs text-slate-500">
-          Vodafone SIM Hub • Protected by Edge JWT Middleware
-        </div>
       </div>
     </div>
   );
