@@ -84,6 +84,64 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      "name": "Vodafone SIM Hub Pakistan",
+      "url": siteUrl,
+      "logo": `${siteUrl}/hero-2.png`,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-300-1234567",
+        "contactType": "customer service",
+        "areaServed": "PK",
+        "availableLanguage": ["Urdu", "English"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "url": siteUrl,
+      "name": "Vodafone SIM Hub Pakistan",
+      "publisher": {
+        "@id": `${siteUrl}/#organization`
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": `${siteUrl}/#product-vodafone`,
+      "name": "Official Vodafone UK Pay-As-You-Go Physical SIM Card",
+      "image": `${siteUrl}/hero-2.png`,
+      "description": "Pre-activated official Vodafone UK physical SIM card in Pakistan. Free Cash on Delivery (COD). Instant SMS OTP verification for Wise, PayPal, Monzo & TikTok Live.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Vodafone UK"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": `${siteUrl}/products`,
+        "priceCurrency": "PKR",
+        "price": "3500",
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "Vodafone SIM Hub Pakistan"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "148"
+      }
+    }
+  ]
+}; 
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -92,6 +150,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${jakarta.variable} ${outfit.variable}`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col overflow-x-hidden font-sans bg-slate-50 text-slate-900 selection:bg-red-500 selection:text-white" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AnalyticsTracker />
         <CartProvider>{children}</CartProvider>
       </body>
