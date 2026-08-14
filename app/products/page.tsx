@@ -131,9 +131,11 @@ function ProductsContent() {
   };
 
   const openCheckout = (pkg?: string, price?: number) => {
-    if (pkg) setSelectedPkg(pkg);
-    if (price) setSelectedPrice(price);
-    setModalOpen(true);
+    if (pkg && price) {
+      window.location.href = `/checkout?pkg=${encodeURIComponent(pkg)}&price=${price}`;
+    } else {
+      window.location.href = `/checkout`;
+    }
   };
 
   const handleAddToCart = (product: ProductItem) => {
@@ -212,20 +214,20 @@ function ProductsContent() {
     gridCols === 1
       ? "grid-cols-1"
       : gridCols === 2
-      ? "grid-cols-1 sm:grid-cols-2"
-      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
     <>
       <main className="min-h-screen bg-[#F8FAFC] text-slate-900 pt-28 pb-20 font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Main Workspace Layout: Left Filter Options Sidebar + Right Product Showcase */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
             {/* ================= LEFT SIDEBAR: FILTER OPTIONS ================= */}
             <aside className="lg:col-span-3 bg-white border border-slate-200/80 rounded-3xl p-6 shadow-2xs space-y-6 sticky top-28 font-sans">
-              
+
               {/* Header */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <h3 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -283,23 +285,21 @@ function ProductsContent() {
                       cat.id === "all"
                         ? products.length
                         : cat.id === "USA TikTok RPM SIM"
-                        ? products.filter(p => p.id === "usa-tiktok-rpm-sim" || p.name.toLowerCase().includes("tiktok")).length
-                        : products.filter(p => p.category === cat.id).length;
+                          ? products.filter(p => p.id === "usa-tiktok-rpm-sim" || p.name.toLowerCase().includes("tiktok")).length
+                          : products.filter(p => p.category === cat.id).length;
                     const isSelected = selectedCategory === cat.id;
                     return (
                       <div
                         key={cat.id}
                         onClick={() => setSelectedCategory(cat.id)}
-                        className={`flex items-center justify-between text-xs font-medium px-3 py-2 rounded-xl transition-all cursor-pointer ${
-                          isSelected
+                        className={`flex items-center justify-between text-xs font-medium px-3 py-2 rounded-xl transition-all cursor-pointer ${isSelected
                             ? "bg-red-50 text-[#E60000] font-extrabold border border-red-200 shadow-2xs"
                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${
-                            isSelected ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300 bg-white"
-                          }`}>
+                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${isSelected ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300 bg-white"
+                            }`}>
                             {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                           </div>
                           <span>{cat.label}</span>
@@ -352,14 +352,12 @@ function ProductsContent() {
                     <div
                       key={r.rating}
                       onClick={() => setSelectedRating(r.rating)}
-                      className={`flex items-center justify-between text-xs px-3 py-2 rounded-xl cursor-pointer transition-all ${
-                        selectedRating === r.rating ? "bg-amber-50 text-amber-900 font-bold border border-amber-200" : "text-slate-600 hover:bg-slate-50"
-                      }`}
+                      className={`flex items-center justify-between text-xs px-3 py-2 rounded-xl cursor-pointer transition-all ${selectedRating === r.rating ? "bg-amber-50 text-amber-900 font-bold border border-amber-200" : "text-slate-600 hover:bg-slate-50"
+                        }`}
                     >
                       <div className="flex items-center gap-2">
-                        <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${
-                          selectedRating === r.rating ? "border-amber-500 bg-amber-500" : "border-slate-300"
-                        }`}>
+                        <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${selectedRating === r.rating ? "border-amber-500 bg-amber-500" : "border-slate-300"
+                          }`}>
                           {selectedRating === r.rating && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
                         <span>{r.label}</span>
@@ -385,9 +383,8 @@ function ProductsContent() {
                   onClick={() => setBestSellersOnly(!bestSellersOnly)}
                   className="flex items-center gap-2.5 text-xs text-slate-700 font-semibold cursor-pointer px-1 py-1"
                 >
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                    bestSellersOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
-                  }`}>
+                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${bestSellersOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
+                    }`}>
                     {bestSellersOnly && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
                   <span>Best Sellers Only</span>
@@ -403,9 +400,8 @@ function ProductsContent() {
                   onClick={() => setInStockOnly(!inStockOnly)}
                   className="flex items-center gap-2.5 text-xs text-slate-700 font-semibold cursor-pointer px-1 py-1"
                 >
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                    inStockOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
-                  }`}>
+                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${inStockOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
+                    }`}>
                     {inStockOnly && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
                   <span>In Stock</span>
@@ -524,9 +520,8 @@ function ProductsContent() {
                                 className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 hover:text-red-500 transition-all cursor-pointer"
                               >
                                 <Heart
-                                  className={`w-4 h-4 transition-colors ${
-                                    isWishlisted ? "text-red-600 fill-red-600" : "text-slate-700"
-                                  }`}
+                                  className={`w-4 h-4 transition-colors ${isWishlisted ? "text-red-600 fill-red-600" : "text-slate-700"
+                                    }`}
                                 />
                               </button>
 
@@ -590,7 +585,6 @@ function ProductsContent() {
                               onClick={() => openCheckout(product.name, product.price)}
                               className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-2 px-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
                             >
-                              <Zap className="w-3.5 h-3.5 fill-current shrink-0" />
                               <span className="truncate">Buy Now</span>
                             </button>
                           </div>
@@ -703,7 +697,7 @@ export default function ProductsPage() {
   return (
     <>
       <header>
-        <Navbar onOrderClick={() => {}} />
+        <Navbar onOrderClick={() => { }} />
       </header>
       <Suspense fallback={<div className="min-h-screen pt-32 text-center text-xs font-bold">Loading SIM Store...</div>}>
         <ProductsContent />

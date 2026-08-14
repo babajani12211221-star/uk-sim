@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, RefreshCw } from "lucide-react";
+import { X, RefreshCw, Upload } from "lucide-react";
 
 interface BlogFormModalProps {
   isOpen: boolean;
@@ -30,6 +30,7 @@ export default function BlogFormModal({
     keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
   });
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     if (editingArticle) {
@@ -60,6 +61,26 @@ export default function BlogFormModal({
   }, [editingArticle, isOpen]);
 
   if (!isOpen) return null;
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        setBlogForm((prev) => ({ ...prev, coverImage: data.url }));
+      }
+    } catch (err) {
+      console.error("Image upload failed:", err);
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +113,7 @@ export default function BlogFormModal({
         <div className="p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs">
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-white/80">SEO Content Publishing</div>
-            <h2 className="text-xl font-black">Upload New Blog Article</h2>
+            <h2 className="text-xl font-black">{editingArticle ? "Edit Blog Article" : "Upload New Blog Article"}</h2>
           </div>
           <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer">
             <X className="w-5 h-5" />
@@ -155,18 +176,25 @@ export default function BlogFormModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
-                Cover Image URL
+                Cover Image URL / Upload
               </label>
-              <input
-                type="text"
-                required
-                placeholder="/reviews/... or https://..."
-                value={blogForm.coverImage}
-                onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
-                  isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
-                }`}
-              />
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  required
+                  placeholder="/reviews/... or https://..."
+                  value={blogForm.coverImage}
+                  onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
+                  className={`flex-1 border rounded-2xl px-3.5 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
+                  }`}
+                />
+                <label className="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-3 rounded-2xl cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-xs">
+                  {uploadingImage ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                  <span>Upload File</span>
+                  <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                </label>
+              </div>
             </div>
 
             <div>
@@ -230,7 +258,7 @@ export default function BlogFormModal({
               disabled={saving}
               className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-full transition-all shadow-lg shadow-red-600/30 uppercase tracking-wider cursor-pointer flex items-center gap-2"
             >
-              {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "🚀 Publish Article"}
+              {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "PUBLISH ARTICLE"}
             </button>
           </div>
         </form>

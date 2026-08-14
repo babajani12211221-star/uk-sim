@@ -156,9 +156,8 @@ export default function ProductDetailPage({
   );
 
   const handleOrder = () => {
-    setSelectedPkg(`${product.name} (Qty: ${quantity})`);
-    setSelectedPrice(currentPrice);
-    setModalOpen(true);
+    const pkgName = `${product.name} (Qty: ${quantity})`;
+    window.location.href = `/checkout?pkg=${encodeURIComponent(pkgName)}&price=${currentPrice}`;
   };
 
   const handleAddToCart = () => {
@@ -243,32 +242,8 @@ export default function ProductDetailPage({
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       priority
                     />
-                    {product.isBestSeller && (
-                      <span className="absolute top-4 left-4 bg-brand-red text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-lg">
-                        🔥 Best Seller
-                      </span>
-                    )}
                   </div>
                 </TiltContainer>
-
-                {/* Micro Features Bar */}
-                <div className="grid grid-cols-3 gap-3 w-full mt-6">
-                  <div className="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
-                    <Truck className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-                    <span className="text-[11px] font-bold text-slate-700 block">Fast Shipping</span>
-                    <span className="text-[9px] text-slate-400">2-3 Business Days</span>
-                  </div>
-                  <div className="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
-                    <ShieldCheck className="w-4 h-4 text-brand-red mx-auto mb-1" />
-                    <span className="text-[11px] font-bold text-slate-700 block">100% Genuine</span>
-                    <span className="text-[9px] text-slate-400">Official Carrier</span>
-                  </div>
-                  <div className="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
-                    <Zap className="w-4 h-4 text-amber-500 mx-auto mb-1" />
-                    <span className="text-[11px] font-bold text-slate-700 block">Instant OTP</span>
-                    <span className="text-[9px] text-slate-400">Pre-Activated</span>
-                  </div>
-                </div>
               </div>
 
               {/* Right Column (6 Cols) - Product Purchasing Details */}
@@ -388,17 +363,9 @@ export default function ProductDetailPage({
                       onClick={handleOrder}
                       className="w-full btn-ripple bg-gradient-to-r from-brand-red to-brand-red-dark hover:from-brand-red-dark hover:to-red-800 text-white py-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl shadow-red-500/25 transition-all text-center cursor-pointer flex items-center justify-center gap-2"
                     >
-                      <Zap className="w-4 h-4" />
-                      BUY NOW - CASH ON DELIVERY (Rs. {currentPrice.toLocaleString()})
+                      BUY NOW - CASH ON DELIVERY
                     </button>
                   </div>
-                </div>
-
-                <div className="text-center pt-4 border-t border-slate-100">
-                  <span className="text-xs text-slate-500 font-semibold inline-flex items-center gap-1.5">
-                    <Lock className="w-3.5 h-3.5 text-slate-400" />
-                    Pay when you receive your parcel • 100% Risk Free
-                  </span>
                 </div>
               </div>
             </div>

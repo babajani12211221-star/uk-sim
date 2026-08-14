@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import {
   User,
   ShieldCheck,
-  KeyRound,
   Mail,
   Phone,
   Check,
@@ -42,9 +41,6 @@ export default function ProfileView({
 }: ProfileViewProps) {
   const [coverPhotoUrl, setCoverPhotoUrl] = useState("");
   const [profilePhone, setProfilePhone] = useState("+92 300 1234567");
-  const [oldPassword, setOldPassword] = useState("");
-  const [newPass, setNewPass] = useState("");
-  const [confirmPass, setConfirmPass] = useState("");
   const [msg, setMsg] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -249,19 +245,6 @@ export default function ProfileView({
     }
   };
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newPass !== confirmPass) {
-      setMsg("New passwords do not match!");
-      return;
-    }
-    setMsg("Security password updated successfully!");
-    setOldPassword("");
-    setNewPass("");
-    setConfirmPass("");
-    setTimeout(() => setMsg(""), 3000);
-  };
-
   return (
     <div className="space-y-6 font-sans">
       {/* Header Title */}
@@ -282,9 +265,9 @@ export default function ProfileView({
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 gap-6 items-start">
         {/* Left Column: Profile Card with Red Gradient or Custom Cover Banner (7 Cols) */}
-        <div className={`lg:col-span-7 rounded-3xl border shadow-xs overflow-hidden ${
+        <div className={`rounded-3xl border shadow-xs overflow-hidden ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           {/* Cover Banner Header with Change & Adjust Controls */}
@@ -455,17 +438,8 @@ export default function ProfileView({
               {/* Profile Avatar & Cover Image URL Inputs with Quick Adjust Action Buttons */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5 flex items-center justify-between">
-                    <span>Profile Picture (Avatar Link / File)</span>
-                    {profileAvatarUrl && (
-                      <button
-                        type="button"
-                        onClick={() => setAdjustModalTarget("avatar")}
-                        className="text-[#E60000] font-black hover:underline cursor-pointer flex items-center gap-1"
-                      >
-                        <SlidersHorizontal className="w-3 h-3" /> Adjust Position
-                      </button>
-                    )}
+                  <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5">
+                    Profile Picture (Avatar Link / File)
                   </label>
                   <div className="flex gap-2">
                     <input
@@ -485,17 +459,8 @@ export default function ProfileView({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5 flex items-center justify-between">
-                    <span>Cover Banner (Photo Link / File)</span>
-                    {coverPhotoUrl && (
-                      <button
-                        type="button"
-                        onClick={() => setAdjustModalTarget("cover")}
-                        className="text-[#E60000] font-black hover:underline cursor-pointer flex items-center gap-1"
-                      >
-                        <SlidersHorizontal className="w-3 h-3" /> Adjust Position
-                      </button>
-                    )}
+                  <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5">
+                    Cover Banner (Photo Link / File)
                   </label>
                   <div className="flex gap-2">
                     <input
@@ -527,76 +492,6 @@ export default function ProfileView({
             </form>
           </div>
         </div>
-
-        {/* Right Column: Change Admin Password Card (5 Cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className={`p-6 rounded-3xl border shadow-xs space-y-4 ${
-            isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-          }`}>
-            <h3 className="text-sm font-black flex items-center gap-2 text-[#E60000]">
-              <KeyRound className="w-4 h-4" /> Change Admin Password
-            </h3>
-
-            <form onSubmit={handleUpdatePassword} className="space-y-4 text-xs">
-              <div>
-                <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5">
-                  Current Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  placeholder=""
-                  value={oldPassword}
-                  onChange={(e) => setOldPassword(e.target.value)}
-                  className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
-                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
-                  }`}
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5">
-                  New Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  placeholder=""
-                  value={newPass}
-                  onChange={(e) => setNewPass(e.target.value)}
-                  className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
-                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
-                  }`}
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1.5">
-                  Confirm New Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  placeholder=""
-                  value={confirmPass}
-                  onChange={(e) => setConfirmPass(e.target.value)}
-                  className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
-                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
-                  }`}
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-3.5 rounded-full transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer mt-2"
-              >
-                Update Password
-              </button>
-            </form>
-          </div>
-        </div>
       </div>
 
       {/* INTERACTIVE IMAGE POSITION & ZOOM ADJUSTMENT MODAL */}
@@ -625,10 +520,7 @@ export default function ProfileView({
 
             {/* Live Interactive Preview Container */}
             <div className="p-6 space-y-6">
-              <div className="space-y-2 text-center">
-                <span className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">
-                  Live Real-Time Preview
-                </span>
+              <div className="text-center">
                 <div
                   className={`mx-auto overflow-hidden border-2 border-[#E60000] shadow-xl relative bg-slate-900 ${
                     adjustModalTarget === "cover"
@@ -653,10 +545,10 @@ export default function ProfileView({
                 {/* Vertical Position Y Slider */}
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-extrabold">
-                    <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                    <span className={`flex items-center gap-1.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                       <Move className="w-4 h-4 text-[#E60000]" /> Vertical Alignment (Up / Down)
                     </span>
-                    <span className="text-[#E60000] font-black text-xs bg-red-50 dark:bg-red-950/60 px-2.5 py-0.5 rounded-full border border-red-200 dark:border-red-900/60">
+                    <span className="text-slate-900 dark:text-white font-mono font-black text-xs bg-slate-100 dark:bg-slate-800 px-3 py-0.5 rounded-full border border-slate-300 dark:border-slate-700">
                       {adjustModalTarget === "cover" ? coverYPos : avatarYPos}%
                     </span>
                   </div>
@@ -677,10 +569,10 @@ export default function ProfileView({
                 {/* Zoom / Scale Slider */}
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-extrabold">
-                    <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                    <span className={`flex items-center gap-1.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                       <ZoomIn className="w-4 h-4 text-[#E60000]" /> Zoom &amp; Scale
                     </span>
-                    <span className="text-[#E60000] font-black text-xs bg-red-50 dark:bg-red-950/60 px-2.5 py-0.5 rounded-full border border-red-200 dark:border-red-900/60">
+                    <span className="text-slate-900 dark:text-white font-mono font-black text-xs bg-slate-100 dark:bg-slate-800 px-3 py-0.5 rounded-full border border-slate-300 dark:border-slate-700">
                       {((adjustModalTarget === "cover" ? coverZoom : avatarZoom) / 100).toFixed(1)}x
                     </span>
                   </div>

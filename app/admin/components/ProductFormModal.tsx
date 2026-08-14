@@ -146,10 +146,10 @@ export default function ProductFormModal({
             <input type="text" required value={productForm.name} onChange={(e) => setProductForm({ ...productForm, name: e.target.value })} className="w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000]" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
             <div>
               <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">Carrier Category</label>
-              <select value={productForm.category} onChange={(e) => setProductForm({ ...productForm, category: e.target.value })} className="w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000]">
+              <select value={productForm.category} onChange={(e) => setProductForm({ ...productForm, category: e.target.value })} className="w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] cursor-pointer">
                 <option value="Vodafone UK">Vodafone UK</option>
                 <option value="T-Mobile USA">T-Mobile USA</option>
                 <option value="Giffgaff UK">Giffgaff UK</option>
@@ -160,7 +160,66 @@ export default function ProductFormModal({
 
             <div>
               <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">Sale Price (PKR)</label>
-              <input type="number" required min={100} value={productForm.price} onChange={(e) => setProductForm({ ...productForm, price: Number(e.target.value) })} className="w-full border rounded-2xl px-4 py-3 text-xs font-mono font-bold focus:outline-none focus:border-[#E60000]" />
+              <input
+                type="number"
+                required
+                min={100}
+                value={productForm.price}
+                onChange={(e) => {
+                  const newPrice = Number(e.target.value);
+                  const currentPct = productForm.originalPrice > productForm.price
+                    ? Math.round(((productForm.originalPrice - productForm.price) / productForm.originalPrice) * 100)
+                    : 30;
+                  const factor = 1 - currentPct / 100;
+                  const calculatedOriginal = factor > 0 ? Math.round(newPrice / factor) : newPrice;
+                  setProductForm((prev) => ({
+                    ...prev,
+                    price: newPrice,
+                    originalPrice: calculatedOriginal > newPrice ? calculatedOriginal : Math.round(newPrice * 1.5),
+                  }));
+                }}
+                className="w-full border rounded-2xl px-4 py-3 text-xs font-mono font-bold focus:outline-none focus:border-[#E60000]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">Discount Offer (% OFF)</label>
+              <select
+                value={
+                  productForm.originalPrice > productForm.price
+                    ? Math.min(80, Math.max(0, Math.round(((productForm.originalPrice - productForm.price) / productForm.originalPrice) * 10) * 10))
+                    : 0
+                }
+                onChange={(e) => {
+                  const pct = Number(e.target.value);
+                  const price = productForm.price || 3500;
+                  const factor = 1 - pct / 100;
+                  const newOriginal = pct > 0 && factor > 0 ? Math.round(price / factor) : price;
+                  setProductForm((prev) => ({
+                    ...prev,
+                    originalPrice: newOriginal,
+                  }));
+                }}
+                className="w-full border rounded-2xl px-4 py-3 text-xs font-extrabold focus:outline-none focus:border-[#E60000] cursor-pointer text-[#E60000]"
+              >
+                <option value={0}>0% OFF (No Discount)</option>
+                <option value={10}>10% OFF</option>
+                <option value={20}>20% OFF</option>
+                <option value={30}>30% OFF</option>
+                <option value={40}>40% OFF</option>
+                <option value={50}>50% OFF</option>
+                <option value={60}>60% OFF</option>
+                <option value={70}>70% OFF</option>
+                <option value={80}>80% OFF</option>
+              </select>
+
+              {/* Clean Helper Display for Original Price */}
+              {productForm.originalPrice > productForm.price && (
+                <div className="mt-1.5 text-[10px] font-bold text-slate-400 flex items-center gap-1.5">
+                  <span>Original:</span>
+                  <span className="line-through text-slate-500 font-mono font-black">Rs. {productForm.originalPrice.toLocaleString()}</span>
+                </div>
+              )}
             </div>
           </div>
 

@@ -277,11 +277,9 @@ export default function AnalyticsView({
       {/* 1. TOP HEADER & ACTION CONTROLS MATCHING BRAND THEME */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
-          <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <div className="w-8 h-8 rounded-xl bg-[#E60000] text-white flex items-center justify-center shadow-md shadow-red-600/20">
-              <BarChart3 className="w-5 h-5 text-white" />
-            </div>
-            Sales &amp; Geo-Analytics Hub
+          <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+            <BarChart3 className="w-6 h-6 text-[#E60000] shrink-0" />
+            <span>Sales &amp; Geo-Analytics Hub</span>
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
             Monthly gross revenue, target goals, order volume trends, and regional Pakistani analytics.

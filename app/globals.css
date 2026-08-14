@@ -29,7 +29,7 @@
   --color-surface-dark: var(--surface-dark);
   --color-border-light: var(--border-light);
   --color-text-muted: var(--text-muted);
-  --font-sans: var(--font-jakarta), var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), var(--font-outfit), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --animate-marquee: marquee 30s linear infinite;

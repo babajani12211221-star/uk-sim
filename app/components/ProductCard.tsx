@@ -394,7 +394,7 @@ export default function ProductCard({
                 onClick={handleOrder}
                 className={`w-full bg-gradient-to-r ${theme.btnGradient} text-white py-4 rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider shadow-xl ${theme.btnShadow} transition-all text-center cursor-pointer`}
               >
-                BUY NOW - CASH ON DELIVERY (Rs. {currentSalePrice.toLocaleString()})
+                BUY NOW - CASH ON DELIVERY
               </motion.button>
 
               {/* Secondary Action: Direct WhatsApp Order */}
