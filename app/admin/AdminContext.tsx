@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useMemo, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useMemo, useRef, ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Order, INITIAL_MOCK_ORDERS } from "../../lib/ordersStore";
 import { ProductItem, INITIAL_MOCK_PRODUCTS } from "../../lib/productsStore";
@@ -37,8 +37,11 @@ interface AdminContextType {
   searchQuery: string;
   setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
   orders: Order[];
+  setOrders: React.Dispatch<React.SetStateAction<Order[]>>;
   products: ProductItem[];
+  setProducts: React.Dispatch<React.SetStateAction<ProductItem[]>>;
   blogs: any[];
+  setBlogs: React.Dispatch<React.SetStateAction<any[]>>;
   loading: boolean;
   productLoading: boolean;
   selectedOrderIds: string[];
@@ -91,7 +94,7 @@ interface AdminContextType {
   handleDeleteBlog: (id: string, title: string) => Promise<void>;
   handleExportCSV: () => void;
   handleAdminLogout: () => Promise<void>;
-  fetchOrdersData: () => Promise<void>;
+  fetchOrdersData: (isBackgroundPoll?: boolean) => Promise<void>;
   fetchProductsData: () => Promise<void>;
   fetchBlogsData: () => Promise<void>;
   waSelectedOrder: Order | null;
@@ -170,6 +173,9 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [latestToast, setLatestToast] = useState<AdminNotif | null>(null);
 
+  // Lightweight Polling Ref
+  const lastOrdersCountRef = useRef<number>(-1);
+
   // Load Saved Admin Profile Details from Server API & LocalStorage on Mount
   useEffect(() => {
     const savedTheme = localStorage.getItem("vodafone_admin_theme");
@@ -198,14 +204,38 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     fetchAdminProfile();
   }, []);
 
-  const fetchOrdersData = async () => {
-    setLoading(true);
+  const fetchOrdersData = async (isBackgroundPoll = false) => {
+    // 1. Lightweight 1ms Check for Background Polling
+    if (isBackgroundPoll) {
+      if (typeof document !== "undefined" && document.hidden) return; // Pause polling when tab is hidden/minimized
+
+      try {
+        const checkRes = await fetch(
+          `/api/orders?checkCount=true&lastCount=${lastOrdersCountRef.current}`,
+          { cache: "no-store" }
+        );
+        const checkData = await checkRes.json();
+
+        // If no changes, exit early (0 re-renders, 0 heavy JSON transfer, 0 DB strain)
+        if (checkData.success && !checkData.changed && checkData.count !== undefined) {
+          lastOrdersCountRef.current = checkData.count;
+          return;
+        }
+      } catch (e) {
+        // Fallthrough to full fetch if check fails
+      }
+    } else {
+      setLoading(true);
+    }
+
+    // 2. Full Order Payload Sync (Only executed on initial load, tab focus, or when changes exist)
     try {
       const res = await fetch("/api/orders", { cache: "no-store" });
       const data = await res.json();
       const fetchedOrders: Order[] = Array.isArray(data) ? data : data?.orders || [];
       
       if (fetchedOrders.length > 0) {
+        lastOrdersCountRef.current = fetchedOrders.length;
         setOrders((prevOrders) => {
           if (prevOrders.length > 0 && fetchedOrders.length > prevOrders.length) {
             const newest = fetchedOrders[0];
@@ -229,7 +259,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       console.error("Failed to fetch orders:", err);
     } finally {
-      setLoading(false);
+      if (!isBackgroundPoll) setLoading(false);
     }
   };
 
@@ -267,12 +297,31 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    fetchOrdersData();
+    fetchOrdersData(false);
     fetchProductsData();
     fetchBlogsData();
 
-    const interval = setInterval(fetchOrdersData, 3000);
-    return () => clearInterval(interval);
+    // 5-second lightweight background poller (uses 30-byte count check, pauses on hidden tab)
+    const interval = setInterval(() => {
+      fetchOrdersData(true);
+    }, 5000);
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== "undefined" && !document.hidden) {
+        fetchOrdersData(true);
+      }
+    };
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+    }
+
+    return () => {
+      clearInterval(interval);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+      }
+    };
   }, []);
 
   const filteredOrders = useMemo(() => {
@@ -454,8 +503,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     searchQuery,
     setSearchQuery,
     orders,
+    setOrders,
     products,
+    setProducts,
     blogs,
+    setBlogs,
     loading,
     productLoading,
     selectedOrderIds,

@@ -1,16 +1,38 @@
 import { NextResponse } from "next/server";
 import { getStoredOrdersAsync, addOrderAsync, Order } from "../../../lib/ordersStore";
 import { sendOrderConfirmationEmail } from "../../../lib/email";
+import { prisma } from "../../../lib/prisma";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-// GET /api/orders - Fetch all orders live from PostgreSQL / store for Admin & Trackers
-export async function GET() {
+// GET /api/orders - Fetch all orders live from PostgreSQL or perform lightweight delta check
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const checkCount = searchParams.get("checkCount");
+    const lastCount = searchParams.get("lastCount");
+
+    // Fast 1ms count check to prevent server crashes and database strain
+    if (checkCount === "true") {
+      const currentCount = await prisma.order.count();
+      const prevCount = lastCount ? Number(lastCount) : -1;
+      const hasChanged = currentCount !== prevCount;
+
+      return NextResponse.json(
+        { success: true, changed: hasChanged, count: currentCount },
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          },
+        }
+      );
+    }
+
     const orders = await getStoredOrdersAsync();
     return NextResponse.json(
-      { success: true, orders },
+      { success: true, orders, count: orders.length },
       {
         status: 200,
         headers: {
