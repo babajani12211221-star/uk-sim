@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     locale: "en_PK",
     images: [
       {
-        url: "/hero-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        type: "image/png",
+        type: "image/jpeg",
         alt: "Vodafone UK & T-Mobile USA SIM Cards in Pakistan",
       },
     ],
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     title: "Buy Vodafone UK & T-Mobile USA SIM in Pakistan",
     description:
       "Official UK & USA SIM cards with Free Cash on Delivery across Pakistan. Instant OTP verification for international banking.",
-    images: ["/hero-2.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -92,7 +92,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       "name": "Vodafone SIM Hub Pakistan",
       "url": siteUrl,
-      "logo": `${siteUrl}/hero-2.png`,
+      "logo": `${siteUrl}/og-image.jpg`,
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+92-300-1234567",
@@ -114,7 +114,7 @@ const jsonLd = {
       "@type": "Product",
       "@id": `${siteUrl}/#product-vodafone`,
       "name": "Official Vodafone UK Pay-As-You-Go Physical SIM Card",
-      "image": `${siteUrl}/hero-2.png`,
+      "image": `${siteUrl}/og-image.jpg`,
       "description": "Pre-activated official Vodafone UK physical SIM card in Pakistan. Free Cash on Delivery (COD). Instant SMS OTP verification for Wise, PayPal, Monzo & TikTok Live.",
       "brand": {
         "@type": "Brand",
