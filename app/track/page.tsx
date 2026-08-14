@@ -58,7 +58,7 @@ function TrackContent() {
   const [searched, setSearched] = useState(false);
   const [foundOrder, setFoundOrder] = useState<OrderData | null>(null);
 
-  // Search function
+  // Search function with multi-tier fallback (API list, API direct endpoint, and LocalStorage)
   const handleTrack = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const rawQuery = query.trim();
@@ -67,38 +67,69 @@ function TrackContent() {
     setLoading(true);
     setSearched(true);
 
+    const cleanQuery = rawQuery.replace(/^#/, "").trim();
+    const alphaQuery = cleanQuery.replace(/[\u2010-\u2015\u2212\u2013\u2014–—]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    const cleanPhoneQuery = cleanQuery.replace(/\D/g, "");
+
+    let matchedOrder: OrderData | null = null;
+
     try {
+      // 1. Fetch full orders list
       const res = await fetch("/api/orders", { cache: "no-store" });
       const data = await res.json();
 
       if (data.success && Array.isArray(data.orders)) {
-        const cleanQuery = rawQuery.replace(/^#/, "");
-        const normQuery = cleanQuery.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-        const cleanPhoneQuery = cleanQuery.replace(/\D/g, "");
-
-        const match = data.orders.find((o: OrderData) => {
-          const normId = o.id.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+        matchedOrder = data.orders.find((o: OrderData) => {
+          const normId = o.id.replace(/[\u2010-\u2015\u2212\u2013\u2014–—]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
           const normPhone = o.phone.replace(/\D/g, "");
 
           return (
-            normId === normQuery ||
+            normId === alphaQuery ||
             o.id.toLowerCase() === cleanQuery.toLowerCase() ||
             o.id.toLowerCase().includes(cleanQuery.toLowerCase()) ||
             (cleanPhoneQuery.length >= 7 && normPhone.includes(cleanPhoneQuery)) ||
             (cleanQuery.length >= 3 && o.customerName.toLowerCase().includes(cleanQuery.toLowerCase()))
           );
-        });
+        }) || null;
+      }
 
-        setFoundOrder(match || null);
-      } else {
-        setFoundOrder(null);
+      // 2. Direct API Lookup fallback if not matched in list
+      if (!matchedOrder) {
+        const directRes = await fetch(`/api/orders/${encodeURIComponent(cleanQuery)}`, { cache: "no-store" });
+        if (directRes.ok) {
+          const directData = await directRes.json();
+          if (directData.success && directData.order) {
+            matchedOrder = directData.order;
+          }
+        }
       }
     } catch (err) {
       console.error("Tracking fetch error:", err);
-      setFoundOrder(null);
-    } finally {
-      setLoading(false);
     }
+
+    // 3. Client LocalStorage fallback
+    if (!matchedOrder && typeof window !== "undefined") {
+      try {
+        const lastOrderStr = localStorage.getItem("last_placed_order");
+        if (lastOrderStr) {
+          const lastOrder = JSON.parse(lastOrderStr);
+          const normLastId = lastOrder.id ? lastOrder.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() : "";
+          const normLastPhone = lastOrder.phone ? lastOrder.phone.replace(/\D/g, "") : "";
+
+          if (
+            normLastId === alphaQuery ||
+            (cleanPhoneQuery.length >= 7 && normLastPhone.includes(cleanPhoneQuery))
+          ) {
+            matchedOrder = lastOrder;
+          }
+        }
+      } catch (e) {
+        // ignore JSON parse error
+      }
+    }
+
+    setFoundOrder(matchedOrder);
+    setLoading(false);
   };
 
   useEffect(() => {

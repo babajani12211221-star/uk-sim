@@ -1,8 +1,39 @@
 import { NextResponse } from "next/server";
-import { updateOrderStatus, deleteOrder } from "../../../../lib/ordersStore";
+import { getOrderById, updateOrderStatus, deleteOrder } from "../../../../lib/ordersStore";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
+
+// GET /api/orders/[id] - Direct order lookup by Order ID or phone number
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const resolvedParams = await params;
+    const order = await getOrderById(resolvedParams.id);
+    if (!order) {
+      return NextResponse.json(
+        { success: false, message: "Order not found" },
+        { status: 404 }
+      );
+    }
+    return NextResponse.json(
+      { success: true, order },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        },
+      }
+    );
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: "Error looking up order" },
+      { status: 500 }
+    );
+  }
+}
 
 // PATCH /api/orders/[id] - Update order status (Pending -> Dispatched -> Delivered)
 export async function PATCH(

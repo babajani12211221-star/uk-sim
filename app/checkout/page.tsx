@@ -186,6 +186,23 @@ function CheckoutContent() {
       if (data.success) {
         setGeneratedOrderId(orderId);
         setOrderSubmitted(true);
+        if (typeof window !== "undefined") {
+          localStorage.setItem("last_placed_order", JSON.stringify(data.order || {
+            id: orderId,
+            customerName: formData.fullName,
+            phone: formData.phone,
+            email: formData.email,
+            city: formData.city,
+            address: formData.address,
+            landmark: formData.landmark,
+            notes: formData.notes,
+            items: orderItems,
+            totalAmount: totalAmount,
+            paymentMethod: "Cash on Delivery",
+            status: "Pending",
+            createdAt: new Date().toISOString(),
+          }));
+        }
         clearCart();
       } else {
         alert("Failed to submit order. Please try again.");
@@ -194,6 +211,23 @@ function CheckoutContent() {
       console.error("Checkout submission error:", err);
       setGeneratedOrderId(orderId);
       setOrderSubmitted(true);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("last_placed_order", JSON.stringify({
+          id: orderId,
+          customerName: formData.fullName,
+          phone: formData.phone,
+          email: formData.email,
+          city: formData.city,
+          address: formData.address,
+          landmark: formData.landmark,
+          notes: formData.notes,
+          items: orderItems,
+          totalAmount: totalAmount,
+          paymentMethod: "Cash on Delivery",
+          status: "Pending",
+          createdAt: new Date().toISOString(),
+        }));
+      }
       clearCart();
     } finally {
       setIsSubmitting(false);

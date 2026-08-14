@@ -107,6 +107,19 @@ export default function CheckoutModal({
       if (data.success) {
         setSuccess(true);
         setOrderId(data.orderId);
+        if (typeof window !== "undefined") {
+          localStorage.setItem("last_placed_order", JSON.stringify(data.order || {
+            id: data.orderId,
+            customerName: form.fullName,
+            phone: form.phone,
+            city: form.city,
+            address: form.address,
+            totalAmount: selectedPrice,
+            status: "Pending",
+            createdAt: new Date().toISOString(),
+            items: [{ name: selectedPackage, qty: 1, price: Number(selectedPrice), image: pkgImage, carrier: pkgCarrier }]
+          }));
+        }
       }
     } catch {
       const now = new Date();
@@ -114,6 +127,19 @@ export default function CheckoutModal({
       const localId = `VOD-${dateTag}-${Math.floor(1000 + Math.random() * 9000)}`;
       setSuccess(true);
       setOrderId(localId);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("last_placed_order", JSON.stringify({
+          id: localId,
+          customerName: form.fullName,
+          phone: form.phone,
+          city: form.city,
+          address: form.address,
+          totalAmount: selectedPrice,
+          status: "Pending",
+          createdAt: new Date().toISOString(),
+          items: [{ name: selectedPackage, qty: 1, price: Number(selectedPrice), image: pkgImage, carrier: pkgCarrier }]
+        }));
+      }
     } finally {
       setLoading(false);
     }
