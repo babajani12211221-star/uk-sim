@@ -17,6 +17,16 @@ function getAdminCreds() {
     return memoryCreds;
   }
 
+  try {
+    if (fs.existsSync(credsPath)) {
+      const data = JSON.parse(fs.readFileSync(credsPath, "utf-8"));
+      memoryCreds = data;
+      return data;
+    }
+  } catch (err) {
+    console.error("Error reading admin credentials file:", err);
+  }
+
   const envEmail = process.env.ADMIN_EMAIL;
   const envPassword = process.env.ADMIN_PASSWORD;
   if (envEmail && envPassword) {
@@ -29,19 +39,9 @@ function getAdminCreds() {
     return memoryCreds;
   }
 
-  try {
-    if (fs.existsSync(credsPath)) {
-      const data = JSON.parse(fs.readFileSync(credsPath, "utf-8"));
-      memoryCreds = data;
-      return data;
-    }
-  } catch (err) {
-    console.error("Error reading admin credentials:", err);
-  }
-
   memoryCreds = {
-    email: process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com",
-    password: process.env.ADMIN_PASSWORD || "sameerali123",
+    email: "onlineshopepakistan@gmail.com",
+    password: "sameerali123",
     otp: null,
     otpExpiresAt: null,
   };
