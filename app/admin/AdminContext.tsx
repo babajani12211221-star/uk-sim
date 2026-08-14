@@ -626,7 +626,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             setVoiceAlertEnabled={setVoiceAlertEnabled}
             notifications={notifications}
             setNotifications={setNotifications}
-            onTestVoiceAlert={() => playNotificationChime({ customerName: "Muhammad Ali (Lahore)" })}
+            onTestVoiceAlert={() => playNotificationChime({ customerName: "Valued Customer" })}
             onSelectNotification={(n) => {
               setWaSelectedOrderId(n.orderId);
               router.push("/admin/whatsapp");

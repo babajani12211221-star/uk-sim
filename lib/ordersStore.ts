@@ -38,52 +38,7 @@ export function generateEnterpriseOrderId(): string {
 // In-Memory Order Cache for seamless development & fallback mode
 export const INITIAL_MOCK_ORDERS: Order[] = [];
 
-let inMemoryOrdersStore: Order[] = [
-  {
-    id: "VOD-849201",
-    customerName: "Muhammad Ali",
-    phone: "03001234567",
-    email: "ali@example.com",
-    city: "Karachi",
-    address: "House 45, Street 12, Gulshan-e-Iqbal Block 3",
-    totalAmount: 3500,
-    paymentMethod: "Cash on Delivery",
-    status: "Pending",
-    createdAt: new Date().toISOString(),
-    items: [
-      {
-        id: "item-1",
-        name: "Vodafone UK SIM Card (50GB Data)",
-        qty: 1,
-        price: 3500,
-        image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
-        carrier: "Vodafone UK",
-      },
-    ],
-  },
-  {
-    id: "VOD-739102",
-    customerName: "Sara Khan",
-    phone: "03219876543",
-    email: "sara@example.com",
-    city: "Lahore",
-    address: "Flat 402, Al-Hafeez Heights, Gulberg III",
-    totalAmount: 3500,
-    paymentMethod: "Cash on Delivery",
-    status: "Dispatched",
-    createdAt: new Date(Date.now() - 86400000).toISOString(),
-    items: [
-      {
-        id: "item-2",
-        name: "Vodafone UK SIM Card (Unlimited Data)",
-        qty: 1,
-        price: 3500,
-        image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
-        carrier: "Vodafone UK",
-      },
-    ],
-  },
-];
+let inMemoryOrdersStore: Order[] = [];
 
 function mapPrismaOrder(o: any): Order {
   return {
