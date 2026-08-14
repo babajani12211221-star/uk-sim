@@ -40,8 +40,8 @@ function getAdminCreds() {
   }
 
   memoryCreds = {
-    email: process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com",
-    password: process.env.ADMIN_PASSWORD || "VodafoneAdmin#2026",
+    email: process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com",
+    password: process.env.ADMIN_PASSWORD || "sameerali123",
     otp: null,
     otpExpiresAt: null,
   };

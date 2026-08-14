@@ -148,10 +148,22 @@ export default function OrdersView({
               <option value="Lahore">Lahore</option>
               <option value="Islamabad">Islamabad</option>
               <option value="Rawalpindi">Rawalpindi</option>
-              <option value="Peshawar">Peshawar</option>
               <option value="Faisalabad">Faisalabad</option>
               <option value="Multan">Multan</option>
+              <option value="Peshawar">Peshawar</option>
               <option value="Quetta">Quetta</option>
+              <option value="Sialkot">Sialkot</option>
+              <option value="Gujranwala">Gujranwala</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Bahawalpur">Bahawalpur</option>
+              <option value="Sargodha">Sargodha</option>
+              <option value="Sukkur">Sukkur</option>
+              <option value="Larkana">Larkana</option>
+              <option value="Mardan">Mardan</option>
+              <option value="Abbottabad">Abbottabad</option>
+              <option value="Gujrat">Gujrat</option>
+              <option value="Mirpur">Mirpur (AJK)</option>
+              <option value="Muzaffarabad">Muzaffarabad</option>
             </select>
             <MapPin className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

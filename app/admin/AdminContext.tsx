@@ -140,10 +140,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [editingBlogArticle, setEditingBlogArticle] = useState<any | null>(null);
   const [showBulkWhatsappModal, setShowBulkWhatsappModal] = useState(false);
 
-  // Profile State
+  // Profile State with Auto-Persistence
   const [profileName, setProfileName] = useState("Agha Irtiza Rizvi");
-  const [profileTitle, setProfileTitle] = useState("Senior Next.js Architect & Administrator");
+  const [profileTitle, setProfileTitle] = useState("Executive Admin & Manager");
   const [profileAvatarUrl, setProfileAvatarUrl] = useState("");
+  const [profileCoverUrl, setProfileCoverUrl] = useState("");
+  const [profileCoverYPos, setProfileCoverYPos] = useState(50);
+  const [profileCoverZoom, setProfileCoverZoom] = useState(100);
+  const [profileAvatarYPos, setProfileAvatarYPos] = useState(50);
+  const [profileAvatarZoom, setProfileAvatarZoom] = useState(100);
 
   // WhatsApp Console State
   const [waSelectedOrderId, setWaSelectedOrderId] = useState<string | null>(null);
@@ -165,9 +170,32 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [latestToast, setLatestToast] = useState<AdminNotif | null>(null);
 
+  // Load Saved Admin Profile Details from Server API & LocalStorage on Mount
   useEffect(() => {
     const savedTheme = localStorage.getItem("vodafone_admin_theme");
     if (savedTheme === "dark") setIsDarkMode(true);
+
+    async function fetchAdminProfile() {
+      try {
+        const res = await fetch("/api/admin/profile");
+        const data = await res.json();
+        if (data.success && data.profile) {
+          const p = data.profile;
+          if (p.profileName) setProfileName(p.profileName);
+          if (p.profileTitle) setProfileTitle(p.profileTitle);
+          if (p.profileAvatarUrl) setProfileAvatarUrl(p.profileAvatarUrl);
+          if (p.coverPhotoUrl) setProfileCoverUrl(p.coverPhotoUrl);
+          if (typeof p.coverYPos === "number") setProfileCoverYPos(p.coverYPos);
+          if (typeof p.coverZoom === "number") setProfileCoverZoom(p.coverZoom);
+          if (typeof p.avatarYPos === "number") setProfileAvatarYPos(p.avatarYPos);
+          if (typeof p.avatarZoom === "number") setProfileAvatarZoom(p.avatarZoom);
+        }
+      } catch (err) {
+        console.error("Failed to fetch admin profile in AdminContext:", err);
+      }
+    }
+
+    fetchAdminProfile();
   }, []);
 
   const fetchOrdersData = async () => {
@@ -556,7 +584,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             setLatestToast={setLatestToast}
             profileAvatarUrl={profileAvatarUrl}
             profileName={profileName}
-            loginEmail="agha.irtiza.rizvi@gmail.com"
+            loginEmail="onlineshopepakistan@gmail.com"
             onOpenProfileTab={() => router.push("/admin/profile")}
             onOpenWhatsAppTab={() => router.push("/admin/whatsapp")}
             searchQuery={searchQuery}

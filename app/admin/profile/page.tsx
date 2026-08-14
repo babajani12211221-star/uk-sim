@@ -14,7 +14,7 @@ export default function AdminProfilePage() {
       setProfileTitle={admin.setProfileTitle}
       profileAvatarUrl={admin.profileAvatarUrl}
       setProfileAvatarUrl={admin.setProfileAvatarUrl}
-      loginEmail="agha.irtiza.rizvi@gmail.com"
+      loginEmail="onlineshopepakistan@gmail.com"
       isDarkMode={admin.isDarkMode}
     />
   );

@@ -305,12 +305,24 @@ function CheckoutContent() {
                     >
                       <option value="Karachi">Karachi (Same Day / Next Day)</option>
                       <option value="Lahore">Lahore (Next Day Express)</option>
-                      <option value="Islamabad">Islamabad / Rawalpindi</option>
+                      <option value="Islamabad">Islamabad</option>
+                      <option value="Rawalpindi">Rawalpindi</option>
                       <option value="Faisalabad">Faisalabad</option>
                       <option value="Multan">Multan</option>
                       <option value="Peshawar">Peshawar</option>
                       <option value="Quetta">Quetta</option>
                       <option value="Sialkot">Sialkot</option>
+                      <option value="Gujranwala">Gujranwala</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="Bahawalpur">Bahawalpur</option>
+                      <option value="Sargodha">Sargodha</option>
+                      <option value="Sukkur">Sukkur</option>
+                      <option value="Larkana">Larkana</option>
+                      <option value="Mardan">Mardan</option>
+                      <option value="Abbottabad">Abbottabad</option>
+                      <option value="Gujrat">Gujrat</option>
+                      <option value="Mirpur">Mirpur (AJK)</option>
+                      <option value="Muzaffarabad">Muzaffarabad</option>
                       <option value="Other">Other City in Pakistan</option>
                     </select>
                   </div>

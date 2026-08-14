@@ -147,7 +147,7 @@ An official physical **Vodafone UK SIM card** solves this issue by connecting di
     title: "T-Mobile USA Pay-As-You-Go SIM: US Number & PayPal Verification Guide",
     excerpt:
       "Everything you need to know about setting up a physical T-Mobile USA SIM in Pakistan for US banking, Stripe, PayPal USA, and US TikTok accounts.",
-    coverImage: "/t mobile/images (1).jpg",
+    coverImage: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
     category: "US Verification",
     author: "Global SIM Desk",
     date: "July 25, 2026",

@@ -14,9 +14,9 @@ interface BlogViewProps {
 
 const getValidImageUrl = (src?: string) => {
   if (!src || typeof src !== "string" || src.trim() === "") {
-    return "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80";
+    return "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
   }
-  const trimmed = src.trim();
+  let trimmed = src.trim().replace(/\/t mobile\//gi, "/t-mobile/");
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }

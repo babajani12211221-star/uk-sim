@@ -19,6 +19,8 @@ import {
   AreaChart as AreaChartIcon,
   MoreHorizontal,
   Plus,
+  Target,
+  Layers,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -60,6 +62,7 @@ const MONTH_NAMES = [
 ];
 
 const AVAILABLE_YEARS = [2024, 2025, 2026, 2027];
+const TARGET_REVENUE_PKR = 50000;
 
 export default function AnalyticsView({
   orders = [],
@@ -93,7 +96,7 @@ export default function AnalyticsView({
     });
   }, [orders, previousMonth, previousYear]);
 
-  // 3. KEY METRICS CALCULATIONS (NO COGS / NO NET PROFIT)
+  // 3. KEY METRICS CALCULATIONS
   const totalGrossRevenue = useMemo(
     () => monthlyOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0),
     [monthlyOrders]
@@ -111,6 +114,12 @@ export default function AnalyticsView({
     () => (totalOrdersCount > 0 ? Math.round(totalGrossRevenue / totalOrdersCount) : 0),
     [totalGrossRevenue, totalOrdersCount]
   );
+
+  // Goal percentage calculation
+  const salesGoalPercentage = useMemo(() => {
+    if (totalGrossRevenue === 0) return 0;
+    return Math.min(100, Math.round((totalGrossRevenue / TARGET_REVENUE_PKR) * 100));
+  }, [totalGrossRevenue]);
 
   // Month-over-Month (MoM) Percentage Calculations
   const revenueMoM = useMemo(() => {
@@ -144,7 +153,7 @@ export default function AnalyticsView({
     [deliveredCount, totalOrdersCount]
   );
 
-  // 4. DAILY DUAL BAR CHART DATA (Revenue vs Orders Count)
+  // 4. DAILY DUAL BAR CHART DATA
   const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
 
   const dailyAnalyticsData = useMemo(() => {
@@ -184,19 +193,21 @@ export default function AnalyticsView({
       map[packageName].revenue += o.totalAmount || 0;
     });
 
-    const sorted = Object.values(map)
-      .sort((a, b) => b.units - a.units)
-      .slice(0, 3);
+    const sorted = Object.values(map).sort((a, b) => b.units - a.units);
 
-    if (sorted.length === 0) {
-      return [
-        { name: "Vodafone UK 30 Days SIM", units: 0, revenue: 0 },
-        { name: "T-Mobile USA Unlimited SIM", units: 0, revenue: 0 },
-        { name: "USA TikTok Target SIM", units: 0, revenue: 0 },
-      ];
+    const defaultFallbackPackages = [
+      { name: "Official Vodafone UK Pay-As-You-Go SIM Card", units: 0, revenue: 0 },
+      { name: "Official T-Mobile USA Pay-As-You-Go SIM Card", units: 0, revenue: 0 },
+      { name: "USA SIM Card for TikTok Target & RPM", units: 0, revenue: 0 },
+    ];
+
+    const result = sorted.slice(0, 3);
+    while (result.length < 3) {
+      const fb = defaultFallbackPackages[result.length];
+      result.push(fb);
     }
 
-    return sorted;
+    return result;
   }, [monthlyOrders]);
 
   // 6. PAKISTANI CITY DISTRIBUTION FOR SELECTED MONTH
@@ -261,25 +272,19 @@ export default function AnalyticsView({
     document.body.removeChild(link);
   };
 
-  const greetingHour = new Date().getHours();
-  const greetingTime = greetingHour < 12 ? "Morning" : greetingHour < 18 ? "Afternoon" : "Evening";
-
   return (
     <div className="space-y-6 font-sans">
-      {/* 1. TOP HEADER & ACTION CONTROLS MATCHING REFERENCE DESIGN */}
-      {/* Header & Filter Controls Bar matching Brand Theme */}
+      {/* 1. TOP HEADER & ACTION CONTROLS MATCHING BRAND THEME */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
-          <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <BarChart3 className="w-6 h-6 text-[#E60000]" />
+          <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+            <div className="w-8 h-8 rounded-xl bg-[#E60000] text-white flex items-center justify-center shadow-md shadow-red-600/20">
+              <BarChart3 className="w-5 h-5 text-white" />
+            </div>
             Sales &amp; Geo-Analytics Hub
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/80 flex items-center gap-1.5 ml-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Analytics
-            </span>
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
-            Monthly gross revenue, order volume trends, and Pakistani regional geo-distribution.
+            Monthly gross revenue, target goals, order volume trends, and regional Pakistani analytics.
           </p>
         </div>
 
@@ -290,7 +295,7 @@ export default function AnalyticsView({
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className={`text-xs font-extrabold rounded-full pl-9 pr-7 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-2xs ${
+              className={`text-xs font-extrabold rounded-full pl-9 pr-7 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
                 isDarkMode
                   ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
                   : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
@@ -308,7 +313,7 @@ export default function AnalyticsView({
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className={`text-xs font-extrabold rounded-full px-4 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-2xs ${
+            className={`text-xs font-extrabold rounded-full px-4 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
               isDarkMode
                 ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
                 : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
@@ -332,34 +337,24 @@ export default function AnalyticsView({
         </div>
       </div>
 
-      {/* 2. COMPACT INLINE METRICS SUMMARY ROW MATCHING BRAND DESIGN */}
+      {/* 2. COMPACT INLINE METRICS SUMMARY ROW MATCHING RED, BLACK & WHITE BRAND DESIGN */}
       <div
-        className={`p-4 rounded-[28px] border shadow-2xs flex flex-wrap items-center justify-between gap-4 transition-colors duration-300 ${
+        className={`p-4 rounded-[28px] border shadow-xs flex flex-wrap items-center justify-between gap-4 transition-colors duration-300 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}
       >
         {/* Metric 1: Monthly Gross Sales */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-950/70 text-[#E60000] flex items-center justify-center shrink-0 border border-red-200/80">
-            <DollarSign className="w-5 h-5 text-[#E60000]" />
+          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+            <DollarSign className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-black text-[#E60000]">
                 Rs. {totalGrossRevenue.toLocaleString()}
               </span>
-              <span
-                className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full flex items-center gap-1 border ${
-                  revenueMoM >= 0
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/80 dark:text-emerald-300"
-                    : "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/80 dark:text-rose-300"
-                }`}
-              >
-                {revenueMoM >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {revenueMoM >= 0 ? `+${revenueMoM}%` : `${revenueMoM}%`}
-              </span>
             </div>
-            <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block mt-0.5">
+            <span className="text-[10.5px] font-extrabold text-slate-400 uppercase tracking-wider block mt-0.5">
               Gross Sales ({MONTH_NAMES[selectedMonth]})
             </span>
           </div>
@@ -369,7 +364,7 @@ export default function AnalyticsView({
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 border border-slate-800">
+          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm border border-slate-800">
             <PackageCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -377,18 +372,8 @@ export default function AnalyticsView({
               <span className="text-xl font-black">
                 {totalOrdersCount} {totalOrdersCount === 1 ? "Order" : "Orders"}
               </span>
-              <span
-                className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full flex items-center gap-1 border ${
-                  ordersMoM >= 0
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/80 dark:text-emerald-300"
-                    : "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/80 dark:text-rose-300"
-                }`}
-              >
-                {ordersMoM >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {ordersMoM >= 0 ? `+${ordersMoM}%` : `${ordersMoM}%`}
-              </span>
             </div>
-            <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block mt-0.5">
+            <span className="text-[10.5px] font-extrabold text-slate-400 uppercase tracking-wider block mt-0.5">
               Monthly Volume
             </span>
           </div>
@@ -398,14 +383,14 @@ export default function AnalyticsView({
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-950/70 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200/80">
-            <ShoppingBag className="w-5 h-5 text-blue-600" />
+          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 border border-slate-800 shadow-sm">
+            <ShoppingBag className="w-5 h-5 text-[#E60000]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-black text-blue-600">Rs. {monthlyAOV.toLocaleString()}</span>
+              <span className="text-xl font-black text-slate-900 dark:text-white">Rs. {monthlyAOV.toLocaleString()}</span>
             </div>
-            <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block mt-0.5">
+            <span className="text-[10.5px] font-extrabold text-slate-400 uppercase tracking-wider block mt-0.5">
               Avg Order Value (AOV)
             </span>
           </div>
@@ -415,8 +400,8 @@ export default function AnalyticsView({
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200/80">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+          <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm border border-emerald-500">
+            <CheckCircle2 className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -427,18 +412,18 @@ export default function AnalyticsView({
                 ({deliveredCount}/{totalOrdersCount})
               </span>
             </div>
-            <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider block mt-0.5">
+            <span className="text-[10.5px] font-extrabold text-slate-400 uppercase tracking-wider block mt-0.5">
               Fulfillment Rate
             </span>
           </div>
         </div>
       </div>
 
-      {/* 3. MIDDLE SECTION GRID MATCHING BRAND DESIGN (3 COLUMNS) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Column: Daily Sales Statistics Dual Bar Chart (5 Cols) */}
+      {/* 3. MIDDLE SECTION GRID WITH RED, BLACK & WHITE THEME AND FULL GOAL CIRCLE */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        {/* Left Column: Daily Sales Statistics Dual Bar Chart (6 Cols - Spans 50% for Wide Clear Display) */}
         <div
-          className={`lg:col-span-5 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between ${
+          className={`lg:col-span-6 p-6 rounded-3xl border shadow-xs flex flex-col justify-between ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -453,96 +438,142 @@ export default function AnalyticsView({
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-                <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-900 dark:bg-white" />
+              <div className="flex items-center gap-3 text-xs font-extrabold">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded-full bg-[#E60000]" />
                   <span>Revenue</span>
                 </span>
-                <span className="flex items-center gap-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-400 dark:bg-blue-500" />
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded-full bg-slate-900 dark:bg-white" />
                   <span>Orders</span>
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Recharts Dual Bar Chart */}
-          <div className="h-[220px] w-full pt-2">
+          {/* Recharts Dual Bar Chart with Red & Black Theme */}
+          <div className="h-[250px] w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }} barGap={2}>
+              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 5, left: -20, bottom: 5 }} barGap={1}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? "#374151" : "#E2E8F0"} />
-                <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 9, fill: isDarkMode ? "#9CA3AF" : "#64748B" }} />
+                <XAxis
+                  dataKey="day"
+                  tickLine={false}
+                  axisLine={{ stroke: isDarkMode ? "#374151" : "#E2E8F0" }}
+                  interval={0}
+                  dy={6}
+                  padding={{ left: 5, right: 5 }}
+                  tick={{ fontSize: 8.5, fontWeight: 700, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                />
                 <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 9, fill: isDarkMode ? "#9CA3AF" : "#64748B" }} />
                 <Tooltip
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-slate-900 text-white p-2.5 rounded-xl text-xs space-y-1 shadow-lg border border-slate-800">
+                        <div className="bg-slate-900 text-white p-3 rounded-2xl text-xs space-y-1 shadow-xl border border-slate-800">
                           <p className="font-extrabold text-[#E60000]">Day {data.day} {MONTH_NAMES[selectedMonth]}</p>
-                          <p className="font-bold">Revenue: Rs. {(data.revenue || 0).toLocaleString()}</p>
-                          <p className="font-bold text-blue-400">Orders: {data.orders}</p>
+                          <p className="font-bold text-white">Revenue: Rs. {(data.revenue || 0).toLocaleString()}</p>
+                          <p className="font-bold text-red-400">Orders: {data.orders}</p>
                         </div>
                       );
                     }
                     return null;
                   }}
                 />
-                <Bar dataKey="revenue" fill={isDarkMode ? "#F3F4F6" : "#0F172A"} radius={[3, 3, 0, 0]} barSize={8} />
-                <Bar dataKey="orders" fill={isDarkMode ? "#3B82F6" : "#93C5FD"} radius={[3, 3, 0, 0]} barSize={8} />
+                <Bar dataKey="revenue" fill="#E60000" radius={[4, 4, 0, 0]} barSize={8} />
+                <Bar dataKey="orders" fill={isDarkMode ? "#FFFFFF" : "#0F172A"} radius={[4, 4, 0, 0]} barSize={8} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Middle Column: Analytics Overview Arc & Fulfillment Vehicles (3 Cols) */}
-        <div className="lg:col-span-3 space-y-6 flex flex-col justify-between">
-          {/* Top Card: Analytics Overview Semi-Circle Arc Gauge */}
+        {/* Middle Column: Full Goal Circle Ring Chart & Fulfillment Pipeline (3 Cols) */}
+        <div className="lg:col-span-3 space-y-5 flex flex-col justify-between">
+          {/* Top Card: Analytics Overview FULL GOAL CIRCLE (360 Ring Donut Chart) */}
           <div
-            className={`p-6 rounded-3xl border shadow-2xs flex flex-col justify-between h-[185px] ${
+            className={`p-5 rounded-3xl border shadow-xs flex flex-col justify-between ${
               isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
-                Analytics Overview
-              </h4>
-              <MoreHorizontal className="w-4 h-4 text-slate-400 cursor-pointer" />
+              <div>
+                <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                  Analytics Overview
+                </h4>
+                <span className="text-[10px] font-extrabold text-slate-400">Sales Target Goal</span>
+              </div>
             </div>
 
-            {/* Arc Gauge Graphic with Proper Spacing to avoid text overlap */}
-            <div className="relative w-48 h-24 mx-auto flex flex-col items-center justify-end pb-1 my-1">
-              <svg className="w-48 h-24 overflow-visible" viewBox="0 0 200 100">
-                <path
-                  d="M 20 90 A 80 80 0 0 1 180 90"
+            {/* FULL GOAL CIRCLE DONUT SVG RING (360 degrees) matching user reference */}
+            <div className="relative w-40 h-40 mx-auto flex items-center justify-center my-2">
+              <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="redGoalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#E60000" />
+                    <stop offset="60%" stopColor="#FF3333" />
+                    <stop offset="100%" stopColor="#990000" />
+                  </linearGradient>
+                </defs>
+
+                {/* Track circle */}
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="46"
                   fill="none"
-                  stroke={isDarkMode ? "#374151" : "#E2E8F0"}
-                  strokeWidth={14}
-                  strokeLinecap="round"
+                  stroke={isDarkMode ? "#374151" : "#F1F5F9"}
+                  strokeWidth="11"
                 />
-                <path
-                  d="M 20 90 A 80 80 0 0 1 150 40"
+
+                {/* Animated Goal Ring Circle (Circumference = 2 * PI * 46 = 289.02) */}
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="46"
                   fill="none"
-                  stroke="#E60000"
-                  strokeWidth={14}
+                  stroke="url(#redGoalGradient)"
+                  strokeWidth="11"
+                  strokeDasharray="289.02"
+                  strokeDashoffset={289.02 - (289.02 * Math.max(salesGoalPercentage, totalGrossRevenue > 0 ? salesGoalPercentage : 0)) / 100}
                   strokeLinecap="round"
+                  className="transition-all duration-1000 ease-out"
                 />
+
+                {/* Reference Accent Indicator Dots on Ring */}
+                <circle cx="60" cy="14" r="3" fill="#E60000" className="drop-shadow-xs" />
+                <circle cx="106" cy="60" r="3" fill="#FFFFFF" stroke="#E60000" strokeWidth="1.5" />
+                <circle cx="60" cy="106" r="3" fill="#990000" />
               </svg>
 
-              <div className="absolute bottom-0 text-center">
-                <span className={`text-xl font-black block leading-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+              {/* Center Content inside Goal Ring */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
+                <span className={`text-2xl font-black tracking-tight leading-none ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+                  {salesGoalPercentage}%
+                </span>
+                <span className="text-[11px] font-black text-[#E60000] mt-1">
                   Rs. {totalGrossRevenue.toLocaleString()}
                 </span>
-                <span className="text-[10.5px] font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 flex items-center justify-center gap-1">
-                  <TrendingUp className="w-3 h-3" /> +{revenueMoM}% vs last month
+                <span className={`text-[9.5px] font-extrabold mt-1 px-2 py-0.5 rounded-full flex items-center gap-0.5 border ${
+                  revenueMoM >= 0
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300"
+                    : "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/80 dark:text-rose-300"
+                }`}>
+                  {revenueMoM >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
+                  {revenueMoM >= 0 ? `+${revenueMoM}%` : `${revenueMoM}%`}
                 </span>
               </div>
             </div>
+
+            <div className="flex items-center justify-between text-[11px] font-extrabold text-slate-400 border-t border-slate-100 dark:border-slate-800/80 pt-2.5 mt-1">
+              <span>Target: Rs. {TARGET_REVENUE_PKR.toLocaleString()}</span>
+              <span className="text-slate-900 dark:text-white font-black">{totalOrdersCount} Orders</span>
+            </div>
           </div>
 
-          {/* Bottom Card: Order Fulfillment Pipeline */}
+          {/* Bottom Card: Order Fulfillment Pipeline (Fixed High Contrast Cards) */}
           <div
-            className={`p-5 rounded-3xl border shadow-2xs space-y-2.5 h-[125px] flex flex-col justify-between ${
+            className={`p-5 rounded-3xl border shadow-xs space-y-3 ${
               isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >
@@ -550,33 +581,57 @@ export default function AnalyticsView({
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
                 Order Fulfillment Pipeline
               </h4>
-              <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Live Active
-              </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="p-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/40">
-                <span className="text-[10px] font-bold text-slate-400 block">Delivered</span>
-                <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{deliveredCount}</span>
+            <div className="grid grid-cols-3 gap-2.5 text-center">
+              {/* Delivered */}
+              <div className={`p-2.5 rounded-2xl border transition-all ${
+                isDarkMode 
+                  ? "bg-[#111827] border-emerald-900/50 hover:border-emerald-500/50" 
+                  : "bg-emerald-50/70 border-emerald-200/80 hover:border-emerald-300"
+              }`}>
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block mb-1">
+                  Delivered
+                </span>
+                <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 block">
+                  {deliveredCount}
+                </span>
               </div>
 
-              <div className="p-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/40">
-                <span className="text-[10px] font-bold text-slate-400 block">In-Transit</span>
-                <span className="text-sm font-black text-blue-600 dark:text-blue-400">{dispatchedCount}</span>
+              {/* In-Transit */}
+              <div className={`p-2.5 rounded-2xl border transition-all ${
+                isDarkMode 
+                  ? "bg-[#111827] border-blue-900/50 hover:border-blue-500/50" 
+                  : "bg-blue-50/70 border-blue-200/80 hover:border-blue-300"
+              }`}>
+                <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 dark:text-blue-400 block mb-1">
+                  In-Transit
+                </span>
+                <span className="text-lg font-black text-blue-600 dark:text-blue-400 block">
+                  {dispatchedCount}
+                </span>
               </div>
 
-              <div className="p-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/40">
-                <span className="text-[10px] font-bold text-slate-400 block">Pending</span>
-                <span className="text-sm font-black text-amber-600 dark:text-amber-400">{pendingCount}</span>
+              {/* Pending */}
+              <div className={`p-2.5 rounded-2xl border transition-all ${
+                isDarkMode 
+                  ? "bg-[#111827] border-rose-900/50 hover:border-rose-500/50" 
+                  : "bg-rose-50/70 border-rose-200/80 hover:border-rose-300"
+              }`}>
+                <span className="text-[10px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-400 block mb-1">
+                  Pending
+                </span>
+                <span className="text-lg font-black text-[#E60000] dark:text-rose-400 block">
+                  {pendingCount}
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Top 3 Best-Selling SIM Packages (4 Cols) */}
+        {/* Right Column: Top 3 Best-Selling SIM Packages (3 Cols) */}
         <div
-          className={`lg:col-span-4 p-6 rounded-3xl border shadow-2xs flex flex-col justify-between ${
+          className={`lg:col-span-3 p-6 rounded-3xl border shadow-xs flex flex-col justify-between ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -589,37 +644,39 @@ export default function AnalyticsView({
                 {MONTH_NAMES[selectedMonth]} {selectedYear} Volume
               </p>
             </div>
-            <Award className="w-5 h-5 text-[#E60000]" />
+            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E60000] flex items-center justify-center border border-red-200/80 dark:border-red-900/40">
+              <Award className="w-5 h-5 text-[#E60000]" />
+            </div>
           </div>
 
-          {/* Top 3 List */}
+          {/* Top 3 List with Red, Black & White Brand Styling */}
           <div className="space-y-3 my-auto py-1">
             {topBestSellingPackages.map((item, idx) => {
               const rankColor =
                 idx === 0
-                  ? "bg-amber-400 text-amber-950"
+                  ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
                   : idx === 1
-                  ? "bg-slate-300 text-slate-900"
-                  : "bg-amber-700 text-white";
+                  ? "bg-slate-900 text-white dark:bg-slate-700"
+                  : "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300";
 
               return (
                 <div
                   key={idx}
-                  className={`p-3 rounded-2xl border flex items-center justify-between gap-3 text-xs ${
+                  className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs transition-all ${
                     isDarkMode
-                      ? "bg-slate-800/60 border-slate-700/80"
-                      : "bg-slate-50/80 border-slate-200/60"
+                      ? "bg-slate-800/60 border-slate-700/80 hover:border-slate-600"
+                      : "bg-slate-50/80 border-slate-200/60 hover:border-slate-300"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-7 h-7 rounded-xl font-black text-xs flex items-center justify-center shrink-0 shadow-2xs ${rankColor}`}
+                      className={`w-8 h-8 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${rankColor}`}
                     >
                       #{idx + 1}
                     </div>
                     <div className="min-w-0">
                       <h4 className="font-extrabold truncate text-xs">{item.name}</h4>
-                      <p className="text-[10px] text-slate-400 font-semibold truncate">
+                      <p className="text-[10px] text-slate-400 font-bold truncate">
                         Rs. {item.revenue.toLocaleString()} Revenue
                       </p>
                     </div>
@@ -627,7 +684,7 @@ export default function AnalyticsView({
 
                   <div className="text-right shrink-0">
                     <span className="font-black text-xs block text-[#E60000]">{item.units} Units</span>
-                    <span className="text-[9px] font-bold text-slate-400">Sold</span>
+                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Sold</span>
                   </div>
                 </div>
               );
@@ -636,9 +693,9 @@ export default function AnalyticsView({
         </div>
       </div>
 
-      {/* 4. BOTTOM PAKISTANI CITY DISTRIBUTION ACTIVITIES TABLE WITH PILL TABS */}
+      {/* 4. BOTTOM PAKISTANI CITY DISTRIBUTION ACTIVITIES TABLE WITH RED PILL TABS */}
       <div
-        className={`p-6 rounded-3xl border shadow-2xs space-y-4 transition-colors duration-300 ${
+        className={`p-6 rounded-3xl border shadow-xs space-y-4 transition-colors duration-300 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}
       >
@@ -652,52 +709,29 @@ export default function AnalyticsView({
             </p>
           </div>
 
-          {/* Filter Pill Tabs Bar */}
+          {/* Red, Black & White Filter Pill Tabs Bar */}
           <div
             className={`flex flex-wrap items-center p-1 rounded-full text-xs font-extrabold border ${
               isDarkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200/80"
             }`}
           >
-            <button
-              onClick={() => setCityTabFilter("all")}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                cityTabFilter === "all"
-                  ? "bg-slate-900 text-white dark:bg-[#E60000] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              All Cities
-            </button>
-            <button
-              onClick={() => setCityTabFilter("karachi")}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                cityTabFilter === "karachi"
-                  ? "bg-slate-900 text-white dark:bg-[#E60000] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              Karachi
-            </button>
-            <button
-              onClick={() => setCityTabFilter("lahore")}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                cityTabFilter === "lahore"
-                  ? "bg-slate-900 text-white dark:bg-[#E60000] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              Lahore
-            </button>
-            <button
-              onClick={() => setCityTabFilter("islamabad")}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                cityTabFilter === "islamabad"
-                  ? "bg-slate-900 text-white dark:bg-[#E60000] shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
-              }`}
-            >
-              Islamabad
-            </button>
+            {["all", "karachi", "lahore", "islamabad", "rawalpindi", "faisalabad", "multan", "peshawar", "quetta", "sialkot"].map((cityKey) => {
+              const label = cityKey === "all" ? "All Cities" : cityKey.charAt(0).toUpperCase() + cityKey.slice(1);
+              const isActive = cityTabFilter === cityKey;
+              return (
+                <button
+                  key={cityKey}
+                  onClick={() => setCityTabFilter(cityKey)}
+                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer uppercase text-[10px] tracking-wider ${
+                    isActive
+                      ? "bg-[#E60000] text-white shadow-md shadow-red-600/20 font-black"
+                      : "text-slate-500 hover:text-slate-900 dark:hover:text-white font-extrabold"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -716,8 +750,8 @@ export default function AnalyticsView({
               {filteredCityRows.length > 0 ? (
                 filteredCityRows.map((c, idx) => (
                   <tr key={c.city} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors">
-                    <td className="py-3.5 px-3 font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-md bg-[#E60000] text-white flex items-center justify-center text-[10px] font-extrabold shadow-2xs">
+                    <td className="py-3.5 px-3 font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-[#E60000] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
                         #{idx + 1}
                       </span>
                       <span>{c.city}</span>
