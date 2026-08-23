@@ -352,7 +352,7 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className="flex-1 flex items-center text-4xl sm:text-5xl font-black my-1">{totalOrdersCount}</div>
+          <div className="flex-1 flex items-center text-4xl font-black my-1">{totalOrdersCount}</div>
           <div className="mt-auto">
             <span className="text-[10px] font-bold bg-white/20 px-3 py-1 rounded-full inline-block">
               ↑ +0% COD Orders this week
