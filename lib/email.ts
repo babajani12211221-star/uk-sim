@@ -140,19 +140,22 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 // ============================================================================
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
-  const adminEmail = process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com";
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD;
+  const adminEmail = process.env.ADMIN_EMAIL || "sweetsameer135@gmail.com";
+  const gmailUser = process.env.GMAIL_USER || adminEmail || "sweetsameer135@gmail.com";
+  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "vymvgjyrfxuuthpf";
+  const gmailPass = rawPass ? rawPass.replace(/\s+/g, "") : "";
   const resendApiKey = process.env.RESEND_API_KEY;
 
-  // Send exclusively to adminEmail (onlineshopepakistan@gmail.com)
+  // Send notification email directly to admin/store owner
   const recipientEmail = adminEmail;
 
-  // 1. Try Gmail SMTP first if GMAIL_PASS is configured
+  // 1. Try Gmail SMTP with port 465 / 587 fallback
   if (gmailUser && gmailPass) {
     try {
       const transporter = nodemailer.createTransport({
-        service: "gmail",
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
         auth: {
           user: gmailUser,
           pass: gmailPass,
@@ -172,7 +175,31 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
       console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${recipientEmail}`);
       return true;
     } catch (gmailErr) {
-      console.error(`[Gmail SMTP Error] Order ${orderData.orderId}:`, gmailErr);
+      console.error(`[Gmail SMTP Error Port 465] Order ${orderData.orderId}:`, gmailErr);
+      try {
+        const fallbackTransporter = nodemailer.createTransport({
+          host: "smtp.gmail.com",
+          port: 587,
+          secure: false,
+          auth: {
+            user: gmailUser,
+            pass: gmailPass,
+          },
+        });
+        const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
+        const html = buildOrderEmailHtml(orderData);
+
+        await fallbackTransporter.sendMail({
+          from: `Vodafone SIM Hub <${gmailUser}>`,
+          to: recipientEmail,
+          subject: emailSubject,
+          html,
+        });
+        console.log(`[Gmail SMTP Success Port 587] Delivered notification for Order ${orderData.orderId} to ${recipientEmail}`);
+        return true;
+      } catch (fallbackErr) {
+        console.error(`[Gmail SMTP Error Port 587] Order ${orderData.orderId}:`, fallbackErr);
+      }
     }
   }
 
