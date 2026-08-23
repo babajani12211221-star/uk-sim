@@ -14,7 +14,7 @@ const reviews = [
     verified: "VERIFIED CUSTOMER",
   },
   {
-    name: "HAMZA MALIK",
+    name: "FAISAL MALIK",
     location: "LAHORE",
     text: "UK bank account aur PayPal verification ke liye OTP milna bohot bara masla tha. Is SIM ko insert karte hi international SMS instant receive hone lag gaye. Best decision!",
     image: "/testimonals%20ppic/2nd.png",
@@ -63,7 +63,7 @@ const reviews = [
     verified: "VERIFIED CUSTOMER",
   },
   {
-    name: "SAAD AHMED",
+    name: "SAAD REHMAN",
     location: "MULTAN",
     text: "Multan me Cash on Delivery mil gaya. T-Mobile US SIM se US region content upload ho raha hai effortlessly.",
     image: "/testimonals%20ppic/9th.png",

@@ -30,7 +30,7 @@ const notifications: Notification[] = [
   { name: "Kashif T.", city: "Thatta", product: "1x Vodafone UK SIM (COD)", timeAgo: "39 mins ago", avatarBg: "bg-red-600" },
   { name: "Hassan R.", city: "Mardan", product: "1x T-Mobile USA SIM", timeAgo: "42 mins ago", avatarBg: "bg-pink-600" },
   { name: "Sana U.", city: "Bahawalpur", product: "1x Vodafone UK SIM", timeAgo: "45 mins ago", avatarBg: "bg-red-600" },
-  { name: "Hamza B.", city: "Sargodha", product: "3x Vodafone Value Pack", timeAgo: "48 mins ago", avatarBg: "bg-red-600" },
+  { name: "Usama B.", city: "Sargodha", product: "3x Vodafone Value Pack", timeAgo: "48 mins ago", avatarBg: "bg-red-600" },
   { name: "Saad I.", city: "Larkana", product: "1x Vodafone UK SIM (COD)", timeAgo: "51 mins ago", avatarBg: "bg-red-600" },
   { name: "Farhan A.", city: "Sheikhupura", product: "1x T-Mobile USA SIM", timeAgo: "54 mins ago", avatarBg: "bg-pink-600" },
   { name: "Rehan K.", city: "Jhelum", product: "1x Vodafone UK SIM", timeAgo: "57 mins ago", avatarBg: "bg-red-600" },

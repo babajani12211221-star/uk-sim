@@ -65,57 +65,47 @@ const defaultProducts = [
   },
 ];
 
-const defaultOrders = [
+const defaultBlogPosts = [
   {
-    orderNumber: "VOD-849201",
-    customerName: "Muhammad Ali Khan",
-    phone: "03001234567",
-    email: "ali.khan@gmail.com",
-    city: "Karachi",
-    address: "House 45, Street 12, Block 5, Clifton",
-    landmark: "Near Bilawal House",
-    totalAmount: 3500,
-    paymentMethod: "Cash on Delivery",
-    status: "Pending",
-    items: {
-      create: [
-        {
-          name: "Official Vodafone UK Pay-As-You-Go SIM Card",
-          qty: 1,
-          price: 3500,
-          image: "/product pictures/Vodafone_img1_202304.jpg",
-          carrier: "Vodafone UK",
-        },
-      ],
-    },
+    id: "post-1",
+    slug: "how-to-start-tiktok-live-in-pakistan-with-uk-sim",
+    title: "How to Enable & Monetize TikTok Live Streaming in Pakistan (Complete 2026 Guide)",
+    category: "TikTok Live",
+    excerpt: "Learn how to unlock TikTok Live streaming, UK creator rewards, and live gifting in Pakistan using an official pre-activated Vodafone UK physical SIM card.",
+    content: "## 1. Overview: Understanding TikTok Live Restrictions in Pakistan\n\nTikTok Live streaming and Creator Rewards Program are region-restricted in Pakistan due to local carrier IP detection and regional compliance policies.",
+    coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.17 AM.jpeg",
+    author: "Vodafone SIM Desk",
+    readTime: "6 min read",
+    published: true,
   },
   {
-    orderNumber: "VOD-739102",
-    customerName: "Hamza Ahmed",
-    phone: "03218765432",
-    email: "hamza@agency.pk",
-    city: "Lahore",
-    address: "Flat 302, Al-Hafeez Heights, Gulberg III",
-    landmark: "Near Pace Shopping Mall",
-    totalAmount: 10500,
-    paymentMethod: "Cash on Delivery",
-    status: "Dispatched",
-    items: {
-      create: [
-        {
-          name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
-          qty: 1,
-          price: 10500,
-          image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
-          carrier: "T-Mobile USA",
-        },
-      ],
-    },
+    id: "post-2",
+    slug: "how-to-receive-uk-bank-otps-wise-paypal-in-pakistan",
+    title: "How to Receive UK Bank OTPs, Wise & PayPal Verification SMS in Pakistan",
+    category: "UK Banking",
+    excerpt: "A complete guide for freelancers and digital agency owners in Pakistan to receive 3D Secure bank OTPs, Wise SMS codes, and PayPal UK OTPs with zero monthly fee.",
+    content: "## 1. The Challenge Facing Pakistani Freelancers & Agencies\n\nWorking with international clients and managing UK businesses requires official UK financial accounts like Wise Business, Monzo, Revolut, Stripe UK, or PayPal UK.",
+    coverImage: "/product pictures/Vodafone_img1_202304.jpg",
+    author: "Financial Tech Team",
+    readTime: "5 min read",
+    published: true,
+  },
+  {
+    id: "post-3",
+    slug: "t-mobile-usa-sim-roaming-and-verification-guide-2026",
+    title: "T-Mobile USA Pay-As-You-Go SIM: US Number & PayPal Verification Guide",
+    category: "US Verification",
+    excerpt: "Everything you need to know about setting up a physical T-Mobile USA SIM in Pakistan for US banking, Stripe, PayPal USA, and US TikTok accounts.",
+    content: "## 1. Why You Need a Real US (+1) Mobile Number in Pakistan\n\nOperating a US LLC, managing an Amazon US FBA business, or receiving payouts through US PayPal requires a genuine US mobile number (+1 country code).",
+    coverImage: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
+    author: "Global SIM Desk",
+    readTime: "7 min read",
+    published: true,
   },
 ];
 
 async function main() {
-  console.log("Seeding local database (dev.db)...");
+  console.log("Seeding database...");
 
   for (const prod of defaultProducts) {
     await prisma.product.upsert({
@@ -125,15 +115,12 @@ async function main() {
     });
   }
 
-  for (const ord of defaultOrders) {
-    const existing = await prisma.order.findUnique({
-      where: { orderNumber: ord.orderNumber },
+  for (const blog of defaultBlogPosts) {
+    await prisma.blogPost.upsert({
+      where: { slug: blog.slug },
+      update: blog,
+      create: blog,
     });
-    if (!existing) {
-      await prisma.order.create({
-        data: ord,
-      });
-    }
   }
 
   console.log("Seeding completed successfully!");

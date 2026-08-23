@@ -1,12 +1,6 @@
 const { PrismaClient } = require("@prisma/client");
 
-const prisma = new PrismaClient({
-  datasources: {
-    db: {
-      url: "postgresql://postgres.iiyyclaurudjyfjgpzvp:4%21%3D%40.SGj%21%26%26RszL@aws-0-ap-south-1.pooler.supabase.com:5432/postgres",
-    },
-  },
-});
+const prisma = new PrismaClient();
 
 async function main() {
   try {
