@@ -95,8 +95,8 @@ export default function AdminSidebar({
 
         {/* When collapsed, show tooltip pill on hover */}
         {sidebarCollapsed && (
-          <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
-            <div className={`px-3 py-1.5 rounded-xl text-xs font-bold shadow-xl border flex items-center gap-2 ${
+          <div className="pointer-events-none fixed left-[100px] -mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-[9999] whitespace-nowrap">
+            <div className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold shadow-2xl border flex items-center gap-2 ${
               isDarkMode
                 ? "bg-slate-900 text-slate-100 border-slate-700"
                 : "bg-slate-900 text-white border-slate-800"
@@ -137,7 +137,7 @@ export default function AdminSidebar({
               </button>
 
               {/* Hover Tooltip Pill "Open sidebar" */}
-              <div className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
+              <div className="pointer-events-none fixed left-[100px] top-6 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-[9999] whitespace-nowrap">
                 <div className={`px-4 py-2 rounded-2xl text-xs font-extrabold shadow-2xl border flex items-center gap-1.5 ${
                   isDarkMode
                     ? "bg-slate-900 text-slate-100 border-slate-700"
