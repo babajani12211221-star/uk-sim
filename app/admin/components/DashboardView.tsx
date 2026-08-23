@@ -343,7 +343,7 @@ export default function DashboardView({
       {/* 4 METRIC CARDS MATCHING SCREENSHOT */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: Solid Red TOTAL SIM ORDERS */}
-        <div className="bg-[#E60000] text-white p-6 rounded-3xl shadow-xl space-y-4 relative overflow-hidden flex flex-col justify-between h-[180px]">
+        <div className="bg-[#E60000] text-white p-6 rounded-3xl shadow-xl flex flex-col justify-between h-[180px] relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-black uppercase tracking-wider text-white/90">
               TOTAL SIM ORDERS
@@ -352,8 +352,8 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-5xl font-black">{totalOrdersCount}</div>
-          <div>
+          <div className="flex-1 flex items-center text-4xl sm:text-5xl font-black my-1">{totalOrdersCount}</div>
+          <div className="mt-auto">
             <span className="text-[10px] font-bold bg-white/20 px-3 py-1 rounded-full inline-block">
               ↑ +0% COD Orders this week
             </span>
@@ -361,7 +361,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 2: TOTAL REVENUE (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-3xl shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -374,10 +374,10 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className={`text-3xl font-black transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+          <div className={`flex-1 flex items-center text-2xl sm:text-3xl font-black my-1 transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
             Rs. {(totalRevenue || 0).toLocaleString()}
           </div>
-          <div>
+          <div className="mt-auto">
             <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 px-3 py-1 rounded-full inline-block border border-emerald-200 transition-all duration-300">
               ↑ Gross Cash on Delivery Value
             </span>
@@ -385,7 +385,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 3: IN-TRANSIT COD (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-3xl shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -398,10 +398,10 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className={`text-4xl font-black transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+          <div className={`flex-1 flex items-center text-4xl font-black my-1 transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
             {dispatchedCount}
           </div>
-          <div>
+          <div className="mt-auto">
             <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border transition-all duration-300 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 ${
               isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-500 border-slate-200/80"
             }`}>
@@ -411,7 +411,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 4: PENDING VERIFICATION (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-3xl shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -422,8 +422,8 @@ export default function DashboardView({
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-4xl font-black text-amber-500 group-hover:text-white transition-colors duration-300">{pendingCount}</div>
-          <div>
+          <div className="flex-1 flex items-center text-4xl font-black text-amber-500 my-1 group-hover:text-white transition-colors duration-300">{pendingCount}</div>
+          <div className="mt-auto">
             <span className="text-[10px] font-bold text-amber-700 bg-amber-50 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 px-3 py-1 rounded-full inline-block border border-amber-200 transition-all duration-300">
               WhatsApp Verification Needed
             </span>
