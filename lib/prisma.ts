@@ -10,6 +10,10 @@ if (dbUrl.includes("6543") || dbUrl.includes("pgbouncer")) {
     .replace("&pgbouncer=true", "");
 }
 
+if (dbUrl && !dbUrl.includes("connection_limit")) {
+  dbUrl += dbUrl.includes("?") ? "&connection_limit=10" : "?connection_limit=10";
+}
+
 
 const globalForPrisma = global as unknown as { prisma?: PrismaClient };
 

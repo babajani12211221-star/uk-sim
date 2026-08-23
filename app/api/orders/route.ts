@@ -82,17 +82,21 @@ export async function POST(request: Request) {
 
     const savedOrder = await addOrderAsync(newOrder);
 
-    // Send real-time email notification via Resend utility (non-blocking)
-    sendOrderConfirmationEmail({
-      orderId: savedOrder.id,
-      customerName: savedOrder.customerName,
-      phone: savedOrder.phone,
-      email: savedOrder.email,
-      city: savedOrder.city,
-      address: savedOrder.address,
-      items: savedOrder.items || [],
-      totalAmount: savedOrder.totalAmount,
-    }).catch((err) => console.error("[Orders API Email Warning]:", err));
+    // Send real-time email notification via Resend utility (awaited for serverless safety)
+    try {
+      await sendOrderConfirmationEmail({
+        orderId: savedOrder.id,
+        customerName: savedOrder.customerName,
+        phone: savedOrder.phone,
+        email: savedOrder.email,
+        city: savedOrder.city,
+        address: savedOrder.address,
+        items: savedOrder.items || [],
+        totalAmount: savedOrder.totalAmount,
+      });
+    } catch (err) {
+      console.error("[Orders API Email Warning]:", err);
+    }
 
     return NextResponse.json(
       {

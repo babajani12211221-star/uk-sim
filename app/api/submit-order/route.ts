@@ -232,26 +232,25 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
     await addOrderAsync(newOrderRecord);
 
     // ------------------------------------------------------------------------
-    // 3. BACKGROUND SIDE-EFFECTS via Next.js `after()`
+    // 3. Email Notification & Side-Effects Dispatch
     // ------------------------------------------------------------------------
-    after(async () => {
-      // Side-effect A: Email Notification via Resend Utility
-      try {
-        await sendOrderConfirmationEmail({
-          orderId,
-          customerName,
-          phone,
-          whatsapp: body.whatsapp,
-          email,
-          city,
-          address,
-          items: parsedItems,
-          totalAmount,
-        });
-      } catch (emailErr) {
-        console.error(`[Background Task Failed] Email notification for Order ${orderId}:`, emailErr);
-      }
+    try {
+      await sendOrderConfirmationEmail({
+        orderId,
+        customerName,
+        phone,
+        whatsapp: body.whatsapp,
+        email,
+        city,
+        address,
+        items: parsedItems,
+        totalAmount,
+      });
+    } catch (emailErr) {
+      console.error(`[Email Dispatch Error] Order ${orderId}:`, emailErr);
+    }
 
+    after(async () => {
       // Side-effect B: Google Sheets Live Sync
       try {
         await syncOrderToGoogleSheets({

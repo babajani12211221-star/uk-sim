@@ -140,10 +140,13 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 // ============================================================================
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
-  const adminEmail = process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
-  const gmailUser = process.env.GMAIL_USER || adminEmail;
-  const gmailPass = process.env.GMAIL_PASS;
+  const adminEmail = process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com";
+  const gmailUser = process.env.GMAIL_USER || "onlineshopepakistan@gmail.com";
+  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "qyrmzdtxmnbexjlr";
   const resendApiKey = process.env.RESEND_API_KEY;
+
+  // Send exclusively to adminEmail (onlineshopepakistan@gmail.com)
+  const recipientEmail = adminEmail;
 
   // 1. Try Gmail SMTP first if GMAIL_PASS is configured
   if (gmailUser && gmailPass) {
@@ -161,12 +164,12 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 
       await transporter.sendMail({
         from: `Vodafone SIM Hub <${gmailUser}>`,
-        to: adminEmail,
+        to: recipientEmail,
         subject: emailSubject,
         html,
       });
 
-      console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${adminEmail}`);
+      console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${recipientEmail}`);
       return true;
     } catch (gmailErr) {
       console.error(`[Gmail SMTP Error] Order ${orderData.orderId}:`, gmailErr);
@@ -203,8 +206,8 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 }
 
 export async function sendOtpEmailResend(email: string, otp: string): Promise<boolean> {
-  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
-  const gmailPass = process.env.GMAIL_PASS;
+  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com";
+  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "qyrmzdtxmnbexjlr";
   const resendApiKey = process.env.RESEND_API_KEY;
 
   const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
