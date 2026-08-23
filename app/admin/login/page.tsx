@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, Mail, KeyRound, ShieldCheck } from "lucide-react";
+import { Lock, Mail, KeyRound, ShieldCheck, Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -88,13 +89,25 @@ export default function AdminLoginPage() {
             <div className="relative flex items-center">
               <KeyRound className="w-4 h-4 text-slate-400 absolute left-4" />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-2xl pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-2xl pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 text-slate-400 hover:text-slate-600 focus:outline-none transition-colors cursor-pointer"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4 text-slate-500" />
+                ) : (
+                  <Eye className="w-4 h-4 text-slate-400" />
+                )}
+              </button>
             </div>
           </div>
 
