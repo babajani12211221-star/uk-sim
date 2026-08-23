@@ -315,28 +315,6 @@ export default function AdminSidebar({
         </div>
       </div>
 
-      {/* Bottom Dark Rider Console Widget */}
-      {!sidebarCollapsed && (
-        <div className="bg-[#0E141D] text-white p-4 rounded-3xl mt-6 space-y-3 relative overflow-hidden shadow-lg border border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-xl bg-[#E60000] text-white flex items-center justify-center font-bold">
-              <Wifi className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black tracking-tight text-white leading-tight">
-                Vodafone Rider Console
-              </h4>
-              <p className="text-[9.5px] font-medium text-slate-400 mt-0.5">
-                TCS &amp; Leopard Dispatch Network Active
-              </p>
-            </div>
-          </div>
-
-          <button className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-[10.5px] font-black py-2.5 rounded-2xl transition-all shadow-md shadow-red-600/30 uppercase tracking-wider cursor-pointer">
-            Download Dispatch App
-          </button>
-        </div>
-      )}
     </aside>
   );
 }
