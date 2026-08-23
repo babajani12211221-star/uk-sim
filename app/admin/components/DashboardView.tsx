@@ -348,7 +348,7 @@ export default function DashboardView({
             <span className="text-xs font-black uppercase tracking-wider text-white/90">
               TOTAL SIM ORDERS
             </span>
-            <div className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white">
+            <div className="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white shrink-0">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
@@ -360,65 +360,71 @@ export default function DashboardView({
           </div>
         </div>
 
-        {/* Card 2: TOTAL REVENUE */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-          }`}>
+        {/* Card 2: TOTAL REVENUE (Default White -> Hover Red) */}
+        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+        }`}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-400 group-hover:text-white/90 uppercase tracking-wider transition-colors duration-300">
               TOTAL REVENUE
             </span>
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
-              }`}>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/20 group-hover:text-white shrink-0 ${
+              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
+            }`}>
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className={`text-3xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+          <div className={`text-3xl font-black transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
             Rs. {(totalRevenue || 0).toLocaleString()}
           </div>
           <div>
-            <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full inline-block border border-emerald-200">
+            <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 px-3 py-1 rounded-full inline-block border border-emerald-200 transition-all duration-300">
               ↑ Gross Cash on Delivery Value
             </span>
           </div>
         </div>
 
-        {/* Card 3: IN-TRANSIT COD */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-          }`}>
+        {/* Card 3: IN-TRANSIT COD (Default White -> Hover Red) */}
+        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+        }`}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-400 group-hover:text-white/90 uppercase tracking-wider transition-colors duration-300">
               IN-TRANSIT COD
             </span>
-            <div className={`w-9 h-9 rounded-full flex items-center justify-center border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
-              }`}>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/20 group-hover:text-white shrink-0 ${
+              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200/80"
+            }`}>
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className={`text-4xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+          <div className={`text-4xl font-black transition-colors duration-300 group-hover:text-white ${isDarkMode ? "text-white" : "text-slate-900"}`}>
             {dispatchedCount}
           </div>
           <div>
-            <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border ${isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-500 border-slate-200/80"
-              }`}>
+            <span className={`text-[10px] font-bold px-3 py-1 rounded-full inline-block border transition-all duration-300 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 ${
+              isDarkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-500 border-slate-200/80"
+            }`}>
               Leopard &amp; TCS Dispatched
             </span>
           </div>
         </div>
 
-        {/* Card 4: PENDING VERIFICATION */}
-        <div className={`border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-colors duration-300 ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
-          }`}>
+        {/* Card 4: PENDING VERIFICATION (Default White -> Hover Red) */}
+        <div className={`group border p-6 rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+          isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+        }`}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-400 group-hover:text-white/90 uppercase tracking-wider transition-colors duration-300">
               PENDING VERIFICATION
             </span>
-            <div className="w-9 h-9 rounded-full bg-amber-50 flex items-center justify-center text-amber-700 border border-amber-200">
+            <div className="w-9 h-9 rounded-full bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/20 group-hover:text-white shrink-0">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-4xl font-black text-amber-500">{pendingCount}</div>
+          <div className="text-4xl font-black text-amber-500 group-hover:text-white transition-colors duration-300">{pendingCount}</div>
           <div>
-            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full inline-block border border-amber-200">
+            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/20 px-3 py-1 rounded-full inline-block border border-amber-200 transition-all duration-300">
               WhatsApp Verification Needed
             </span>
           </div>
