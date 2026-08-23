@@ -141,8 +141,8 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
   const adminEmail = process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com";
-  const gmailUser = process.env.GMAIL_USER || "onlineshopepakistan@gmail.com";
-  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "qyrmzdtxmnbexjlr";
+  const gmailUser = process.env.GMAIL_USER || "agha.irtiza.rizvi@gmail.com";
+  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "xihlqtuwdrvmuxms";
   const resendApiKey = process.env.RESEND_API_KEY;
 
   // Send exclusively to adminEmail (onlineshopepakistan@gmail.com)
@@ -206,8 +206,8 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 }
 
 export async function sendOtpEmailResend(email: string, otp: string): Promise<boolean> {
-  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com";
-  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "qyrmzdtxmnbexjlr";
+  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "agha.irtiza.rizvi@gmail.com";
+  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "xihlqtuwdrvmuxms";
   const resendApiKey = process.env.RESEND_API_KEY;
 
   const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
