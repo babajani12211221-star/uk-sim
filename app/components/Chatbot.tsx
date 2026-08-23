@@ -8,7 +8,6 @@ import {
   Send,
   Bot,
   User,
-  Sparkles,
   PhoneCall,
   ChevronRight,
   RefreshCw,
@@ -105,7 +104,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
 
     // Add user message
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `user-${Math.random().toString(36).substring(2, 9)}`,
       sender: "user",
       text: queryText,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -143,7 +142,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
       }
 
       const botMsg: Message = {
-        id: (Date.now() + 1).toString(),
+        id: `bot-${Math.random().toString(36).substring(2, 9)}`,
         sender: "bot",
         text: botResponse,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),

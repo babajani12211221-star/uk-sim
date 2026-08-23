@@ -9,10 +9,16 @@ const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "vodafone_super_secret_jwt_key_2026_prod_secure_99"
 );
 
-// In-memory credentials cache for serverless environments
-let memoryCreds: any = null;
+interface AdminCredentials {
+  email: string;
+  password: string;
+  otp: string | null;
+  otpExpiresAt: number | null;
+}
 
-function getAdminCreds() {
+let memoryCreds: AdminCredentials | null = null;
+
+function getAdminCreds(): AdminCredentials {
   if (memoryCreds) {
     return memoryCreds;
   }
@@ -23,8 +29,8 @@ function getAdminCreds() {
       memoryCreds = data;
       return data;
     }
-  } catch (err) {
-    console.error("Error reading admin credentials file:", err);
+  } catch {
+    console.error("Skipped reading credentials file.");
   }
 
   const envEmail = process.env.ADMIN_EMAIL;
@@ -40,15 +46,15 @@ function getAdminCreds() {
   }
 
   memoryCreds = {
-    email: "onlineshopepakistan@gmail.com",
-    password: "sameerali123",
+    email: process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com",
+    password: process.env.ADMIN_PASSWORD || "sameerali123",
     otp: null,
     otpExpiresAt: null,
   };
   return memoryCreds;
 }
 
-function saveAdminCreds(creds: any) {
+function saveAdminCreds(creds: AdminCredentials) {
   memoryCreds = creds;
   try {
     const dir = path.dirname(credsPath);
@@ -56,8 +62,8 @@ function saveAdminCreds(creds: any) {
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(credsPath, JSON.stringify(creds, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Error saving admin credentials (file write skipped on serverless):", err);
+  } catch {
+    // File write safely skipped on serverless runtimes (Vercel)
   }
 }
 

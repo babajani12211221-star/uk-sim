@@ -61,11 +61,11 @@ RESEND_API_KEY="re_xxxxxxxxxxxx"
 RESEND_FROM_EMAIL="Vodafone SIM Hub <orders@resend.dev>"
 
 # Email — Gmail SMTP fallback
-GMAIL_USER="agha.irtiza.rizvi@gmail.com"
+GMAIL_USER="onlineshopepakistan@gmail.com"
 GMAIL_PASS="your-gmail-app-password"
 
 # Admin
-ADMIN_EMAIL="agha.irtiza.rizvi@gmail.com"
+ADMIN_EMAIL="onlineshopepakistan@gmail.com"
 ADMIN_PASSWORD="VodafoneAdmin#2026"   # ⚠️ change this! (currently hardcoded in data/admin-credentials.json)
 ```
 

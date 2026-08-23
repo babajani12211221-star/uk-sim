@@ -40,27 +40,28 @@ export const INITIAL_MOCK_ORDERS: Order[] = [];
 
 let inMemoryOrdersStore: Order[] = [];
 
-function mapPrismaOrder(o: any): Order {
+function mapPrismaOrder(o: Record<string, unknown>): Order {
+  const itemsArray = Array.isArray(o.items) ? o.items : [];
   return {
-    id: o.orderNumber,
-    customerName: o.customerName,
-    phone: o.phone,
-    email: o.email || "",
-    city: o.city,
-    address: o.address,
-    landmark: o.landmark || "",
-    notes: o.notes || "",
-    totalAmount: o.totalAmount,
-    paymentMethod: (o.paymentMethod as "Cash on Delivery") || "Cash on Delivery",
+    id: String(o.orderNumber || ""),
+    customerName: String(o.customerName || ""),
+    phone: String(o.phone || ""),
+    email: String(o.email || ""),
+    city: String(o.city || ""),
+    address: String(o.address || ""),
+    landmark: String(o.landmark || ""),
+    notes: String(o.notes || ""),
+    totalAmount: Number(o.totalAmount || 0),
+    paymentMethod: String(o.paymentMethod || "Cash on Delivery"),
     status: (o.status as Order["status"]) || "Pending",
-    createdAt: o.createdAt instanceof Date ? o.createdAt.toISOString() : o.createdAt || new Date().toISOString(),
-    items: (o.items || []).map((i: any) => ({
-      id: i.id,
-      name: i.name,
-      qty: i.qty,
-      price: i.price,
-      image: i.image,
-      carrier: i.carrier,
+    createdAt: o.createdAt instanceof Date ? o.createdAt.toISOString() : String(o.createdAt || new Date().toISOString()),
+    items: itemsArray.map((i: Record<string, unknown>) => ({
+      id: String(i.id || ""),
+      name: String(i.name || ""),
+      qty: Number(i.qty || 1),
+      price: Number(i.price || 0),
+      image: String(i.image || ""),
+      carrier: String(i.carrier || ""),
     })),
   };
 }

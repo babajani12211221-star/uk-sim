@@ -19,7 +19,7 @@ const sections = [
     body: (
       <>
         <P>
-          Welcome to Vodafone SIM Hub Pakistan. These Terms of Service ("Terms") govern your
+          Welcome to Vodafone SIM Hub Pakistan. These Terms of Service (&quot;Terms&quot;) govern your
           access to and use of our website, products, and services. By placing an order, browsing
           our website, or contacting us, you acknowledge that you have read, understood, and agree
           to be bound by these Terms.
@@ -247,7 +247,7 @@ const sections = [
           without our prior written permission.
         </P>
         <P>
-          Please note: "Vodafone" is a trademark of Vodafone Group Plc, "T-Mobile" is a trademark
+          Please note: &quot;Vodafone&quot; is a trademark of Vodafone Group Plc, &quot;T-Mobile&quot; is a trademark
           of Deutsche Telekom AG, and other carrier names are trademarks of their respective
           owners. We operate as an independent distributor and are not affiliated with, or
           endorsed by, these companies.
@@ -262,7 +262,7 @@ const sections = [
       <>
         <P>
           To the maximum extent permitted by applicable law, our products and services are
-          provided "as is" and "as available", without warranties of any kind, whether express or
+          provided &quot;as is&quot; and &quot;as available&quot;, without warranties of any kind, whether express or
           implied, including but not limited to implied warranties of merchantability, fitness for
           a particular purpose, or non-infringement.
         </P>
@@ -353,7 +353,7 @@ const sections = [
             8219725 (24/7 Active)
           </LI>
           <LI>
-            <strong className="text-slate-900">Email:</strong> agha.irtiza.rizvi@gmail.com
+            <strong className="text-slate-900">Email:</strong> onlineshopepakistan@gmail.com
           </LI>
           <LI>
             <strong className="text-slate-900">Website:</strong> vodafonesimhub.pk
@@ -389,8 +389,8 @@ export default function TermsOfServicePage() {
           <>
             <P>
               These Terms of Service constitute a legally binding agreement between you and{" "}
-              <strong className="text-slate-900">Vodafone SIM Hub Pakistan</strong> ("we", "us",
-              or "our") regarding your use of our website, products, and services.
+              <strong className="text-slate-900">Vodafone SIM Hub Pakistan</strong> (&quot;we&quot;, &quot;us&quot;,
+              or &quot;our&quot;) regarding your use of our website, products, and services.
             </P>
             <P>
               By placing an order or using our services, you confirm that you are at least 18

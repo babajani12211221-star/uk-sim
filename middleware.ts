@@ -17,7 +17,7 @@ export async function middleware(req: NextRequest) {
         if (payload && payload.role === "admin") {
           return NextResponse.redirect(new URL("/admin/dashboard", req.url));
         }
-      } catch (err) {
+      } catch {
         // Token expired/invalid, let them see login page
       }
     }
@@ -31,8 +31,11 @@ export async function middleware(req: NextRequest) {
 
   const isAdminPage = pathname.startsWith("/admin");
   const isAdminApi = pathname.startsWith("/api/admin");
+  const isProtectedOrdersRoute =
+    (pathname === "/api/orders" && req.method === "GET") ||
+    (pathname.startsWith("/api/orders/") && req.method !== "GET");
 
-  if (!isAdminPage && !isAdminApi) {
+  if (!isAdminPage && !isAdminApi && !isProtectedOrdersRoute) {
     return NextResponse.next();
   }
 
@@ -40,9 +43,9 @@ export async function middleware(req: NextRequest) {
   const token = req.cookies.get("admin_token")?.value;
 
   if (!token) {
-    if (isAdminApi) {
+    if (isAdminApi || isProtectedOrdersRoute) {
       return NextResponse.json(
-        { error: "Unauthorized access. Missing token." },
+        { error: "Unauthorized access. Missing admin token." },
         { status: 401 }
       );
     }
@@ -59,8 +62,8 @@ export async function middleware(req: NextRequest) {
     }
 
     return NextResponse.next();
-  } catch (err) {
-    if (isAdminApi) {
+  } catch {
+    if (isAdminApi || isProtectedOrdersRoute) {
       return NextResponse.json(
         { error: "Unauthorized access. Token expired or invalid." },
         { status: 401 }
@@ -73,5 +76,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/api/orders", "/api/orders/:path*"],
 };

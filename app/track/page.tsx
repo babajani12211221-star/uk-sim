@@ -74,40 +74,19 @@ function TrackContent() {
     let matchedOrder: OrderData | null = null;
 
     try {
-      // 1. Fetch full orders list
-      const res = await fetch("/api/orders", { cache: "no-store" });
-      const data = await res.json();
-
-      if (data.success && Array.isArray(data.orders)) {
-        matchedOrder = data.orders.find((o: OrderData) => {
-          const normId = o.id.replace(/[\u2010-\u2015\u2212\u2013\u2014–—]/g, "-").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-          const normPhone = o.phone.replace(/\D/g, "");
-
-          return (
-            normId === alphaQuery ||
-            o.id.toLowerCase() === cleanQuery.toLowerCase() ||
-            o.id.toLowerCase().includes(cleanQuery.toLowerCase()) ||
-            (cleanPhoneQuery.length >= 7 && normPhone.includes(cleanPhoneQuery)) ||
-            (cleanQuery.length >= 3 && o.customerName.toLowerCase().includes(cleanQuery.toLowerCase()))
-          );
-        }) || null;
-      }
-
-      // 2. Direct API Lookup fallback if not matched in list
-      if (!matchedOrder) {
-        const directRes = await fetch(`/api/orders/${encodeURIComponent(cleanQuery)}`, { cache: "no-store" });
-        if (directRes.ok) {
-          const directData = await directRes.json();
-          if (directData.success && directData.order) {
-            matchedOrder = directData.order;
-          }
+      // Direct API Lookup by Order ID or Phone Number
+      const directRes = await fetch(`/api/orders/${encodeURIComponent(cleanQuery)}`, { cache: "no-store" });
+      if (directRes.ok) {
+        const directData = await directRes.json();
+        if (directData.success && directData.order) {
+          matchedOrder = directData.order;
         }
       }
     } catch (err) {
       console.error("Tracking fetch error:", err);
     }
 
-    // 3. Client LocalStorage fallback
+    // Client LocalStorage fallback
     if (!matchedOrder && typeof window !== "undefined") {
       try {
         const lastOrderStr = localStorage.getItem("last_placed_order");
@@ -134,7 +113,26 @@ function TrackContent() {
 
   useEffect(() => {
     if (initialQuery) {
-      handleTrack();
+      const autoTrack = async () => {
+        const cleanQuery = initialQuery.replace(/^#/, "").trim();
+        if (!cleanQuery) return;
+        setLoading(true);
+        setSearched(true);
+        try {
+          const directRes = await fetch(`/api/orders/${encodeURIComponent(cleanQuery)}`, { cache: "no-store" });
+          if (directRes.ok) {
+            const directData = await directRes.json();
+            if (directData.success && directData.order) {
+              setFoundOrder(directData.order);
+            }
+          }
+        } catch (err) {
+          console.error("Auto tracking fetch error:", err);
+        } finally {
+          setLoading(false);
+        }
+      };
+      autoTrack();
     }
   }, [initialQuery]);
 
@@ -268,7 +266,6 @@ function TrackContent() {
                         { step: 4, label: "Delivered", desc: "Handed to Customer", icon: CheckCircle2 },
                       ].map((st) => {
                         const isCompleted = getStepIndex(foundOrder.status) >= st.step;
-                        const isCurrent = getStepIndex(foundOrder.status) === st.step;
                         const IconComp = st.icon;
 
                         return (
@@ -369,7 +366,7 @@ function TrackContent() {
                   <div>
                     <h3 className="text-lg font-black text-slate-900">No Order Found</h3>
                     <p className="text-xs font-semibold text-slate-500 mt-1">
-                      We couldn't find any SIM order matching "<strong>{query}</strong>". Please double-check your Order ID or Phone Number.
+                      We couldn&apos;t find any SIM order matching &quot;<strong>{query}</strong>&quot;. Please double-check your Order ID or Phone Number.
                     </p>
                   </div>
                   <button

@@ -26,12 +26,9 @@ export default function CountdownPromo({
 }: {
   onOrderClick: () => void;
 }) {
-  const [mounted, setMounted] = useState(false);
-  const [time, setTime] = useState({ hours: 0, minutes: 0, seconds: 0 });
+  const [time, setTime] = useState(getTimeLeft);
 
   useEffect(() => {
-    setMounted(true);
-    setTime(getTimeLeft());
     const interval = setInterval(() => setTime(getTimeLeft()), 1000);
     return () => clearInterval(interval);
   }, []);
@@ -77,9 +74,9 @@ export default function CountdownPromo({
           {/* Inline Timer (Matching Reference Image) */}
           <div className="flex items-center justify-center gap-4 md:gap-8 mb-10">
             {[
-              { value: mounted ? time.hours : 0, label: "HOURS" },
-              { value: mounted ? time.minutes : 0, label: "MINUTES" },
-              { value: mounted ? time.seconds : 0, label: "SECONDS" },
+              { value: time.hours, label: "HOURS" },
+              { value: time.minutes, label: "MINUTES" },
+              { value: time.seconds, label: "SECONDS" },
             ].map((item, i) => (
               <div key={item.label} className="flex items-center gap-4 md:gap-8">
                 <div className="flex flex-col items-center">

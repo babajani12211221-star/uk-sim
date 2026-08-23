@@ -32,8 +32,8 @@ export async function POST(req: Request) {
 
     // Extract Vercel/Cloudflare Geo headers
     let city = req.headers.get("x-vercel-ip-city") || req.headers.get("x-real-ip-city") || body.city || "";
-    let region = req.headers.get("x-vercel-ip-country-region") || body.region || "";
-    let country = req.headers.get("x-vercel-ip-country") || body.country || "PK";
+    const region = req.headers.get("x-vercel-ip-country-region") || body.region || "";
+    const country = req.headers.get("x-vercel-ip-country") || body.country || "PK";
 
     if (city) {
       try {

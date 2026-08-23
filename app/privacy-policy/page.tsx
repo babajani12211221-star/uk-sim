@@ -277,7 +277,7 @@ const sections = [
         <P>
           We may update this Privacy Policy from time to time to reflect changes in our practices,
           technology, or legal requirements. Any changes will be posted on this page with an
-          updated "Last Updated" date. We encourage you to review this page periodically. Your
+          updated &quot;Last Updated&quot; date. We encourage you to review this page periodically. Your
           continued use of our website after changes are posted constitutes acceptance of the
           revised policy.
         </P>
@@ -299,7 +299,7 @@ const sections = [
             8219725 (24/7 Active)
           </LI>
           <LI>
-            <strong className="text-slate-900">Email:</strong> agha.irtiza.rizvi@gmail.com
+            <strong className="text-slate-900">Email:</strong> onlineshopepakistan@gmail.com
           </LI>
           <LI>
             <strong className="text-slate-900">Website:</strong> vodafonesimhub.pk
@@ -335,7 +335,7 @@ export default function PrivacyPolicyPage() {
           <>
             <P>
               This Privacy Policy explains how <strong className="text-slate-900">Vodafone SIM
-              Hub Pakistan</strong> ("we", "us", or "our") collects, uses, stores, and protects
+              Hub Pakistan</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, stores, and protects
               your personal information when you visit our website, place an order, or interact
               with our services.
             </P>

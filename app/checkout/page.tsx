@@ -81,7 +81,7 @@ function CheckoutContent() {
   let dynamicImage = imageParam || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
   let dynamicCarrier = carrierParam || "Vodafone UK";
   let dynamicPrice = priceParam || 3500;
-  let dynamicTitle = pkgParam || "Official Vodafone UK Pay-As-You-Go SIM Card";
+  const dynamicTitle = pkgParam || "Official Vodafone UK Pay-As-You-Go SIM Card";
 
   if (pkgParam.toLowerCase().includes("t-mobile")) {
     dynamicImage = imageParam || "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";

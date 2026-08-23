@@ -48,7 +48,7 @@ export default function NotFound() {
             className="space-y-3"
           >
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              We couldn't find that page
+              We couldn&apos;t find that page
             </h2>
             <p className="text-sm sm:text-base text-slate-500 max-w-md mx-auto leading-relaxed font-medium">
               The page you are looking for might have been removed, renamed, or is temporarily unavailable.

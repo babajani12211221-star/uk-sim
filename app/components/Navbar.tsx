@@ -181,8 +181,6 @@ export default function Navbar({
               {/* Center Navigation Links */}
               <div className="hidden lg:flex items-center gap-1">
                 {navLinks.map((link) => {
-                  const isActive = pathname === link.href;
-
                   return (
                     <Link
                       key={link.label}
@@ -346,7 +344,7 @@ export default function Navbar({
                         </span>
                         {searchResults.length === 0 ? (
                           <div className="p-3 text-xs text-slate-500 text-center">
-                            No SIM packages matched "{searchQuery}".
+                            No SIM packages matched &quot;{searchQuery}&quot;.
                           </div>
                         ) : (
                           searchResults.map((item) => (

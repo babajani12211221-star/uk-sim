@@ -174,7 +174,7 @@ export default function DashboardView({
       });
     });
 
-    let rawList = Object.values(salesMap);
+    const rawList = Object.values(salesMap);
 
     const totalSales = rawList.reduce((acc, curr) => acc + curr.count, 0) || 1;
 

@@ -94,24 +94,18 @@ function ProductsContent() {
   }, []);
 
   const searchParams = useSearchParams();
-  const initialSearch = searchParams.get("search") || "";
+  const searchFromUrl = searchParams.get("search") || "";
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(0);
 
   // Search state
-  const [searchQuery, setSearchQuery] = useState(initialSearch);
-
-  useEffect(() => {
-    const s = searchParams.get("search");
-    if (s !== null) setSearchQuery(s);
-  }, [searchParams]);
+  const [searchQuery, setSearchQuery] = useState(searchFromUrl);
 
   // Global Cart & Wishlist State (shared across the whole site)
   const { addToCart, toggleWishlist, wishlistItems } = useCart();
 
-  const [gridCols, setGridCols] = useState<number>(3);
   const [sortBy, setSortBy] = useState<string>("best-selling");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [inStockOnly, setInStockOnly] = useState<boolean>(true);
@@ -209,13 +203,6 @@ function ProductsContent() {
 
     return result;
   }, [products, searchQuery, selectedCategory, bestSellersOnly, selectedRating, priceMax, sortBy]);
-
-  const gridClass =
-    gridCols === 1
-      ? "grid-cols-1"
-      : gridCols === 2
-        ? "grid-cols-1 sm:grid-cols-2"
-        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
   return (
     <>

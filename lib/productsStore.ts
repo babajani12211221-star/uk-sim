@@ -52,18 +52,18 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
   },
 ];
 
-function mapPrismaProduct(p: any): ProductItem {
+function mapPrismaProduct(p: Record<string, unknown>): ProductItem {
   return {
-    id: p.id,
-    name: p.name,
-    category: p.category,
-    price: p.price,
-    originalPrice: p.originalPrice,
-    rating: p.rating,
-    reviewsCount: p.reviewsCount,
-    image: p.image,
-    description: p.description,
-    isBestSeller: p.isBestSeller,
+    id: String(p.id || ""),
+    name: String(p.name || ""),
+    category: String(p.category || ""),
+    price: Number(p.price || 0),
+    originalPrice: Number(p.originalPrice || 0),
+    rating: Number(p.rating || 5.0),
+    reviewsCount: Number(p.reviewsCount || 0),
+    image: String(p.image || ""),
+    description: String(p.description || ""),
+    isBestSeller: Boolean(p.isBestSeller),
   };
 }
 
@@ -94,7 +94,7 @@ export async function getProductBySlug(id: string): Promise<ProductItem | null> 
       return INITIAL_MOCK_PRODUCTS.find((p) => p.id === id) || null;
     }
     return mapPrismaProduct(dbProduct);
-  } catch (err) {
+  } catch {
     return INITIAL_MOCK_PRODUCTS.find((p) => p.id === id) || null;
   }
 }

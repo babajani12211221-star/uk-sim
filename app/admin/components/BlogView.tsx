@@ -16,7 +16,7 @@ const getValidImageUrl = (src?: string) => {
   if (!src || typeof src !== "string" || src.trim() === "") {
     return "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
   }
-  let trimmed = src.trim().replace(/\/t mobile\//gi, "/t-mobile/");
+  const trimmed = src.trim().replace(/\/t mobile\//gi, "/t-mobile/");
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }
