@@ -19,13 +19,13 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "login", email, password }),
+        body: JSON.stringify({ action: "login", email: email.trim(), password }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
-        window.location.href = "/admin/dashboard";
+        window.location.replace("/admin/dashboard");
       } else {
         setErrorMsg(data.message || "Invalid email or password.");
       }

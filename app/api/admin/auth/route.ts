@@ -6,7 +6,7 @@ import { sendOtpEmailResend } from "../../../../lib/email";
 
 const credsPath = path.join(process.cwd(), "data", "admin-credentials.json");
 const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "vodafone_super_secret_jwt_key_2026"
+  process.env.JWT_SECRET || "vodafone_super_secret_jwt_key_2026_prod_secure_99"
 );
 
 // In-memory credentials cache for serverless environments
