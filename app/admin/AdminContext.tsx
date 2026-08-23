@@ -580,7 +580,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   return (
     <AdminContext.Provider value={contextValue}>
       <div
-        className={`min-h-screen p-2 sm:p-3 lg:p-4 font-sans flex justify-center items-stretch transition-colors duration-300 ${
+        className={`h-screen w-screen overflow-hidden p-2 sm:p-3 lg:p-4 font-sans flex items-stretch transition-colors duration-300 ${
           isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-[#EEF2F6] text-slate-900"
         }`}
       >
@@ -610,7 +610,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           onLogout={handleAdminLogout}
         />
 
-        <div className="flex-1 min-w-0 ml-0 lg:ml-4 space-y-3.5">
+        <div className="flex-1 min-w-0 h-full ml-0 lg:ml-4 flex flex-col space-y-3.5 overflow-hidden">
           <AdminHeader
             isDarkMode={isDarkMode}
             onToggleTheme={() => setIsDarkMode((prev) => !prev)}
@@ -645,7 +645,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           />
 
           <main
-            className={`border p-6 sm:p-8 rounded-[36px] shadow-xs space-y-6 transition-colors duration-300 ${
+            className={`flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border p-6 sm:p-8 rounded-[36px] shadow-xs space-y-6 transition-colors duration-300 ${
               isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >

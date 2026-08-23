@@ -61,14 +61,38 @@ export default function DashboardView({
   const [rankFilter, setRankFilter] = useState<"all" | "sales" | "demand">("all");
   const [chartType, setChartType] = useState<"area" | "bar">("area");
 
-  // Timer controls state
-  const [timerSeconds, setTimerSeconds] = useState(4983); // 01:23:03 matching screenshot
-  const [timerPaused, setTimerPaused] = useState(false);
+  // Real-time Courier Dispatch Timer State with localStorage persistence
+  const [timerSeconds, setTimerSeconds] = useState<number>(4983); // default 01:23:03
+  const [timerPaused, setTimerPaused] = useState<boolean>(false);
+  const [showTimerEdit, setShowTimerEdit] = useState<boolean>(false);
+  const [customHoursInput, setCustomHoursInput] = useState<string>("01");
+  const [customMinsInput, setCustomMinsInput] = useState<string>("23");
 
+  useEffect(() => {
+    // Read saved target from localStorage for real-time accuracy across page reloads
+    const savedTarget = localStorage.getItem("vodafone_admin_dispatch_target_ts");
+    const savedPaused = localStorage.getItem("vodafone_admin_dispatch_paused");
+    if (savedTarget) {
+      const targetTs = parseInt(savedTarget, 10);
+      const now = Date.now();
+      const diffSecs = Math.max(0, Math.floor((targetTs - now) / 1000));
+      setTimerSeconds(diffSecs);
+    }
+    if (savedPaused === "true") {
+      setTimerPaused(true);
+    }
+  }, []);
+
+  // Real-time interval ticker
   useEffect(() => {
     if (timerPaused) return;
     const interval = setInterval(() => {
-      setTimerSeconds((prev) => (prev > 0 ? prev - 1 : 4983));
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(interval);
   }, [timerPaused]);
@@ -78,6 +102,44 @@ export default function DashboardView({
     const mins = Math.floor((totalSecs % 3600) / 60);
     const secs = totalSecs % 60;
     return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  };
+
+  const handleSetCustomTimer = (hours: number, mins: number) => {
+    const totalSecs = hours * 3600 + mins * 60;
+    setTimerSeconds(totalSecs);
+    setTimerPaused(false);
+    const targetTs = Date.now() + totalSecs * 1000;
+    localStorage.setItem("vodafone_admin_dispatch_target_ts", targetTs.toString());
+    localStorage.setItem("vodafone_admin_dispatch_paused", "false");
+    setShowTimerEdit(false);
+  };
+
+  const handleResetTimer = () => {
+    const totalSecs = parseInt(customHoursInput || "1", 10) * 3600 + parseInt(customMinsInput || "23", 10) * 60;
+    setTimerSeconds(totalSecs || 4983);
+    setTimerPaused(false);
+    const targetTs = Date.now() + (totalSecs || 4983) * 1000;
+    localStorage.setItem("vodafone_admin_dispatch_target_ts", targetTs.toString());
+    localStorage.setItem("vodafone_admin_dispatch_paused", "false");
+  };
+
+  const handleTogglePause = () => {
+    setTimerPaused((prev) => {
+      const next = !prev;
+      localStorage.setItem("vodafone_admin_dispatch_paused", next.toString());
+      if (!next && timerSeconds > 0) {
+        const targetTs = Date.now() + timerSeconds * 1000;
+        localStorage.setItem("vodafone_admin_dispatch_target_ts", targetTs.toString());
+      }
+      return next;
+    });
+  };
+
+  const handleRemoveTimer = () => {
+    setTimerSeconds(0);
+    setTimerPaused(true);
+    localStorage.removeItem("vodafone_admin_dispatch_target_ts");
+    localStorage.setItem("vodafone_admin_dispatch_paused", "true");
   };
 
   // Compute day-by-day sales trend dynamically from live orders (last 7 days)
@@ -679,7 +741,7 @@ export default function DashboardView({
         })()}
 
         {/* Column 3: Courier Dispatch Cutoff Timer (4 Cols) */}
-        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-3xl text-white flex flex-col justify-between h-[260px] shadow-xl border border-red-950/60 relative overflow-hidden">
+        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-5 sm:p-6 rounded-3xl text-white flex flex-col justify-between h-[260px] shadow-xl border border-red-950/60 relative overflow-hidden">
           {/* Abstract Wave Curve Overlay */}
           <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden">
             <svg className="w-full h-full" viewBox="0 0 300 200" preserveAspectRatio="none">
@@ -687,50 +749,125 @@ export default function DashboardView({
             </svg>
           </div>
 
-          <div className="z-10">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-              Courier Dispatch Cutoff Timer
-            </h4>
+          <div className="z-10 flex items-center justify-between">
+            <div>
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                Courier Dispatch Cutoff
+              </h4>
+              {timerPaused ? (
+                <span className="text-[10px] font-bold text-amber-400">
+                  ⏸ Paused
+                </span>
+              ) : timerSeconds > 0 ? (
+                <span className="text-[10px] font-bold text-red-400">
+                  ⚡ Active Countdown
+                </span>
+              ) : null}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowTimerEdit(!showTimerEdit)}
+              className="text-[10px] font-extrabold bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg border border-white/20 transition-all cursor-pointer select-none"
+            >
+              {showTimerEdit ? "Close" : "⚙️ Set Time"}
+            </button>
           </div>
 
-          {/* Big Monospace Clock matching screenshot 01:23:03 */}
-          <div className="text-center z-10 my-auto">
-            <div className="text-5xl font-mono font-black tracking-widest text-white drop-shadow-lg">
-              {formatTimer(timerSeconds)}
+          {showTimerEdit ? (
+            /* Inline Edit Time Form */
+            <div className="z-20 my-auto bg-black/70 backdrop-blur-md p-3 rounded-2xl border border-white/15 space-y-2">
+              <div className="flex items-center gap-2">
+                <div className="flex-1">
+                  <label className="text-[9px] font-black text-slate-300 uppercase block">Hours</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="24"
+                    value={customHoursInput}
+                    onChange={(e) => setCustomHoursInput(e.target.value)}
+                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-[#E60000]"
+                  />
+                </div>
+                <div className="flex-1">
+                  <label className="text-[9px] font-black text-slate-300 uppercase block">Mins</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="59"
+                    value={customMinsInput}
+                    onChange={(e) => setCustomMinsInput(e.target.value)}
+                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-[#E60000]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleSetCustomTimer(parseInt(customHoursInput || "0", 10), parseInt(customMinsInput || "0", 10))}
+                  className="flex-1 bg-[#E60000] hover:bg-red-700 text-white text-[10px] font-black py-1.5 rounded-lg transition-all cursor-pointer"
+                >
+                  Save &amp; Start
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSetCustomTimer(2, 0)}
+                  className="bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold px-2 py-1.5 rounded-lg cursor-pointer"
+                >
+                  2 Hrs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSetCustomTimer(4, 0)}
+                  className="bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold px-2 py-1.5 rounded-lg cursor-pointer"
+                >
+                  4 Hrs
+                </button>
+              </div>
             </div>
-          </div>
+          ) : (
+            /* Big Monospace Clock matching screenshot 01:23:03 */
+            <div className="text-center z-10 my-auto">
+              <div className={`text-5xl font-mono font-black tracking-widest text-white drop-shadow-lg ${timerSeconds === 0 ? "text-red-400 animate-pulse" : ""}`}>
+                {formatTimer(timerSeconds)}
+              </div>
+            </div>
+          )}
 
           {/* Bottom Timer Controls matching screenshot */}
-          <div className="z-20 flex items-center justify-center gap-4 pt-2 relative">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setTimerPaused((prev) => !prev);
-              }}
-              className="w-10 h-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 active:scale-90 flex items-center justify-center shadow-lg transition-all cursor-pointer select-none relative z-30"
-              title={timerPaused ? "Resume Timer" : "Pause Timer"}
-            >
-              {timerPaused ? (
-                <Play className="w-4 h-4 fill-current text-slate-900 pointer-events-none" />
-              ) : (
-                <Pause className="w-4 h-4 fill-current text-slate-900 pointer-events-none" />
-              )}
-            </button>
+          <div className="z-20 flex items-center justify-between pt-1 relative">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleTogglePause}
+                className="w-9 h-9 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 active:scale-90 flex items-center justify-center shadow-lg transition-all cursor-pointer select-none"
+                title={timerPaused ? "Resume Timer" : "Pause Timer"}
+              >
+                {timerPaused ? (
+                  <Play className="w-4 h-4 fill-current text-slate-900" />
+                ) : (
+                  <Pause className="w-4 h-4 fill-current text-slate-900" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleResetTimer}
+                className="w-9 h-9 rounded-2xl bg-[#E60000] hover:bg-[#CC0000] active:scale-90 text-white flex items-center justify-center shadow-lg transition-all cursor-pointer select-none"
+                title="Reset Timer"
+              >
+                <RotateCcw className="w-4 h-4 text-white" />
+              </button>
+            </div>
 
             <button
               type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setTimerSeconds(4983);
-                setTimerPaused(false);
-              }}
-              className="w-10 h-10 rounded-full bg-[#E60000] hover:bg-[#CC0000] active:scale-90 text-white flex items-center justify-center shadow-lg transition-all cursor-pointer select-none relative z-30"
-              title="Reset Timer to 01:23:03"
+              onClick={handleRemoveTimer}
+              className="text-[10px] font-extrabold text-slate-400 hover:text-red-400 px-2 py-1 rounded-lg hover:bg-white/10 transition-all cursor-pointer"
+              title="Stop & Clear Timer"
             >
-              <div className="w-4 h-4 bg-white rounded-xs pointer-events-none" />
+              Reset / Stop
             </button>
           </div>
         </div>
