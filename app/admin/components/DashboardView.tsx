@@ -261,7 +261,7 @@ export default function DashboardView({
       // Consistent high-end rank numbering badges: #1 Red/Amber, #2 Dark Slate, #3 Slate
       let rankBadgeClass = "";
       if (rank === 1) {
-        rankBadgeClass = "bg-gradient-to-br from-amber-500 to-[#E60000] text-white shadow-md shadow-red-600/20 font-black";
+        rankBadgeClass = "bg-[#E60000] text-white shadow-md shadow-red-600/30 font-black";
       } else if (rank === 2) {
         rankBadgeClass = "bg-gradient-to-br from-slate-700 to-slate-900 text-white font-black shadow-2xs";
       } else {
