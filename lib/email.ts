@@ -141,13 +141,17 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
   const adminEmail = process.env.ADMIN_EMAIL || "sweetsameer135@gmail.com";
-  const gmailUser = process.env.GMAIL_USER || adminEmail || "sweetsameer135@gmail.com";
+  const gmailUser = (process.env.GMAIL_USER || "sweetsameer135@gmail.com").split(",")[0].trim();
   const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "vymvgjyrfxuuthpf";
   const gmailPass = rawPass ? rawPass.replace(/\s+/g, "") : "";
   const resendApiKey = process.env.RESEND_API_KEY;
 
-  // Send notification email directly to admin/store owner
+  // Send notification email directly to admin/store owner & additional recipients
   const recipientEmail = adminEmail;
+  const recipientList = recipientEmail
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
 
   // 1. Try Gmail SMTP with port 465 / 587 fallback
   if (gmailUser && gmailPass) {
@@ -167,12 +171,12 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 
       await transporter.sendMail({
         from: `Vodafone SIM Hub <${gmailUser}>`,
-        to: recipientEmail,
+        to: recipientList.join(", "),
         subject: emailSubject,
         html,
       });
 
-      console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${recipientEmail}`);
+      console.log(`[Gmail SMTP Success] Delivered notification for Order ${orderData.orderId} to ${recipientList.join(", ")}`);
       return true;
     } catch (gmailErr) {
       console.error(`[Gmail SMTP Error Port 465] Order ${orderData.orderId}:`, gmailErr);
@@ -191,11 +195,11 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 
         await fallbackTransporter.sendMail({
           from: `Vodafone SIM Hub <${gmailUser}>`,
-          to: recipientEmail,
+          to: recipientList.join(", "),
           subject: emailSubject,
           html,
         });
-        console.log(`[Gmail SMTP Success Port 587] Delivered notification for Order ${orderData.orderId} to ${recipientEmail}`);
+        console.log(`[Gmail SMTP Success Port 587] Delivered notification for Order ${orderData.orderId} to ${recipientList.join(", ")}`);
         return true;
       } catch (fallbackErr) {
         console.error(`[Gmail SMTP Error Port 587] Order ${orderData.orderId}:`, fallbackErr);
@@ -213,13 +217,13 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 
       const { error } = await resend.emails.send({
         from: fromEmail,
-        to: adminEmail,
+        to: recipientList,
         subject: emailSubject,
         html,
       });
 
       if (!error) {
-        console.log(`[Resend Email Success] Delivered notification for Order ${orderData.orderId} to ${adminEmail}`);
+        console.log(`[Resend Email Success] Delivered notification for Order ${orderData.orderId} to ${recipientList.join(", ")}`);
         return true;
       }
       console.error(`[Resend Email Error] Order ${orderData.orderId}:`, error);
@@ -233,8 +237,9 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 }
 
 export async function sendOtpEmailResend(email: string, otp: string): Promise<boolean> {
-  const gmailUser = process.env.GMAIL_USER || process.env.ADMIN_EMAIL;
-  const gmailPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD;
+  const gmailUser = (process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "sweetsameer135@gmail.com").split(",")[0].trim();
+  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "vymvgjyrfxuuthpf";
+  const gmailPass = rawPass ? rawPass.replace(/\s+/g, "") : "";
   const resendApiKey = process.env.RESEND_API_KEY;
 
   const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
