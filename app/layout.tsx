@@ -82,6 +82,9 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
+  verification: {
+    google: "google35ba1c8da1dca0ba",
+  },
 };
 
 const jsonLd = {
