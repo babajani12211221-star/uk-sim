@@ -756,27 +756,16 @@ export default function DashboardView({
           </div>
 
           <div className="z-10 flex items-center justify-between">
-            <div>
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-                Courier Dispatch Cutoff
-              </h4>
-              {timerPaused ? (
-                <span className="text-[10px] font-bold text-amber-400">
-                  ⏸ Paused
-                </span>
-              ) : timerSeconds > 0 ? (
-                <span className="text-[10px] font-bold text-red-400">
-                  ⚡ Active Countdown
-                </span>
-              ) : null}
-            </div>
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+              Courier Dispatch Cutoff
+            </h4>
 
             <button
               type="button"
               onClick={() => setShowTimerEdit(!showTimerEdit)}
-              className="text-[10px] font-extrabold bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg border border-white/20 transition-all cursor-pointer select-none"
+              className="text-[10px] font-extrabold bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg border border-white/20 transition-all cursor-pointer select-none"
             >
-              {showTimerEdit ? "Close" : "⚙️ Set Time"}
+              {showTimerEdit ? "Close" : "Set Time"}
             </button>
           </div>
 
