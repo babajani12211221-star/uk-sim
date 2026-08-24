@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Navbar from "../components/Navbar";
 import CheckoutModal from "../components/CheckoutModal";
 import { useCart } from "../components/CartProvider";
@@ -124,11 +124,12 @@ function ProductsContent() {
     setSortBy("best-selling");
   };
 
+  const router = useRouter();
   const openCheckout = (pkg?: string, price?: number) => {
     if (pkg && price) {
-      window.location.href = `/checkout?pkg=${encodeURIComponent(pkg)}&price=${price}`;
+      router.push(`/checkout?pkg=${encodeURIComponent(pkg)}&price=${price}`);
     } else {
-      window.location.href = `/checkout`;
+      router.push(`/checkout`);
     }
   };
 

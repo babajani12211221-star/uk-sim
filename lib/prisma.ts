@@ -10,8 +10,16 @@ if (dbUrl.includes("6543") || dbUrl.includes("pgbouncer")) {
     .replace("&pgbouncer=true", "");
 }
 
-if (dbUrl && !dbUrl.includes("connection_limit")) {
-  dbUrl += dbUrl.includes("?") ? "&connection_limit=10" : "?connection_limit=10";
+if (dbUrl) {
+  if (!dbUrl.includes("connection_limit")) {
+    dbUrl += dbUrl.includes("?") ? "&connection_limit=10" : "?connection_limit=10";
+  }
+  if (!dbUrl.includes("connect_timeout")) {
+    dbUrl += "&connect_timeout=5";
+  }
+  if (!dbUrl.includes("pool_timeout")) {
+    dbUrl += "&pool_timeout=5";
+  }
 }
 
 

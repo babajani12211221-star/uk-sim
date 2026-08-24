@@ -10,6 +10,7 @@ import TiltContainer from "../../components/TiltContainer";
 import ParticleCanvas from "../../components/ParticleCanvas";
 import { useCart } from "../../components/CartProvider";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Script from "next/script";
 import {
@@ -98,6 +99,7 @@ export default function ProductDetailPage({
   const [selectedPrice, setSelectedPrice] = useState(0);
   const [copied, setCopied] = useState(false);
 
+  const router = useRouter();
   const { addToCart } = useCart();
 
   useEffect(() => {
@@ -157,7 +159,7 @@ export default function ProductDetailPage({
 
   const handleOrder = () => {
     const pkgName = `${product.name} (Qty: ${quantity})`;
-    window.location.href = `/checkout?pkg=${encodeURIComponent(pkgName)}&price=${currentPrice}`;
+    router.push(`/checkout?pkg=${encodeURIComponent(pkgName)}&price=${currentPrice}`);
   };
 
   const handleAddToCart = () => {

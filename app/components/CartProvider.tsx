@@ -9,6 +9,7 @@ import React, {
   useMemo,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import CartDrawer, { CartItem } from "./CartDrawer";
 import WishlistDrawer, { WishlistItem } from "./WishlistDrawer";
 
@@ -172,18 +173,20 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     [cartItems]
   );
 
+  const router = useRouter();
+
   const handleCartCheckout = useCallback(
     (_pkgName?: string, _price?: number) => {
       closeCart();
       if (cartItems.length > 0) {
         const params = new URLSearchParams();
         params.set("items", JSON.stringify(cartItems));
-        window.location.href = `/checkout?${params.toString()}`;
+        router.push(`/checkout?${params.toString()}`);
       } else {
-        window.location.href = "/checkout";
+        router.push("/checkout");
       }
     },
-    [cartItems, closeCart]
+    [cartItems, closeCart, router]
   );
 
   const value = useMemo(
