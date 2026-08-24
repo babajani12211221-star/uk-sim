@@ -41,5 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...blogPages];
+  return [...staticPages, ...blogPages].map((page) => ({
+    ...page,
+    url: page.url.replace(/https:\/\/uksim\.pk/g, "https://uksims.pk"),
+  }));
 }
