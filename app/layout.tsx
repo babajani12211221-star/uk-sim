@@ -18,7 +18,7 @@ const outfit = Outfit({
   weight: ["500", "600", "700", "800", "900"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksim.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { blogPosts } from "../lib/blogData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksim.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
 
   const staticPages: MetadataRoute.Sitemap = [
     {
