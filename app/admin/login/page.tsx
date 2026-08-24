@@ -110,14 +110,8 @@ export default function AdminLoginPage() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xl relative z-10 space-y-6">
-        {/* Header Icon & Branding */}
+        {/* Header Branding */}
         <div className="text-center space-y-2">
-          <div className="w-16 h-16 bg-red-50 border border-red-200/80 rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#E60000] shadow-2xs">
-            <ShieldCheck className="w-8 h-8" />
-          </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] bg-red-50 px-3 py-1 rounded-full border border-red-200/60 inline-block">
-            Official Admin Portal
-          </span>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             {mode === "login"
               ? "Vodafone SIM Hub Admin"
