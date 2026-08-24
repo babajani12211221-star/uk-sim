@@ -1,12 +1,11 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "../lib/blogData";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
-  if (baseUrl.endsWith("/")) baseUrl = baseUrl.slice(0, -1);
-  if (baseUrl.includes("uksim.pk") && !baseUrl.includes("uksims.pk")) {
-    baseUrl = baseUrl.replace("uksim.pk", "uksims.pk");
-  }
+  const baseUrl = "https://uksims.pk";
 
   const staticPages: MetadataRoute.Sitemap = [
     {
