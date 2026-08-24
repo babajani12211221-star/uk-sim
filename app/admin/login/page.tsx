@@ -125,13 +125,13 @@ export default function AdminLoginPage() {
               ? "Reset Admin Password"
               : "Enter OTP Verification"}
           </h1>
-          <p className="text-xs font-semibold text-slate-400">
-            {mode === "login"
-              ? "Enter administrator credentials to access dashboard"
-              : mode === "forgot"
-              ? "Enter registered admin email to receive 6-digit OTP code"
-              : "Enter OTP code from your email & set a new password"}
-          </p>
+          {mode !== "login" && (
+            <p className="text-xs font-semibold text-slate-400">
+              {mode === "forgot"
+                ? "Enter registered admin email to receive 6-digit OTP code"
+                : "Enter OTP code from your email & set a new password"}
+            </p>
+          )}
         </div>
 
         {errorMsg && (
