@@ -191,7 +191,7 @@ export default function AdminLoginPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
+                  placeholder="Enter password"
                   className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-2xl pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
                 />
                 <button
