@@ -7,9 +7,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const slides = [
-  "/hero/1st.png",
-  "/hero/2nd.png",
-  "/hero/3rd.png",
+  "/hero/1st.jpg",
+  "/hero/2nd.jpg",
+  "/hero/3rd.jpg",
 ];
 
 const productTitles = [
