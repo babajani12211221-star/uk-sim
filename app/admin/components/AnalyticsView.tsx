@@ -362,7 +362,7 @@ export default function AnalyticsView({
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm border border-slate-800">
+          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <PackageCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -381,8 +381,8 @@ export default function AnalyticsView({
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0 border border-slate-800 shadow-sm">
-            <ShoppingBag className="w-5 h-5 text-[#E60000]" />
+          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+            <ShoppingBag className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -398,7 +398,7 @@ export default function AnalyticsView({
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm border border-emerald-500">
+          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <CheckCircle2 className="w-5 h-5 text-white" />
           </div>
           <div>
