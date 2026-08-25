@@ -62,6 +62,7 @@ export default function AdminLoginPage() {
 
       if (res.ok && data.success) {
         setSuccessMsg(data.message || `Security OTP sent to ${email}. Please check your inbox.`);
+        setOtp("");
         setMode("reset");
       } else {
         setErrorMsg(data.message || "Failed to send OTP code.");
@@ -272,8 +273,11 @@ export default function AdminLoginPage() {
                 type="text"
                 required
                 maxLength={6}
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="one-time-code"
                 value={otp}
-                onChange={(e) => setOtp(e.target.value)}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                 placeholder="123456"
                 className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-center tracking-widest text-lg font-mono font-bold rounded-2xl py-3 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
               />
