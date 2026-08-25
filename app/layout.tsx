@@ -78,7 +78,10 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" }
+    ],
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
@@ -95,7 +98,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       "name": "Vodafone SIM Hub Pakistan",
       "url": siteUrl,
-      "logo": `${siteUrl}/og-image.jpg`,
+      "logo": `${siteUrl}/icon.svg`,
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+92-300-1234567",
