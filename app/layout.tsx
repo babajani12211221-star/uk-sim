@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   verification: {
-    google: "google35ba1c8da1dca0ba",
+    google: ["google35ba1c8da1dca0ba", "80l-kw2lSVt_UJidgkHzqJUdH1bdJICZT_qvglf3"],
   },
 };
 
