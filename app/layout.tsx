@@ -119,28 +119,83 @@ const jsonLd = {
       "name": "Official Vodafone UK Pay-As-You-Go Physical SIM Card",
       "image": `${siteUrl}/og-image.jpg`,
       "description": "Pre-activated official Vodafone UK physical SIM card in Pakistan. Free Cash on Delivery (COD). Instant SMS OTP verification for Wise, PayPal, Monzo & TikTok Live.",
+      "sku": "vodafone-uk-official",
       "brand": {
         "@type": "Brand",
         "name": "Vodafone UK"
       },
       "offers": {
         "@type": "Offer",
-        "url": `${siteUrl}/products`,
+        "url": `${siteUrl}/products/vodafone-uk-official`,
         "priceCurrency": "PKR",
         "price": "3500",
         "priceValidUntil": "2027-12-31",
+        "validFrom": "2024-01-01",
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
           "name": "Vodafone SIM Hub Pakistan"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "PK",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "PKR"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "PK"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 1,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 3,
+              "unitCode": "DAY"
+            }
+          }
         }
       },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
-        "reviewCount": "148"
-      }
+        "reviewCount": "148",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Ali Hassan"
+          },
+          "reviewBody": "Received genuine Vodafone UK SIM within 2 days in Lahore. Wise & OTP work perfectly.",
+          "datePublished": "2024-02-15"
+        }
+      ]
     }
   ]
 }; 

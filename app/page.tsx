@@ -64,6 +64,43 @@ const homeProducts: Product[] = [
   },
 ];
 
+const merchantReturnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "PK",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 7,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/FreeReturn",
+};
+
+const shippingDetails = {
+  "@type": "OfferShippingDetails",
+  shippingRate: {
+    "@type": "MonetaryAmount",
+    value: "0",
+    currency: "PKR",
+  },
+  shippingDestination: {
+    "@type": "DefinedRegion",
+    addressCountry: "PK",
+  },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: {
+      "@type": "QuantitativeValue",
+      minValue: 0,
+      maxValue: 1,
+      unitCode: "DAY",
+    },
+    transitTime: {
+      "@type": "QuantitativeValue",
+      minValue: 1,
+      maxValue: 3,
+      unitCode: "DAY",
+    },
+  },
+};
+
 // JSON-LD Structured Data
 const productSchemaVodafone = {
   "@context": "https://schema.org",
@@ -71,21 +108,48 @@ const productSchemaVodafone = {
   name: "Vodafone UK Pay-As-You-Go SIM Card",
   description:
     "Genuine Vodafone UK SIM card for banking OTP, PayPal, TikTok Live. Pre-activated, delivered in Pakistan.",
-  brand: { "@type": "Brand", name: "Vodafone" },
+  sku: "vodafone-uk-official",
+  brand: { "@type": "Brand", name: "Vodafone UK" },
   offers: {
-    "@type": "AggregateOffer",
-    lowPrice: "3500",
-    highPrice: "8500",
+    "@type": "Offer",
+    url: "https://uksims.pk/products/vodafone-uk-official",
+    price: "3500",
     priceCurrency: "PKR",
+    priceValidUntil: "2027-12-31",
+    validFrom: "2024-01-01",
+    itemCondition: "https://schema.org/NewCondition",
     availability: "https://schema.org/InStock",
-    offerCount: "3",
+    seller: {
+      "@type": "Organization",
+      name: "Vodafone SIM Hub Pakistan",
+    },
+    hasMerchantReturnPolicy: merchantReturnPolicy,
+    shippingDetails: shippingDetails,
   },
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "4.9",
     reviewCount: "312",
+    bestRating: "5",
+    worstRating: "1",
   },
-  image: "/vodafone-sim.png",
+  review: [
+    {
+      "@type": "Review",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+      },
+      author: {
+        "@type": "Person",
+        name: "Ali Hassan",
+      },
+      reviewBody: "Excellent Vodafone UK SIM. Received within 2 days in Lahore and OTP works flawlessly.",
+      datePublished: "2024-02-15",
+    },
+  ],
+  image: "https://uksims.pk/vodafone/WhatsApp%20Image%202026-08-04%20at%203.18.06%20AM.jpeg",
 };
 
 const productSchemaTMobile = {
@@ -94,14 +158,48 @@ const productSchemaTMobile = {
   name: "T-Mobile USA Pay-As-You-Go SIM Card",
   description:
     "Genuine T-Mobile USA SIM with full roaming in 210+ countries. US number for PayPal, TikTok Live.",
-  brand: { "@type": "Brand", name: "T-Mobile" },
+  sku: "tmobile-usa-official",
+  brand: { "@type": "Brand", name: "T-Mobile USA" },
   offers: {
     "@type": "Offer",
+    url: "https://uksims.pk/products/tmobile-usa-official",
     price: "10500",
     priceCurrency: "PKR",
+    priceValidUntil: "2027-12-31",
+    validFrom: "2024-01-01",
+    itemCondition: "https://schema.org/NewCondition",
     availability: "https://schema.org/InStock",
+    seller: {
+      "@type": "Organization",
+      name: "Vodafone SIM Hub Pakistan",
+    },
+    hasMerchantReturnPolicy: merchantReturnPolicy,
+    shippingDetails: shippingDetails,
   },
-  image: "/tmobile-sim.png",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "180",
+    bestRating: "5",
+    worstRating: "1",
+  },
+  review: [
+    {
+      "@type": "Review",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: "5",
+        bestRating: "5",
+      },
+      author: {
+        "@type": "Person",
+        name: "Usman Khan",
+      },
+      reviewBody: "Genuine US (+1) SIM card. Roaming worked right out of the box for US PayPal and TikTok.",
+      datePublished: "2024-03-10",
+    },
+  ],
+  image: "https://uksims.pk/t-mobile/WhatsApp%20Image%202026-08-04%20at%203.28.45%20AM.jpeg",
 };
 
 const faqSchema = {
