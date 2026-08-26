@@ -6,7 +6,7 @@ import BlogPostDetailClient from "./BlogPostDetailClient";
 
 export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksim.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
 async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
   const normalizedSlug = decodeURIComponent(slugParam).toLowerCase().trim();

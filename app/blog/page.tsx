@@ -5,7 +5,7 @@ import BlogListingClient from "./BlogListingClient";
 
 export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksim.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
 export const metadata: Metadata = {
   title: "Official SIM Guides & OTP Verification Tutorials | Vodafone SIM Hub",

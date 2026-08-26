@@ -48,34 +48,22 @@ export default function SalesToast() {
   useEffect(() => {
     if (isDismissed) return;
 
-    // Initial popup after 6 seconds
+    // Show initial notification popup after 3 seconds
     const initialTimer = setTimeout(() => {
       setIsVisible(true);
-    }, 6000);
+    }, 3000);
 
-    return () => clearTimeout(initialTimer);
+    // Rotate to next verified sale notification every 20 seconds (keeping notification visible permanently)
+    const rotateInterval = setInterval(() => {
+      setCurrentIdx((prev) => (prev + 1) % notifications.length);
+      setIsVisible(true);
+    }, 20000);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(rotateInterval);
+    };
   }, [isDismissed]);
-
-  useEffect(() => {
-    if (isDismissed) return;
-
-    if (isVisible) {
-      // Hide after 5 seconds
-      const hideTimer = setTimeout(() => {
-        setIsVisible(false);
-      }, 5000);
-
-      return () => clearTimeout(hideTimer);
-    } else {
-      // Show next notification sequentially after 1 minute (60,000ms)
-      const showTimer = setTimeout(() => {
-        setCurrentIdx((prev) => (prev + 1) % notifications.length);
-        setIsVisible(true);
-      }, 60000);
-
-      return () => clearTimeout(showTimer);
-    }
-  }, [isVisible, isDismissed]);
 
   if (isDismissed) return null;
 

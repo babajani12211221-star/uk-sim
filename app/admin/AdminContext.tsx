@@ -22,6 +22,7 @@ export interface AdminNotif {
   amount: number;
   city: string;
   timestamp: string;
+  createdAt?: string;
   read: boolean;
 }
 
@@ -169,7 +170,24 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     setVoiceAlertEnabled,
   } = useOrderAudioAlert();
 
-  const [notifications, setNotifications] = useState<AdminNotif[]>([]);
+  const [notifications, setNotifications] = useState<AdminNotif[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("vodafone_admin_notifications");
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("vodafone_admin_notifications", JSON.stringify(notifications));
+      } catch (e) {}
+    }
+  }, [notifications]);
+
   const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [latestToast, setLatestToast] = useState<AdminNotif | null>(null);
 
@@ -246,6 +264,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
               packageName: newest.items?.[0]?.name || "Vodafone SIM Card",
               amount: newest.totalAmount,
               timestamp: "Just now",
+              createdAt: newest.createdAt || new Date().toISOString(),
               city: newest.city || "Karachi",
               read: false,
             };
@@ -254,6 +273,28 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             playNotificationChime({ customerName: newest.customerName, package: newest.items?.[0]?.name });
           }
           return fetchedOrders;
+        });
+
+        // Populate initial notifications from existing orders if notification list is empty
+        setNotifications((prev) => {
+          if (prev.length === 0) {
+            return fetchedOrders.map((ord) => {
+              const d = ord.createdAt ? new Date(ord.createdAt) : new Date();
+              const formattedTime = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+              return {
+                id: `notif-${ord.id}`,
+                orderId: ord.id,
+                customerName: ord.customerName,
+                packageName: ord.items?.[0]?.name || "Vodafone SIM Card",
+                amount: ord.totalAmount,
+                city: ord.city || "Karachi",
+                timestamp: formattedTime,
+                createdAt: ord.createdAt || new Date().toISOString(),
+                read: true,
+              };
+            });
+          }
+          return prev;
         });
       }
     } catch (err) {

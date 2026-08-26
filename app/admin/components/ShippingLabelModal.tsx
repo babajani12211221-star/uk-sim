@@ -33,6 +33,15 @@ export default function ShippingLabelModal({
     <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-all duration-300 animate-in fade-in">
       <style jsx global>{`
         @media print {
+          @page {
+            size: auto;
+            margin: 0mm;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            background: #fff !important;
+          }
           body * {
             visibility: hidden;
           }
@@ -43,10 +52,11 @@ export default function ShippingLabelModal({
           #printable-shipping-label {
             position: absolute;
             left: 0;
-            top: 0;
-            width: 100%;
-            margin: 0;
-            padding: 20px;
+            right: 0;
+            top: 15mm;
+            width: 90%;
+            margin: 0 auto;
+            padding: 24px;
             box-shadow: none !important;
             border: 2px solid #000 !important;
             background: #fff !important;

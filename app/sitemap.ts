@@ -1,12 +1,15 @@
 import { MetadataRoute } from "next";
+import { blogPosts } from "../lib/blogData";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
+  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
+  const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
   const staticRoutes = [
     "",
     "/products",
     "/blog",
+    "/faq",
     "/privacy-policy",
     "/terms-of-service",
     "/track",
@@ -28,5 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${siteUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date || Date.now()),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...blogRoutes];
 }

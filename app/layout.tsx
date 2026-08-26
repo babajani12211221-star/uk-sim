@@ -18,7 +18,8 @@ const outfit = Outfit({
   weight: ["500", "600", "700", "800", "900"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
+const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

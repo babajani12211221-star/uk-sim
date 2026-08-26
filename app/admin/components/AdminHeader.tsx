@@ -44,6 +44,39 @@ interface AdminHeaderProps {
   onLogout: () => void;
 }
 
+function groupNotificationsByTime(notifs: AdminNotif[]) {
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const startOfYesterday = startOfToday - 86400000;
+  const startOfLast7Days = startOfToday - 6 * 86400000;
+  const startOfLast30Days = startOfToday - 29 * 86400000;
+
+  const groups: { title: string; items: AdminNotif[] }[] = [
+    { title: "Today", items: [] },
+    { title: "Yesterday", items: [] },
+    { title: "Last 7 Days", items: [] },
+    { title: "Last 30 Days", items: [] },
+    { title: "Earlier", items: [] },
+  ];
+
+  notifs.forEach((n) => {
+    const time = new Date(n.createdAt || Date.now()).getTime();
+    if (time >= startOfToday) {
+      groups[0].items.push(n);
+    } else if (time >= startOfYesterday) {
+      groups[1].items.push(n);
+    } else if (time >= startOfLast7Days) {
+      groups[2].items.push(n);
+    } else if (time >= startOfLast30Days) {
+      groups[3].items.push(n);
+    } else {
+      groups[4].items.push(n);
+    }
+  });
+
+  return groups.filter((g) => g.items.length > 0);
+}
+
 export default function AdminHeader({
   isDarkMode,
   onToggleTheme,
@@ -72,6 +105,7 @@ export default function AdminHeader({
   const displayEmail = loginEmail || "admin@vodafone.pk";
   const displayName = profileName || "Vodafone Admin";
   const userInitial = displayName.charAt(0).toUpperCase() || "V";
+  const groupedNotifs = groupNotificationsByTime(notifications);
 
   return (
     <header className="w-full font-sans">
@@ -210,32 +244,49 @@ export default function AdminHeader({
                   </div>
                 </div>
 
-                <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 bg-white [scrollbar-width:none]">
+                <div className="max-h-96 overflow-y-auto bg-white [scrollbar-width:none]">
                   {notifications.length === 0 ? (
                     <div className="p-8 text-center text-slate-400 bg-white">
                       <Bell className="w-8 h-8 mx-auto mb-2 opacity-30 text-[#E60000]" />
                       <p className="text-xs font-black text-slate-700">No notifications yet</p>
                     </div>
                   ) : (
-                    notifications.map((n) => (
-                      <div
-                        key={n.id}
-                        onClick={() => onSelectNotification(n)}
-                        className={`p-3.5 hover:bg-red-50/50 transition-all cursor-pointer flex items-start gap-3 relative bg-white ${
-                          !n.read ? "bg-red-50/60 border-l-4 border-l-[#E60000]" : ""
-                        }`}
-                      >
-                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-[#E60000] text-white flex items-center justify-center text-xs font-black shrink-0">
-                          {n.customerName.charAt(0).toUpperCase()}
+                    groupedNotifs.map((group) => (
+                      <div key={group.title} className="border-b border-slate-100 last:border-b-0">
+                        {/* Instagram-style Section Header */}
+                        <div className="sticky top-0 bg-slate-50/95 backdrop-blur-xs px-4 py-1.5 text-[10px] font-black uppercase tracking-wider text-slate-500 border-y border-slate-100 flex items-center justify-between z-10">
+                          <span>{group.title}</span>
+                          <span className="text-[9px] font-bold text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded-full font-mono">
+                            {group.items.length}
+                          </span>
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-black text-slate-900 truncate">{n.customerName}</span>
-                            <span className="text-[10px] font-bold text-slate-400 font-mono">{n.timestamp}</span>
-                          </div>
-                          <p className="text-[11px] font-semibold text-slate-600 truncate mt-0.5">
-                            {n.packageName}
-                          </p>
+
+                        <div className="divide-y divide-slate-100">
+                          {group.items.map((n) => (
+                            <div
+                              key={n.id}
+                              onClick={() => onSelectNotification(n)}
+                              className={`p-3.5 hover:bg-red-50/50 transition-all cursor-pointer flex items-start gap-3 relative bg-white ${
+                                !n.read ? "bg-red-50/60 border-l-4 border-l-[#E60000]" : ""
+                              }`}
+                            >
+                              <div className="w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-red-500 to-[#E60000] text-white flex items-center justify-center text-xs font-black shrink-0 shadow-2xs">
+                                {n.customerName.charAt(0).toUpperCase()}
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center justify-between text-xs">
+                                  <span className="font-black text-slate-900 truncate">{n.customerName}</span>
+                                  <span className="text-[10px] font-bold text-slate-400 font-mono">{n.timestamp}</span>
+                                </div>
+                                <p className="text-[11px] font-semibold text-slate-600 truncate mt-0.5">
+                                  {n.packageName} &bull; <span className="font-extrabold text-[#E60000]">Rs. {n.amount?.toLocaleString()}</span>
+                                </p>
+                                {n.city && (
+                                  <p className="text-[10px] text-slate-400 font-medium pt-0.5">📍 {n.city}</p>
+                                )}
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))
