@@ -60,7 +60,7 @@ export default function BlogPostDetailClient({
   const [isLiked, setIsLiked] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // 1. EXTRACT HEADINGS FOR TABLE OF CONTENTS
+  // 1. EXTRACT HEADINGS FOR TABLE OF CONTENTS DYNAMICALLY
   const tocItems: TocItem[] = useMemo(() => {
     if (!post?.content) return [];
     const items: TocItem[] = [];
@@ -70,19 +70,21 @@ export default function BlogPostDetailClient({
     paragraphs.forEach((paragraph) => {
       const trimmed = paragraph.trim();
       if (trimmed.startsWith("## ")) {
-        const text = trimmed.replace("## ", "").trim();
-        items.push({
-          id: `heading-${headingCounter++}`,
-          text,
-          level: 2,
-        });
+        const text = trimmed.replace("## ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
+        items.push({ id: `heading-${headingCounter++}`, text, level: 2 });
       } else if (trimmed.startsWith("### ")) {
-        const text = trimmed.replace("### ", "").trim();
-        items.push({
-          id: `heading-${headingCounter++}`,
-          text,
-          level: 3,
-        });
+        const text = trimmed.replace("### ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
+        items.push({ id: `heading-${headingCounter++}`, text, level: 3 });
+      } else if (trimmed.startsWith("# ")) {
+        const text = trimmed.replace("# ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
+        items.push({ id: `heading-${headingCounter++}`, text, level: 2 });
+      } else if (/<h[23][^>]*>(.*?)<\/h[23]>/i.test(trimmed)) {
+        const match = trimmed.match(/<h([23])[^>]*>(.*?)<\/h[23]>/i);
+        if (match) {
+          const level = parseInt(match[1]);
+          const text = match[2].replace(/<[^>]+>/g, "").trim();
+          items.push({ id: `heading-${headingCounter++}`, text, level });
+        }
       }
     });
 
@@ -215,7 +217,7 @@ export default function BlogPostDetailClient({
                 <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans">
                   <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
                     <ListOrdered className="w-4 h-4 text-[#E60000]" />
-                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-700">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
                       IN THIS ARTICLE
                     </span>
                   </div>
@@ -228,7 +230,7 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-2 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "bg-amber-50/90 text-amber-900 font-extrabold border-l-4 border-[#E60000] shadow-2xs"
+                              ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000] shadow-2xs"
                               : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border-l-4 border-transparent"
                           } ${item.level === 3 ? "ml-2.5 text-[11px]" : ""}`}
                         >
@@ -296,10 +298,10 @@ export default function BlogPostDetailClient({
 
               {/* MOBILE TABLE OF CONTENTS WIDGET */}
               {tocItems.length > 0 && (
-                <div className="lg:hidden p-4 rounded-3xl bg-amber-50/50 border border-amber-200/70 space-y-2.5 font-sans">
-                  <div className="flex items-center gap-2 pb-2 border-b border-amber-200/60">
+                <div className="lg:hidden p-4 rounded-3xl bg-slate-50/80 border border-slate-200/80 space-y-2.5 font-sans">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60">
                     <ListOrdered className="w-4 h-4 text-[#E60000]" />
-                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
                       IN THIS ARTICLE
                     </span>
                   </div>
@@ -312,8 +314,8 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-1.5 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "bg-amber-100 text-amber-950 font-extrabold border-l-4 border-[#E60000]"
-                              : "text-slate-700 hover:bg-amber-100/50 font-medium"
+                              ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000]"
+                              : "text-slate-700 hover:bg-slate-100/60 font-medium"
                           } ${item.level === 3 ? "ml-2 text-[11px]" : ""}`}
                         >
                           <span className="leading-snug">{item.text}</span>
