@@ -48,6 +48,19 @@ const getValidImageUrl = (src?: string) => {
   return `/${trimmed}`;
 };
 
+const getInitialLikes = (postId?: string) => {
+  if (!postId) return 148;
+  const baseLikesMap: Record<string, number> = {
+    "post-4": 189,
+    "post-1": 245,
+    "post-2": 142,
+    "post-3": 98,
+  };
+  if (baseLikesMap[postId]) return baseLikesMap[postId];
+  const hash = postId.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return 110 + (hash % 90);
+};
+
 export default function BlogPostDetailClient({
   post,
   relatedPosts,
@@ -56,11 +69,29 @@ export default function BlogPostDetailClient({
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
   const [selectedPrice, setSelectedPrice] = useState(3500);
 
-  const [likesCount, setLikesCount] = useState(148);
-  const [isLiked, setIsLiked] = useState(false);
+  const [likesCount, setLikesCount] = useState<number>(() => getInitialLikes(post?.id));
+  const [isLiked, setIsLiked] = useState<boolean>(false);
   const [copied, setCopied] = useState(false);
 
-  // 1. EXTRACT HEADINGS FOR TABLE OF CONTENTS DYNAMICALLY
+  // Initialize and Sync Likes from localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined" && post?.id) {
+      const savedLikes = localStorage.getItem(`blog_likes_${post.id}`);
+      const savedLikedState = localStorage.getItem(`blog_liked_${post.id}`);
+
+      if (savedLikes !== null) {
+        setLikesCount(parseInt(savedLikes, 10));
+      } else {
+        setLikesCount(getInitialLikes(post.id));
+      }
+
+      if (savedLikedState === "true") {
+        setIsLiked(true);
+      }
+    }
+  }, [post?.id]);
+
+  // 1. EXTRACT MAIN SECTION HEADINGS (LEVEL 2 ONLY) FOR TABLE OF CONTENTS
   const tocItems: TocItem[] = useMemo(() => {
     if (!post?.content) return [];
     const items: TocItem[] = [];
@@ -69,21 +100,15 @@ export default function BlogPostDetailClient({
 
     paragraphs.forEach((paragraph) => {
       const trimmed = paragraph.trim();
-      if (trimmed.startsWith("## ")) {
-        const text = trimmed.replace("## ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
+      if (trimmed.startsWith("## ") || trimmed.startsWith("# ")) {
+        const rawText = trimmed.startsWith("## ") ? trimmed.replace("## ", "") : trimmed.replace("# ", "");
+        const text = rawText.replace(/\*\*(.*?)\*\*/g, "$1").trim();
         items.push({ id: `heading-${headingCounter++}`, text, level: 2 });
-      } else if (trimmed.startsWith("### ")) {
-        const text = trimmed.replace("### ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
-        items.push({ id: `heading-${headingCounter++}`, text, level: 3 });
-      } else if (trimmed.startsWith("# ")) {
-        const text = trimmed.replace("# ", "").replace(/\*\*(.*?)\*\*/g, "$1").trim();
-        items.push({ id: `heading-${headingCounter++}`, text, level: 2 });
-      } else if (/<h[23][^>]*>(.*?)<\/h[23]>/i.test(trimmed)) {
-        const match = trimmed.match(/<h([23])[^>]*>(.*?)<\/h[23]>/i);
+      } else if (/<h2[^>]*>(.*?)<\/h2>/i.test(trimmed)) {
+        const match = trimmed.match(/<h2[^>]*>(.*?)<\/h2>/i);
         if (match) {
-          const level = parseInt(match[1]);
-          const text = match[2].replace(/<[^>]+>/g, "").trim();
-          items.push({ id: `heading-${headingCounter++}`, text, level });
+          const text = match[1].replace(/<[^>]+>/g, "").trim();
+          items.push({ id: `heading-${headingCounter++}`, text, level: 2 });
         }
       }
     });
@@ -100,13 +125,13 @@ export default function BlogPostDetailClient({
     setActiveTocId(tocItems[0].id);
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 160;
+      const scrollPosition = window.scrollY + 180;
 
       for (let i = tocItems.length - 1; i >= 0; i--) {
         const element = document.getElementById(tocItems[i].id);
         if (element) {
           const top = element.getBoundingClientRect().top + window.scrollY;
-          if (scrollPosition >= top) {
+          if (scrollPosition >= top - 50) {
             setActiveTocId(tocItems[i].id);
             break;
           }
@@ -137,12 +162,20 @@ export default function BlogPostDetailClient({
   };
 
   const handleLike = () => {
+    if (typeof window === "undefined" || !post?.id) return;
+
     if (isLiked) {
-      setLikesCount((prev) => prev - 1);
+      const newCount = Math.max(0, likesCount - 1);
+      setLikesCount(newCount);
       setIsLiked(false);
+      localStorage.setItem(`blog_likes_${post.id}`, newCount.toString());
+      localStorage.setItem(`blog_liked_${post.id}`, "false");
     } else {
-      setLikesCount((prev) => prev + 1);
+      const newCount = likesCount + 1;
+      setLikesCount(newCount);
       setIsLiked(true);
+      localStorage.setItem(`blog_likes_${post.id}`, newCount.toString());
+      localStorage.setItem(`blog_liked_${post.id}`, "true");
     }
   };
 
@@ -152,6 +185,20 @@ export default function BlogPostDetailClient({
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
+  };
+
+  const renderFormattedInline = (text: string) => {
+    const parts = text.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, idx) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={idx} className="font-extrabold text-slate-900">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      return part;
+    });
   };
 
   return (
@@ -181,7 +228,7 @@ export default function BlogPostDetailClient({
           {/* 3-Column Grid */}
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
-            {/* LEFT SIDEBAR (2.5 COLS) */}
+            {/* LEFT SIDEBAR (STICKY TOC) */}
             <aside className="lg:col-span-3 space-y-6 hidden lg:block lg:sticky lg:top-28">
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider px-2 font-sans">
@@ -212,7 +259,7 @@ export default function BlogPostDetailClient({
                 </nav>
               </div>
 
-              {/* DYNAMIC TABLE OF CONTENTS SIDEBAR CARD */}
+              {/* DYNAMIC STICKY TABLE OF CONTENTS SIDEBAR CARD */}
               {tocItems.length > 0 && (
                 <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans">
                   <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
@@ -232,7 +279,7 @@ export default function BlogPostDetailClient({
                             isActive
                               ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000] shadow-2xs"
                               : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border-l-4 border-transparent"
-                          } ${item.level === 3 ? "ml-2.5 text-[11px]" : ""}`}
+                          }`}
                         >
                           <span className="leading-snug">{item.text}</span>
                         </button>
@@ -259,7 +306,7 @@ export default function BlogPostDetailClient({
               </div>
             </aside>
 
-            {/* MIDDLE MAIN READING ARTICLE COLUMN (6.5 COLS) */}
+            {/* MIDDLE MAIN READING ARTICLE COLUMN (6 COLS) */}
             <div className="lg:col-span-6 bg-white space-y-6 font-sans">
               
               {/* Article Header */}
@@ -316,7 +363,7 @@ export default function BlogPostDetailClient({
                             isActive
                               ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000]"
                               : "text-slate-700 hover:bg-slate-100/60 font-medium"
-                          } ${item.level === 3 ? "ml-2 text-[11px]" : ""}`}
+                          }`}
                         >
                           <span className="leading-snug">{item.text}</span>
                         </button>
@@ -337,48 +384,86 @@ export default function BlogPostDetailClient({
                       return <hr key={pIdx} className="my-6 border-slate-200" />;
                     }
 
-                    if (trimmed.startsWith("## ")) {
+                    if (trimmed.startsWith("## ") || trimmed.startsWith("# ")) {
                       const hId = `heading-${hCounter++}`;
+                      const titleText = trimmed.startsWith("## ") ? trimmed.replace("## ", "") : trimmed.replace("# ", "");
                       return (
                         <h2
                           key={pIdx}
                           id={hId}
                           className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2 border-b border-slate-200 font-sans scroll-mt-28"
                         >
-                          {trimmed.replace("## ", "")}
+                          {renderFormattedInline(titleText)}
                         </h2>
                       );
                     }
 
-                    if (trimmed.startsWith("### ")) {
-                      const hId = `heading-${hCounter++}`;
+                    if (trimmed.startsWith("### ") || trimmed.includes("Step ")) {
+                      const cleaned = trimmed.replace(/^###\s*/, "");
+                      const parts = cleaned.split(/\s*-\s+/);
+                      const stepTitle = parts[0].trim();
+                      const bullets = parts.slice(1).map((b) => b.trim()).filter(Boolean);
+
                       return (
-                        <h3
-                          key={pIdx}
-                          id={hId}
-                          className="text-lg font-extrabold text-slate-900 pt-4 font-sans scroll-mt-28"
-                        >
-                          {trimmed.replace("### ", "")}
-                        </h3>
+                        <div key={pIdx} className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 my-5 space-y-3 font-sans shadow-2xs">
+                          <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A] flex items-center gap-2.5">
+                            <span className="w-6 h-6 rounded-full bg-[#E60000] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                              ✓
+                            </span>
+                            <span>{renderFormattedInline(stepTitle)}</span>
+                          </h3>
+                          {bullets.length > 0 && (
+                            <ul className="space-y-2 pl-2 text-xs sm:text-sm font-semibold text-slate-700">
+                              {bullets.map((bItem, bIdx) => (
+                                <li key={bIdx} className="flex items-start gap-2.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E60000] mt-2 shrink-0" />
+                                  <span className="leading-relaxed">{renderFormattedInline(bItem)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       );
                     }
 
                     if (trimmed.startsWith("- ")) {
                       const listItems = trimmed.split("\n");
                       return (
-                        <ul key={pIdx} className="space-y-2 list-disc list-inside bg-slate-50 p-4 rounded-2xl border border-slate-200/80 font-sans">
+                        <ul key={pIdx} className="space-y-2.5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 font-sans">
                           {listItems.map((item, iIdx) => (
-                            <li key={iIdx} className="text-xs sm:text-sm font-semibold text-slate-700">
-                              {item.replace("- ", "").replace(/\*\*(.*?)\*\*/g, "$1")}
+                            <li key={iIdx} className="text-xs sm:text-sm font-semibold text-slate-700 flex items-start gap-2.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#E60000] mt-2 shrink-0" />
+                              <span>{renderFormattedInline(item.replace("- ", ""))}</span>
                             </li>
                           ))}
                         </ul>
                       );
                     }
 
+                    if (/^\d+\.\s/.test(trimmed)) {
+                      const listItems = trimmed.split("\n");
+                      return (
+                        <ol key={pIdx} className="space-y-3 my-4 font-sans">
+                          {listItems.map((item, iIdx) => {
+                            const match = item.match(/^(\d+)\.\s*(.*)/);
+                            const num = match ? match[1] : `${iIdx + 1}`;
+                            const body = match ? match[2] : item;
+                            return (
+                              <li key={iIdx} className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3 text-xs sm:text-sm font-semibold text-slate-800">
+                                <span className="w-6 h-6 rounded-full bg-[#E60000] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                                  {num}
+                                </span>
+                                <span className="pt-0.5 leading-relaxed">{renderFormattedInline(body)}</span>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      );
+                    }
+
                     return (
                       <p key={pIdx} className="text-slate-700 leading-relaxed font-normal">
-                        {trimmed}
+                        {renderFormattedInline(trimmed)}
                       </p>
                     );
                   });
