@@ -21,7 +21,16 @@ export async function GET() {
     });
 
     if (dbBlogs && dbBlogs.length > 0) {
-      return NextResponse.json({ success: true, blogs: dbBlogs });
+      const mergedBlogs = dbBlogs.map((dbB: any) => {
+        const fallbackMatch = fallbackBlogPosts.find(
+          (f) => f.slug.toLowerCase() === (dbB.slug || "").toLowerCase() || f.id === dbB.id
+        );
+        if (fallbackMatch && fallbackMatch.content.length > (dbB.content?.length || 0)) {
+          return { ...dbB, content: fallbackMatch.content };
+        }
+        return dbB;
+      });
+      return NextResponse.json({ success: true, blogs: mergedBlogs });
     }
   } catch (error) {
     console.warn("Prisma blog fetch fallback to memory:", error);

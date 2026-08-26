@@ -11,6 +11,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksim.vercel.app";
 async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
   const normalizedSlug = decodeURIComponent(slugParam).toLowerCase().trim();
 
+  const fallbackMatch = fallbackBlogPosts.find(
+    (p) => p.slug.toLowerCase() === normalizedSlug || p.id === normalizedSlug
+  );
+
   try {
     const dbPost = await (prisma as any).blogPost.findFirst({
       where: {
@@ -22,33 +26,33 @@ async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
     });
 
     if (dbPost) {
+      const finalContent =
+        fallbackMatch && fallbackMatch.content.length > (dbPost.content?.length || 0)
+          ? fallbackMatch.content
+          : dbPost.content;
+
       return {
         id: dbPost.id,
         slug: dbPost.slug,
-        title: dbPost.title,
-        excerpt: dbPost.excerpt,
-        content: dbPost.content,
-        coverImage: dbPost.coverImage,
-        category: dbPost.category as any,
-        author: dbPost.author,
+        title: dbPost.title || fallbackMatch?.title || "",
+        excerpt: dbPost.excerpt || fallbackMatch?.excerpt || "",
+        content: finalContent,
+        coverImage: dbPost.coverImage || fallbackMatch?.coverImage || "",
+        category: (dbPost.category || fallbackMatch?.category || "SIM Guide") as any,
+        author: dbPost.author || fallbackMatch?.author || "Vodafone SIM Desk",
         date: new Date(dbPost.createdAt).toLocaleDateString("en-US", {
           month: "long",
           day: "numeric",
           year: "numeric",
         }),
-        readTime: dbPost.readTime,
-        keywords: [],
-        featured: false,
+        readTime: dbPost.readTime || fallbackMatch?.readTime || "5 min read",
+        keywords: fallbackMatch?.keywords || [],
+        featured: fallbackMatch?.featured || false,
       };
     }
   } catch (error) {
     console.warn("Server Component blogPost.findFirst fallback to blogData:", error);
   }
-
-  // Fallback match in blogData.ts
-  const fallbackMatch = fallbackBlogPosts.find(
-    (p) => p.slug.toLowerCase() === normalizedSlug || p.id === normalizedSlug
-  );
 
   return fallbackMatch || null;
 }
@@ -61,24 +65,34 @@ async function getAllPublishedPosts(): Promise<BlogPost[]> {
     });
 
     if (dbPosts && dbPosts.length > 0) {
-      return dbPosts.map((post: any) => ({
-        id: post.id,
-        slug: post.slug,
-        title: post.title,
-        excerpt: post.excerpt,
-        content: post.content,
-        coverImage: post.coverImage,
-        category: post.category as any,
-        author: post.author,
-        date: new Date(post.createdAt).toLocaleDateString("en-US", {
-          month: "long",
-          day: "numeric",
-          year: "numeric",
-        }),
-        readTime: post.readTime,
-        keywords: [],
-        featured: false,
-      }));
+      return dbPosts.map((post: any) => {
+        const fallbackMatch = fallbackBlogPosts.find(
+          (p) => p.slug.toLowerCase() === post.slug.toLowerCase() || p.id === post.id
+        );
+        const finalContent =
+          fallbackMatch && fallbackMatch.content.length > (post.content?.length || 0)
+            ? fallbackMatch.content
+            : post.content;
+
+        return {
+          id: post.id,
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          content: finalContent,
+          coverImage: post.coverImage,
+          category: post.category as any,
+          author: post.author,
+          date: new Date(post.createdAt).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          }),
+          readTime: post.readTime,
+          keywords: fallbackMatch?.keywords || [],
+          featured: fallbackMatch?.featured || false,
+        };
+      });
     }
   } catch (err) {
     console.warn("Server Component getAllPublishedPosts fallback:", err);
