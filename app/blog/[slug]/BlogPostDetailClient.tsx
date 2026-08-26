@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import Chatbot from "../../components/Chatbot";
@@ -23,11 +23,18 @@ import {
   FileText,
   Smartphone,
   Check,
+  ListOrdered,
 } from "lucide-react";
 
 interface BlogPostDetailClientProps {
   post: BlogPost;
   relatedPosts: BlogPost[];
+}
+
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
 }
 
 const getValidImageUrl = (src?: string) => {
@@ -52,6 +59,74 @@ export default function BlogPostDetailClient({
   const [likesCount, setLikesCount] = useState(148);
   const [isLiked, setIsLiked] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // 1. EXTRACT HEADINGS FOR TABLE OF CONTENTS
+  const tocItems: TocItem[] = useMemo(() => {
+    if (!post?.content) return [];
+    const items: TocItem[] = [];
+    const paragraphs = post.content.split("\n\n");
+    let headingCounter = 0;
+
+    paragraphs.forEach((paragraph) => {
+      const trimmed = paragraph.trim();
+      if (trimmed.startsWith("## ")) {
+        const text = trimmed.replace("## ", "").trim();
+        items.push({
+          id: `heading-${headingCounter++}`,
+          text,
+          level: 2,
+        });
+      } else if (trimmed.startsWith("### ")) {
+        const text = trimmed.replace("### ", "").trim();
+        items.push({
+          id: `heading-${headingCounter++}`,
+          text,
+          level: 3,
+        });
+      }
+    });
+
+    return items;
+  }, [post?.content]);
+
+  // 2. SCROLL-SPY OBSERVER FOR ACTIVE HEADING
+  const [activeTocId, setActiveTocId] = useState<string>("");
+
+  useEffect(() => {
+    if (tocItems.length === 0) return;
+
+    setActiveTocId(tocItems[0].id);
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 160;
+
+      for (let i = tocItems.length - 1; i >= 0; i--) {
+        const element = document.getElementById(tocItems[i].id);
+        if (element) {
+          const top = element.getBoundingClientRect().top + window.scrollY;
+          if (scrollPosition >= top) {
+            setActiveTocId(tocItems[i].id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [tocItems]);
+
+  const scrollToHeading = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const yOffset = -110;
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      setActiveTocId(id);
+    }
+  };
 
   const openCheckout = (pkg?: string, price?: number) => {
     if (pkg) setSelectedPkg(pkg);
@@ -105,7 +180,7 @@ export default function BlogPostDetailClient({
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
             {/* LEFT SIDEBAR (2.5 COLS) */}
-            <aside className="lg:col-span-2 space-y-6 hidden lg:block lg:sticky lg:top-28">
+            <aside className="lg:col-span-3 space-y-6 hidden lg:block lg:sticky lg:top-28">
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider px-2 font-sans">
                   Navigation
@@ -135,6 +210,36 @@ export default function BlogPostDetailClient({
                 </nav>
               </div>
 
+              {/* DYNAMIC TABLE OF CONTENTS SIDEBAR CARD */}
+              {tocItems.length > 0 && (
+                <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans">
+                  <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+                    <ListOrdered className="w-4 h-4 text-[#E60000]" />
+                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-700">
+                      IN THIS ARTICLE
+                    </span>
+                  </div>
+                  <nav className="space-y-1 max-h-[380px] overflow-y-auto pr-1">
+                    {tocItems.map((item) => {
+                      const isActive = activeTocId === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => scrollToHeading(item.id)}
+                          className={`w-full text-left text-xs transition-all rounded-xl py-2 px-3 flex items-start gap-2 cursor-pointer ${
+                            isActive
+                              ? "bg-amber-50/90 text-amber-900 font-extrabold border-l-4 border-[#E60000] shadow-2xs"
+                              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border-l-4 border-transparent"
+                          } ${item.level === 3 ? "ml-2.5 text-[11px]" : ""}`}
+                        >
+                          <span className="leading-snug">{item.text}</span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+              )}
+
               {/* Express Delivery Box */}
               <div className="p-4 rounded-2xl bg-red-50 border border-red-200/80 text-slate-900 space-y-2 shadow-2xs font-sans">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[#E60000]">
@@ -152,8 +257,8 @@ export default function BlogPostDetailClient({
               </div>
             </aside>
 
-            {/* MIDDLE MAIN READING ARTICLE COLUMN (7 COLS) */}
-            <div className="lg:col-span-7 bg-white space-y-6 font-sans">
+            {/* MIDDLE MAIN READING ARTICLE COLUMN (6.5 COLS) */}
+            <div className="lg:col-span-6 bg-white space-y-6 font-sans">
               
               {/* Article Header */}
               <div className="space-y-4">
@@ -189,50 +294,93 @@ export default function BlogPostDetailClient({
                 />
               </div>
 
+              {/* MOBILE TABLE OF CONTENTS WIDGET */}
+              {tocItems.length > 0 && (
+                <div className="lg:hidden p-4 rounded-3xl bg-amber-50/50 border border-amber-200/70 space-y-2.5 font-sans">
+                  <div className="flex items-center gap-2 pb-2 border-b border-amber-200/60">
+                    <ListOrdered className="w-4 h-4 text-[#E60000]" />
+                    <span className="text-[11px] font-black uppercase tracking-wider text-amber-800">
+                      IN THIS ARTICLE
+                    </span>
+                  </div>
+                  <nav className="space-y-1">
+                    {tocItems.map((item) => {
+                      const isActive = activeTocId === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => scrollToHeading(item.id)}
+                          className={`w-full text-left text-xs transition-all rounded-xl py-1.5 px-3 flex items-start gap-2 cursor-pointer ${
+                            isActive
+                              ? "bg-amber-100 text-amber-950 font-extrabold border-l-4 border-[#E60000]"
+                              : "text-slate-700 hover:bg-amber-100/50 font-medium"
+                          } ${item.level === 3 ? "ml-2 text-[11px]" : ""}`}
+                        >
+                          <span className="leading-snug">{item.text}</span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+              )}
+
               {/* Structured Editorial Body Content */}
               <article className="prose prose-slate max-w-none text-slate-800 leading-relaxed text-sm sm:text-base space-y-6 pt-2 font-sans">
-                {post.content.split("\n\n").map((paragraph, pIdx) => {
-                  const trimmed = paragraph.trim();
+                {(() => {
+                  let hCounter = 0;
+                  return post.content.split("\n\n").map((paragraph, pIdx) => {
+                    const trimmed = paragraph.trim();
 
-                  if (trimmed === "---") {
-                    return <hr key={pIdx} className="my-6 border-slate-200" />;
-                  }
+                    if (trimmed === "---") {
+                      return <hr key={pIdx} className="my-6 border-slate-200" />;
+                    }
 
-                  if (trimmed.startsWith("## ")) {
+                    if (trimmed.startsWith("## ")) {
+                      const hId = `heading-${hCounter++}`;
+                      return (
+                        <h2
+                          key={pIdx}
+                          id={hId}
+                          className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2 border-b border-slate-200 font-sans scroll-mt-28"
+                        >
+                          {trimmed.replace("## ", "")}
+                        </h2>
+                      );
+                    }
+
+                    if (trimmed.startsWith("### ")) {
+                      const hId = `heading-${hCounter++}`;
+                      return (
+                        <h3
+                          key={pIdx}
+                          id={hId}
+                          className="text-lg font-extrabold text-slate-900 pt-4 font-sans scroll-mt-28"
+                        >
+                          {trimmed.replace("### ", "")}
+                        </h3>
+                      );
+                    }
+
+                    if (trimmed.startsWith("- ")) {
+                      const listItems = trimmed.split("\n");
+                      return (
+                        <ul key={pIdx} className="space-y-2 list-disc list-inside bg-slate-50 p-4 rounded-2xl border border-slate-200/80 font-sans">
+                          {listItems.map((item, iIdx) => (
+                            <li key={iIdx} className="text-xs sm:text-sm font-semibold text-slate-700">
+                              {item.replace("- ", "").replace(/\*\*(.*?)\*\*/g, "$1")}
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+
                     return (
-                      <h2 key={pIdx} className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2 border-b border-slate-200 font-sans">
-                        {trimmed.replace("## ", "")}
-                      </h2>
+                      <p key={pIdx} className="text-slate-700 leading-relaxed font-normal">
+                        {trimmed}
+                      </p>
                     );
-                  }
-
-                  if (trimmed.startsWith("### ")) {
-                    return (
-                      <h3 key={pIdx} className="text-lg font-extrabold text-slate-900 pt-4 font-sans">
-                        {trimmed.replace("### ", "")}
-                      </h3>
-                    );
-                  }
-
-                  if (trimmed.startsWith("- ")) {
-                    const listItems = trimmed.split("\n");
-                    return (
-                      <ul key={pIdx} className="space-y-2 list-disc list-inside bg-slate-50 p-4 rounded-2xl border border-slate-200/80 font-sans">
-                        {listItems.map((item, iIdx) => (
-                          <li key={iIdx} className="text-xs sm:text-sm font-semibold text-slate-700">
-                            {item.replace("- ", "").replace(/\*\*(.*?)\*\*/g, "$1")}
-                          </li>
-                        ))}
-                      </ul>
-                    );
-                  }
-
-                  return (
-                    <p key={pIdx} className="text-slate-700 leading-relaxed font-normal">
-                      {trimmed}
-                    </p>
-                  );
-                })}
+                  });
+                })()}
               </article>
 
               {/* Engagement Bar (Like & Share) */}
