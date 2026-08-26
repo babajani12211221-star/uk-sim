@@ -276,16 +276,15 @@ export default function BlogPostDetailClient({
             <aside className="lg:col-span-3 space-y-6">
               
               {/* Order Package Sticky Card */}
-              <div className="bg-[#0F172A] text-white p-6 rounded-3xl space-y-4 shadow-xl border border-slate-800 lg:sticky lg:top-28">
+              <div className="bg-white text-slate-900 p-6 rounded-3xl space-y-4 shadow-xl border border-slate-200/80 lg:sticky lg:top-28">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] bg-red-950/80 px-2.5 py-0.5 rounded-full border border-red-900/60">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200/80">
                     Official Physical SIM
                   </span>
-                  <Sparkles className="w-4 h-4 text-amber-400" />
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-lg font-black text-white leading-tight">
+                  <h3 className="text-lg font-black text-slate-900 leading-tight">
                     Vodafone UK Pay-As-You-Go SIM
                   </h3>
                   <div className="flex items-baseline gap-2">
@@ -294,24 +293,24 @@ export default function BlogPostDetailClient({
                   </div>
                 </div>
 
-                <ul className="space-y-2 text-xs font-medium text-slate-300 border-t border-slate-800 pt-3">
+                <ul className="space-y-2 text-xs font-semibold text-slate-700 border-t border-slate-100 pt-3">
                   <li className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Instant Free SMS OTP Reception</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>TikTok Live &amp; UK Banking Ready</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Free Cash on Delivery Nationwide</span>
                   </li>
                 </ul>
 
                 <button
                   onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3500)}
-                  className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black py-3 rounded-full transition-all shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                  className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>Order SIM Card Now</span>
