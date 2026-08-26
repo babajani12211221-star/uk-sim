@@ -219,7 +219,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="shortcut icon" href="/favicon-32x32.png" />
       </head>
-      <body className="min-h-full flex flex-col overflow-x-hidden font-sans bg-slate-50 text-slate-900 selection:bg-red-500 selection:text-white" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col overflow-x-clip font-sans bg-slate-50 text-slate-900 selection:bg-red-500 selection:text-white" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -228,8 +228,8 @@ export default function BlogPostDetailClient({
           {/* 3-Column Grid */}
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
-            {/* LEFT SIDEBAR (STICKY TOC) */}
-            <aside className="lg:col-span-3 space-y-6 hidden lg:block lg:sticky lg:top-28">
+            {/* LEFT SIDEBAR */}
+            <aside className="lg:col-span-3 space-y-6 hidden lg:block self-start">
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider px-2 font-sans">
                   Navigation
@@ -261,14 +261,14 @@ export default function BlogPostDetailClient({
 
               {/* DYNAMIC STICKY TABLE OF CONTENTS SIDEBAR CARD */}
               {tocItems.length > 0 && (
-                <div className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans">
+                <div className="sticky top-28 z-30 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans transition-all">
                   <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
                     <ListOrdered className="w-4 h-4 text-[#E60000]" />
                     <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
                       IN THIS ARTICLE
                     </span>
                   </div>
-                  <nav className="space-y-1 max-h-[380px] overflow-y-auto pr-1">
+                  <nav className="space-y-1 max-h-[calc(100vh-200px)] overflow-y-auto pr-1">
                     {tocItems.map((item) => {
                       const isActive = activeTocId === item.id;
                       return (
@@ -391,9 +391,10 @@ export default function BlogPostDetailClient({
                         <h2
                           key={pIdx}
                           id={hId}
-                          className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2 border-b border-slate-200 font-sans scroll-mt-28"
+                          className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2.5 border-b border-slate-100 font-sans scroll-mt-28 flex items-center gap-3"
                         >
-                          {renderFormattedInline(titleText)}
+                          <span className="w-1.5 h-6 sm:h-7 bg-[#E60000] rounded-full shrink-0 shadow-2xs" />
+                          <span>{renderFormattedInline(titleText)}</span>
                         </h2>
                       );
                     }
