@@ -149,7 +149,7 @@ export default function Footer() {
               onClick={() => setShowAghaPopover(!showAghaPopover)}
               className="font-semibold text-white/70 hover:text-white transition-all cursor-pointer flex items-center gap-1.5 bg-white/5 hover:bg-[#E60000]/20 hover:border-[#E60000]/50 px-3.5 py-1.5 rounded-full border border-white/10 shadow-xs group"
             >
-              <span>Developed by <strong className="text-white font-extrabold group-hover:text-[#E60000] transition-colors">Agha</strong></span>
+              <span>Designed &amp; Developed by <strong className="text-white font-extrabold group-hover:text-[#E60000] transition-colors">Agha</strong></span>
             </button>
 
             <AnimatePresence>
