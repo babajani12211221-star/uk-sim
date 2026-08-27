@@ -191,8 +191,25 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [showNotificationsModal, setShowNotificationsModal] = useState(false);
   const [latestToast, setLatestToast] = useState<AdminNotif | null>(null);
 
-  // Lightweight Polling Ref
+  // Lightweight Polling & Notification Tracking Refs
   const lastOrdersCountRef = useRef<number>(-1);
+  const knownOrderIdsRef = useRef<Set<string>>(new Set());
+  const isFirstFetchRef = useRef<boolean>(true);
+
+  // Initialize known order IDs from saved localStorage notifications
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("vodafone_admin_notifications");
+        if (saved) {
+          const parsed: AdminNotif[] = JSON.parse(saved);
+          parsed.forEach((n) => {
+            if (n.orderId) knownOrderIdsRef.current.add(n.orderId);
+          });
+        }
+      } catch (e) {}
+    }
+  }, []);
 
   // Load Saved Admin Profile Details from Server API & LocalStorage on Mount
   useEffect(() => {
@@ -246,7 +263,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       setLoading(true);
     }
 
-    // 2. Full Order Payload Sync (Only executed on initial load, tab focus, or when changes exist)
+    // 2. Full Order Payload Sync (Executed on initial load, tab focus, or when changes exist)
     try {
       const res = await fetch("/api/orders", { cache: "no-store" });
       const data = await res.json();
@@ -254,48 +271,80 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       
       if (fetchedOrders.length > 0) {
         lastOrdersCountRef.current = fetchedOrders.length;
-        setOrders((prevOrders) => {
-          if (prevOrders.length > 0 && fetchedOrders.length > prevOrders.length) {
-            const newest = fetchedOrders[0];
-            const newNotif: AdminNotif = {
-              id: `notif-${Date.now()}`,
-              orderId: newest.id,
-              customerName: newest.customerName,
-              packageName: newest.items?.[0]?.name || "Vodafone SIM Card",
-              amount: newest.totalAmount,
-              timestamp: "Just now",
-              createdAt: newest.createdAt || new Date().toISOString(),
-              city: newest.city || "Karachi",
-              read: false,
-            };
-            setNotifications((prev) => [newNotif, ...prev]);
-            setLatestToast(newNotif);
-            playNotificationChime({ customerName: newest.customerName, package: newest.items?.[0]?.name });
-          }
-          return fetchedOrders;
-        });
+        setOrders(fetchedOrders);
 
-        // Populate initial notifications from existing orders if notification list is empty
-        setNotifications((prev) => {
-          if (prev.length === 0) {
-            return fetchedOrders.map((ord) => {
-              const d = ord.createdAt ? new Date(ord.createdAt) : new Date();
+        if (isFirstFetchRef.current) {
+          isFirstFetchRef.current = false;
+
+          // Populate / Sync notifications with all DB orders so current & recent orders appear
+          setNotifications((prev) => {
+            const existingMap = new Map<string, AdminNotif>();
+            prev.forEach((n) => {
+              if (n.orderId) existingMap.set(n.orderId, n);
+            });
+
+            // Mark all fetched order IDs as known
+            fetchedOrders.forEach((ord) => knownOrderIdsRef.current.add(ord.id));
+
+            const merged: AdminNotif[] = [...prev];
+            fetchedOrders.forEach((ord) => {
+              if (!existingMap.has(ord.id)) {
+                const d = ord.createdAt ? new Date(ord.createdAt) : new Date();
+                const formattedTime = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+                const isRecent = Date.now() - d.getTime() < 24 * 60 * 60 * 1000;
+                merged.push({
+                  id: `notif-${ord.id}`,
+                  orderId: ord.id,
+                  customerName: ord.customerName,
+                  packageName: ord.items?.[0]?.name || "Vodafone SIM Card",
+                  amount: ord.totalAmount,
+                  city: ord.city || "Karachi",
+                  timestamp: formattedTime,
+                  createdAt: ord.createdAt || new Date().toISOString(),
+                  read: !isRecent, // Recent orders created in last 24h default to unread so admin notices them
+                });
+              }
+            });
+
+            // Sort by createdAt descending
+            merged.sort((a, b) => {
+              const tA = new Date(a.createdAt || 0).getTime();
+              const tB = new Date(b.createdAt || 0).getTime();
+              return tB - tA;
+            });
+
+            return merged;
+          });
+        } else {
+          // Real-time background poll or manual refresh after initial load
+          const brandNewOrders = fetchedOrders.filter(
+            (ord) => !knownOrderIdsRef.current.has(ord.id)
+          );
+
+          if (brandNewOrders.length > 0) {
+            const newNotifs: AdminNotif[] = brandNewOrders.map((newest) => {
+              knownOrderIdsRef.current.add(newest.id);
+              const d = newest.createdAt ? new Date(newest.createdAt) : new Date();
               const formattedTime = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
               return {
-                id: `notif-${ord.id}`,
-                orderId: ord.id,
-                customerName: ord.customerName,
-                packageName: ord.items?.[0]?.name || "Vodafone SIM Card",
-                amount: ord.totalAmount,
-                city: ord.city || "Karachi",
+                id: `notif-${Date.now()}-${newest.id}`,
+                orderId: newest.id,
+                customerName: newest.customerName,
+                packageName: newest.items?.[0]?.name || "Vodafone SIM Card",
+                amount: newest.totalAmount,
+                city: newest.city || "Karachi",
                 timestamp: formattedTime,
-                createdAt: ord.createdAt || new Date().toISOString(),
-                read: true,
+                createdAt: newest.createdAt || new Date().toISOString(),
+                read: false,
               };
             });
+
+            setNotifications((prev) => [...newNotifs, ...prev]);
+            setLatestToast(newNotifs[0]);
+            const newest = brandNewOrders[0];
+            playNotificationChime({ customerName: newest.customerName, package: newest.items?.[0]?.name });
           }
-          return prev;
-        });
+        }
       }
     } catch (err) {
       console.error("Failed to fetch orders:", err);
