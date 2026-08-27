@@ -737,24 +737,31 @@ export default function AnalyticsView({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800 text-[10.5px] font-black uppercase text-slate-400">
+              <tr className={`border-b text-[10.5px] font-black uppercase ${isDarkMode ? "border-slate-800 text-slate-400" : "border-slate-200 text-slate-500"}`}>
                 <th className="py-3 px-3">City Name</th>
                 <th className="py-3 px-3 text-center">Orders Count</th>
                 <th className="py-3 px-3 text-center">Volume Share</th>
                 <th className="py-3 px-3 text-right">Gross Revenue (PKR)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium">
+            <tbody className={`divide-y font-medium ${isDarkMode ? "divide-slate-800" : "divide-slate-100"}`}>
               {filteredCityRows.length > 0 ? (
                 filteredCityRows.map((c, idx) => (
-                  <tr key={c.city} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/60 transition-colors">
-                    <td className="py-3.5 px-3 font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+                  <tr
+                    key={c.city}
+                    className={`transition-colors ${
+                      isDarkMode
+                        ? "hover:bg-slate-800/80"
+                        : "hover:bg-slate-100/70"
+                    }`}
+                  >
+                    <td className={`py-3.5 px-3 font-extrabold flex items-center gap-2.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                       <span className="w-6 h-6 rounded-lg bg-[#E60000] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
                         #{idx + 1}
                       </span>
-                      <span>{c.city}</span>
+                      <span className="capitalize">{c.city}</span>
                     </td>
-                    <td className="py-3.5 px-3 text-center font-bold text-slate-700 dark:text-slate-300">
+                    <td className={`py-3.5 px-3 text-center font-extrabold ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                       {c.count} SIM Orders
                     </td>
                     <td className="py-3.5 px-3 text-center">
@@ -768,7 +775,7 @@ export default function AnalyticsView({
                         <span className="text-[11px] font-black text-[#E60000]">{c.percentage}%</span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-3 text-right font-black text-slate-900 dark:text-white">
+                    <td className={`py-3.5 px-3 text-right font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                       Rs. {c.revenue.toLocaleString()}
                     </td>
                   </tr>
