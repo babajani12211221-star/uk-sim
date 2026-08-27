@@ -243,7 +243,8 @@ export default function OrdersView({
                           setSelectedOrderIds(filteredOrders.map((o) => o.id));
                         }
                       }}
-                      className="rounded border-slate-300 text-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                      style={{ accentColor: "#E60000" }}
+                      className="rounded border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
                       title="Select / Deselect All Orders"
                     />
                   </th>
@@ -276,7 +277,8 @@ export default function OrdersView({
                             prev.includes(order.id) ? prev.filter((id) => id !== order.id) : [...prev, order.id]
                           );
                         }}
-                        className="rounded border-slate-300 text-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                        style={{ accentColor: "#E60000" }}
+                        className="rounded border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
                       />
                     </td>
 
