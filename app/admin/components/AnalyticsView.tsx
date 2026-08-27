@@ -358,7 +358,7 @@ export default function AnalyticsView({
           </div>
         </div>
 
-        <div className="h-8 w-px bg-slate-200 dark:bg-slate-800 hidden lg:block" />
+        <div className={`h-8 w-px hidden lg:block ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`} />
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
@@ -367,7 +367,7 @@ export default function AnalyticsView({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-black">
+              <span className={`text-xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                 {totalOrdersCount} {totalOrdersCount === 1 ? "Order" : "Orders"}
               </span>
             </div>
@@ -377,7 +377,7 @@ export default function AnalyticsView({
           </div>
         </div>
 
-        <div className="h-8 w-px bg-slate-200 dark:bg-slate-800 hidden lg:block" />
+        <div className={`h-8 w-px hidden lg:block ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`} />
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
@@ -386,7 +386,9 @@ export default function AnalyticsView({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-black text-slate-900 dark:text-white">Rs. {monthlyAOV.toLocaleString()}</span>
+              <span className={`text-xl font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+                Rs. {monthlyAOV.toLocaleString()}
+              </span>
             </div>
             <span className="text-[10.5px] font-extrabold text-slate-400 uppercase tracking-wider block mt-0.5">
               Avg Order Value (AOV)
@@ -394,7 +396,7 @@ export default function AnalyticsView({
           </div>
         </div>
 
-        <div className="h-8 w-px bg-slate-200 dark:bg-slate-800 hidden lg:block" />
+        <div className={`h-8 w-px hidden lg:block ${isDarkMode ? "bg-slate-800" : "bg-slate-200"}`} />
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
@@ -403,7 +405,7 @@ export default function AnalyticsView({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+              <span className={`text-xl font-black ${isDarkMode ? "text-emerald-400" : "text-emerald-600"}`}>
                 {fulfillmentRate}%
               </span>
               <span className="text-[10.5px] font-bold text-slate-400">
