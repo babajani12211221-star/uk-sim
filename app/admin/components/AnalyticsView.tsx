@@ -438,21 +438,23 @@ export default function AnalyticsView({
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-3 text-xs font-extrabold">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-[#E60000]" />
-                  <span>Revenue</span>
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-slate-900 dark:bg-white" />
-                  <span>Orders</span>
+                  <span className="w-3 h-3 rounded-full bg-[#E60000] shadow-2xs" />
+                  <span>Daily Revenue &amp; Volume</span>
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Recharts Dual Bar Chart with Red & Black Theme */}
+          {/* Recharts Bar Chart - Centered Perfectly Over Date Ticks */}
           <div className="h-[250px] w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 5, left: -20, bottom: 5 }} barGap={1}>
+              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 5, left: -20, bottom: 5 }}>
+                <defs>
+                  <linearGradient id="redBarGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#E60000" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#C00000" stopOpacity={0.9} />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? "#374151" : "#E2E8F0"} />
                 <XAxis
                   dataKey="day"
@@ -465,22 +467,28 @@ export default function AnalyticsView({
                 />
                 <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 9, fill: isDarkMode ? "#9CA3AF" : "#64748B" }} />
                 <Tooltip
+                  cursor={{ fill: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.04)", radius: 8 }}
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-slate-900 text-white p-3 rounded-2xl text-xs space-y-1 shadow-xl border border-slate-800">
+                        <div className="bg-slate-900 text-white p-3 rounded-2xl text-xs space-y-1.5 shadow-2xl border border-slate-800 font-sans">
                           <p className="font-extrabold text-[#E60000]">Day {data.day} {MONTH_NAMES[selectedMonth]}</p>
-                          <p className="font-bold text-white">Revenue: Rs. {(data.revenue || 0).toLocaleString()}</p>
-                          <p className="font-bold text-red-400">Orders: {data.orders}</p>
+                          <div className="flex items-center justify-between gap-4 font-bold text-white">
+                            <span>Revenue:</span>
+                            <span className="text-emerald-400 font-black">Rs. {(data.revenue || 0).toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center justify-between gap-4 font-bold text-slate-300">
+                            <span>Volume:</span>
+                            <span className="text-red-400 font-black">{data.orders} {data.orders === 1 ? "Order" : "Orders"}</span>
+                          </div>
                         </div>
                       );
                     }
                     return null;
                   }}
                 />
-                <Bar dataKey="revenue" fill="#E60000" radius={[4, 4, 0, 0]} barSize={8} />
-                <Bar dataKey="orders" fill={isDarkMode ? "#FFFFFF" : "#0F172A"} radius={[4, 4, 0, 0]} barSize={8} />
+                <Bar dataKey="revenue" fill="url(#redBarGradient)" radius={[6, 6, 0, 0]} barSize={12} />
               </BarChart>
             </ResponsiveContainer>
           </div>
