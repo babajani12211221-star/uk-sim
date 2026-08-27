@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, RefreshCw, Upload } from "lucide-react";
+import { X, RefreshCw, Upload, CheckCircle2, AlertCircle } from "lucide-react";
 
 interface BlogFormModalProps {
   isOpen: boolean;
@@ -25,18 +25,22 @@ export default function BlogFormModal({
     title: "",
     category: "TikTok Live",
     author: "Vodafone SIM Desk",
-    coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
-    readTime: "5 min read",
+    coverImage: "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg",
+    readTime: "8 min read",
     excerpt: "",
     content: "",
-    keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
+    keywords: "Vodafone UK SIM Pakistan, Wise OTP Pakistan, TikTok Live",
   });
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [customCategoryText, setCustomCategoryText] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
 
   useEffect(() => {
+    setErrorMsg("");
+    setSuccessMsg("");
     if (editingArticle) {
       const existingCat = editingArticle.category || "TikTok Live";
       const isStd = STANDARD_CATEGORIES.includes(existingCat);
@@ -46,7 +50,7 @@ export default function BlogFormModal({
         title: editingArticle.title || "",
         category: isStd ? existingCat : "Other",
         author: editingArticle.author || "Vodafone SIM Desk",
-        coverImage: editingArticle.coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
+        coverImage: editingArticle.coverImage || "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg",
         readTime: editingArticle.readTime || "5 min read",
         excerpt: editingArticle.excerpt || "",
         content: editingArticle.content || "",
@@ -60,11 +64,11 @@ export default function BlogFormModal({
         title: "",
         category: "TikTok Live",
         author: "Vodafone SIM Desk",
-        coverImage: "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
-        readTime: "5 min read",
+        coverImage: "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg",
+        readTime: "8 min read",
         excerpt: "",
         content: "",
-        keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
+        keywords: "Vodafone UK SIM Pakistan, Wise OTP Pakistan, TikTok Live",
       });
       setIsCustomCategory(false);
       setCustomCategoryText("");
@@ -78,24 +82,39 @@ export default function BlogFormModal({
     if (!file) return;
 
     setUploadingImage(true);
+    setErrorMsg("");
+    setSuccessMsg("");
+
     try {
       const formData = new FormData();
       formData.append("file", file);
+
       const res = await fetch("/api/upload", { method: "POST", body: formData });
       const data = await res.json();
+
       if (res.ok && data.url) {
         setBlogForm((prev) => ({ ...prev, coverImage: data.url }));
+        setSuccessMsg("Image uploaded successfully!");
+      } else {
+        setErrorMsg(data.message || data.error || "Failed to upload image.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Image upload failed:", err);
+      setErrorMsg(err.message || "Failed to connect to upload server.");
     } finally {
       setUploadingImage(false);
+      if (e.target) {
+        e.target.value = "";
+      }
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setErrorMsg("");
+    setSuccessMsg("");
+
     try {
       const isEditing = Boolean(blogForm.id);
       const finalCategory = isCustomCategory ? (customCategoryText.trim() || "General") : blogForm.category;
@@ -110,12 +129,18 @@ export default function BlogFormModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) {
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
         onSaveSuccess();
         onClose();
+      } else {
+        setErrorMsg(data.error || "Failed to save blog post.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Failed to publish article:", err);
+      setErrorMsg("Failed to save article to server.");
     } finally {
       setSaving(false);
     }
@@ -138,6 +163,13 @@ export default function BlogFormModal({
           </button>
         </div>
 
+        {errorMsg && (
+          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-bold flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
           <div>
             <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
@@ -146,7 +178,7 @@ export default function BlogFormModal({
             <input
               type="text"
               required
-              placeholder="e.g. How to Enable TikTok Live in Pakistan in 2026..."
+              placeholder="e.g. Official Vodafone UK SIM Card in Pakistan (2026)..."
               value={blogForm.title}
               onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
               className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
@@ -227,19 +259,47 @@ export default function BlogFormModal({
                 <input
                   type="text"
                   required
-                  placeholder="/reviews/... or https://..."
+                  placeholder="/uploads/... or /vodafone/... or https://..."
                   value={blogForm.coverImage}
                   onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
                   className={`flex-1 border rounded-2xl px-3.5 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                     isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                   }`}
                 />
-                <label className="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-3 rounded-2xl cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-xs">
+                <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-3 rounded-2xl cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-sm">
                   {uploadingImage ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
-                  <span>Upload File</span>
+                  <span>{uploadingImage ? "Uploading..." : "Upload File"}</span>
                   <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                 </label>
               </div>
+
+              {successMsg && (
+                <p className="mt-1.5 text-[11px] font-bold text-emerald-500 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>{successMsg}</span>
+                </p>
+              )}
+
+              {blogForm.coverImage && (
+                <div className="mt-2.5 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3">
+                  <div className="w-16 h-12 rounded-xl overflow-hidden bg-slate-200 shrink-0 border relative">
+                    <img
+                      src={blogForm.coverImage}
+                      alt="Cover Preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = "none";
+                      }}
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-black uppercase text-slate-400">Image Preview</p>
+                    <p className="text-xs font-mono font-medium truncate text-slate-600 dark:text-slate-300">
+                      {blogForm.coverImage}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div>
@@ -248,7 +308,7 @@ export default function BlogFormModal({
               </label>
               <input
                 type="text"
-                placeholder="e.g. 5 min read"
+                placeholder="e.g. 8 min read"
                 value={blogForm.readTime}
                 onChange={(e) => setBlogForm({ ...blogForm, readTime: e.target.value })}
                 className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
@@ -311,3 +371,4 @@ export default function BlogFormModal({
     </div>
   );
 }
+

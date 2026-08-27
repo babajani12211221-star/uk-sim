@@ -16,11 +16,11 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     id: "post-4",
-    slug: "vodafone-uk-sim-card-pakistan-activation-and-banking-otp-guide",
-    title: "Official Vodafone UK Pay-As-You-Go SIM Card in Pakistan: Activation & Banking OTP Guide (2026)",
+    slug: "official-vodafone-uk-sim-card-in-pakistan-2026-complete-activation-free-sms-otp-banking",
+    title: "Official Vodafone UK SIM Card in Pakistan (2026): Complete Activation, Free SMS OTP & Banking Guide",
     excerpt:
       "Everything you need to know about buying official physical Vodafone UK SIM cards in Pakistan with Cash on Delivery. Receive instant SMS OTPs for Wise, Monzo, Revolut, and PayPal UK with zero monthly contracts.",
-    coverImage: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
+    coverImage: "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg",
     category: "UK Banking",
     author: "Vodafone SIM Desk",
     date: "August 25, 2026",

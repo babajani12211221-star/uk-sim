@@ -9,21 +9,39 @@ export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
 async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
-  const normalizedSlug = decodeURIComponent(slugParam).toLowerCase().trim();
+  const rawSlug = decodeURIComponent(slugParam).toLowerCase().trim();
+  const normalizedSlug = rawSlug.replace(/[^a-z0-9]/g, "");
 
-  const fallbackMatch = fallbackBlogPosts.find(
-    (p) => p.slug.toLowerCase() === normalizedSlug || p.id === normalizedSlug
+  // 1. Direct or sanitized match in fallback blogData
+  let fallbackMatch = fallbackBlogPosts.find(
+    (p) =>
+      p.slug.toLowerCase() === rawSlug ||
+      p.id.toLowerCase() === rawSlug ||
+      p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalizedSlug
   );
 
+  // 2. Fuzzy match in fallback (e.g. if slug starts with or contains key terms)
+  if (!fallbackMatch) {
+    fallbackMatch = fallbackBlogPosts.find(
+      (p) =>
+        (rawSlug.includes("vodafone") && p.slug.includes("vodafone")) ||
+        (rawSlug.includes("tiktok") && p.slug.includes("tiktok")) ||
+        (rawSlug.includes("wise") && p.slug.includes("wise"))
+    );
+  }
+
   try {
-    const dbPost = await (prisma as any).blogPost.findFirst({
-      where: {
-        OR: [
-          { slug: normalizedSlug },
-          { id: normalizedSlug },
-        ],
-      },
+    const dbPosts = await (prisma as any).blogPost.findMany({
+      where: { published: true },
     });
+
+    const dbPost = dbPosts.find(
+      (p: any) =>
+        p.slug.toLowerCase() === rawSlug ||
+        p.id === rawSlug ||
+        p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalizedSlug ||
+        (rawSlug.includes("vodafone") && p.slug.includes("vodafone"))
+    );
 
     if (dbPost) {
       const finalContent =
@@ -40,7 +58,7 @@ async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
         coverImage: dbPost.coverImage || fallbackMatch?.coverImage || "",
         category: (dbPost.category || fallbackMatch?.category || "SIM Guide") as any,
         author: dbPost.author || fallbackMatch?.author || "Vodafone SIM Desk",
-        date: new Date(dbPost.createdAt).toLocaleDateString("en-US", {
+        date: new Date(dbPost.createdAt || Date.now()).toLocaleDateString("en-US", {
           month: "long",
           day: "numeric",
           year: "numeric",
