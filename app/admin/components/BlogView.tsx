@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { FileText, Plus, Trash2, Edit3, Globe, Search, Calendar, Clock, Filter, Eye } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +32,15 @@ export default function BlogView({
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const categories = ["All", "TikTok Live", "UK Banking", "US Verification", "SIM Guide"];
+  const categories = useMemo(() => {
+    const set = new Set(["All", "TikTok Live", "UK Banking", "US Verification", "SIM Guide"]);
+    if (Array.isArray(blogs)) {
+      blogs.forEach((b) => {
+        if (b.category) set.add(b.category);
+      });
+    }
+    return Array.from(set);
+  }, [blogs]);
 
   const filteredBlogs = blogs.filter((article) => {
     const matchesCategory = selectedCategory === "All" || article.category === selectedCategory;

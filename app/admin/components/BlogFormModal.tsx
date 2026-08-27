@@ -11,6 +11,8 @@ interface BlogFormModalProps {
   isDarkMode?: boolean;
 }
 
+const STANDARD_CATEGORIES = ["TikTok Live", "UK Banking", "US Verification", "SIM Guide"];
+
 export default function BlogFormModal({
   isOpen,
   onClose,
@@ -29,15 +31,20 @@ export default function BlogFormModal({
     content: "",
     keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
   });
+  const [isCustomCategory, setIsCustomCategory] = useState(false);
+  const [customCategoryText, setCustomCategoryText] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     if (editingArticle) {
+      const existingCat = editingArticle.category || "TikTok Live";
+      const isStd = STANDARD_CATEGORIES.includes(existingCat);
+
       setBlogForm({
         id: editingArticle.id || "",
         title: editingArticle.title || "",
-        category: editingArticle.category || "TikTok Live",
+        category: isStd ? existingCat : "Other",
         author: editingArticle.author || "Vodafone SIM Desk",
         coverImage: editingArticle.coverImage || "/reviews/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
         readTime: editingArticle.readTime || "5 min read",
@@ -45,6 +52,8 @@ export default function BlogFormModal({
         content: editingArticle.content || "",
         keywords: Array.isArray(editingArticle.keywords) ? editingArticle.keywords.join(", ") : (editingArticle.keywords || ""),
       });
+      setIsCustomCategory(!isStd);
+      setCustomCategoryText(isStd ? "" : existingCat);
     } else {
       setBlogForm({
         id: "",
@@ -57,6 +66,8 @@ export default function BlogFormModal({
         content: "",
         keywords: "TikTok Live Pakistan, Vodafone SIM, OTP Verification",
       });
+      setIsCustomCategory(false);
+      setCustomCategoryText("");
     }
   }, [editingArticle, isOpen]);
 
@@ -87,10 +98,17 @@ export default function BlogFormModal({
     setSaving(true);
     try {
       const isEditing = Boolean(blogForm.id);
+      const finalCategory = isCustomCategory ? (customCategoryText.trim() || "General") : blogForm.category;
+
+      const payload = {
+        ...blogForm,
+        category: finalCategory,
+      };
+
       const res = await fetch("/api/blogs", {
         method: isEditing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(blogForm),
+        body: JSON.stringify(payload),
       });
       if (res.ok) {
         onSaveSuccess();
@@ -144,7 +162,16 @@ export default function BlogFormModal({
               </label>
               <select
                 value={blogForm.category}
-                onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val === "Other") {
+                    setIsCustomCategory(true);
+                    setBlogForm((prev) => ({ ...prev, category: "Other" }));
+                  } else {
+                    setIsCustomCategory(false);
+                    setBlogForm((prev) => ({ ...prev, category: val }));
+                  }
+                }}
                 className={`w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
@@ -153,7 +180,25 @@ export default function BlogFormModal({
                 <option value="UK Banking">UK Banking</option>
                 <option value="US Verification">US Verification</option>
                 <option value="SIM Guide">SIM Guide</option>
+                <option value="Other">Other (Custom Category...)</option>
               </select>
+
+              {isCustomCategory && (
+                <div className="mt-2">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Type custom category name..."
+                    value={customCategoryText}
+                    onChange={(e) => setCustomCategoryText(e.target.value)}
+                    className={`w-full border rounded-2xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] animate-in fade-in slide-in-from-top-1 ${
+                      isDarkMode
+                        ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
+                        : "bg-white border-red-300 text-slate-900 placeholder-slate-400 shadow-xs"
+                    }`}
+                  />
+                </div>
+              )}
             </div>
 
             <div>
