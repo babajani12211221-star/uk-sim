@@ -20,6 +20,8 @@ import {
   ResponsiveContainer,
   AreaChart,
   Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -57,7 +59,6 @@ export default function DashboardView({
   setActiveTab,
   isDarkMode,
 }: DashboardViewProps) {
-  const [activeAnalyticsDay, setActiveAnalyticsDay] = useState(2); // Tuesday selected matching screenshot
   const [rankFilter, setRankFilter] = useState<"all" | "sales" | "demand">("all");
   const [chartType, setChartType] = useState<"area" | "bar">("area");
 
@@ -148,11 +149,36 @@ export default function DashboardView({
     const dayShorts = ["S", "M", "T", "W", "T", "F", "S"];
     const now = new Date();
 
+    // Helper for YYYY-MM-DD in local time
+    const getLocalDateKey = (d: Date) => {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    };
+
+    // Robust multi-layered date extractor (VOD-YYMMDD-xxxx ID tag fallback + ISO / local timestamp)
+    const getOrderDateKey = (o: Order) => {
+      if (o.id) {
+        const match = o.id.match(/VOD-(\d{2})(\d{2})(\d{2})-/i);
+        if (match) {
+          return `20${match[1]}-${match[2]}-${match[3]}`;
+        }
+      }
+      if (o.createdAt) {
+        const isoMatch = String(o.createdAt).match(/^(\d{4}-\d{2}-\d{2})/);
+        if (isoMatch) return isoMatch[1];
+        const d = new Date(o.createdAt);
+        if (!isNaN(d.getTime())) return getLocalDateKey(d);
+      }
+      return "";
+    };
+
     // Generate array for last 7 days (ending today)
     const last7Days = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date();
+      const d = new Date(now);
       d.setDate(now.getDate() - (6 - i));
-      const dateStr = d.toISOString().split("T")[0];
+      const dateStr = getLocalDateKey(d);
       const dayIdx = d.getDay();
       return {
         dateStr,
@@ -163,50 +189,32 @@ export default function DashboardView({
       };
     });
 
-    // Populate counts and revenue from real live orders
+    // Populate counts and revenue strictly for matching days in the last 7 days
     (orders || []).forEach((o) => {
-      let oDateStr = "";
-      if (o.createdAt) {
-        oDateStr = new Date(o.createdAt).toISOString().split("T")[0];
-      } else {
-        oDateStr = last7Days[last7Days.length - 1].dateStr;
-      }
+      const oDateStr = getOrderDateKey(o);
+      if (!oDateStr) return;
+
       const found = last7Days.find((d) => d.dateStr === oDateStr);
       if (found) {
         found.orders += 1;
-        found.revenue += o.totalAmount || 3500;
-      } else {
-        // Distribute to last item for mock fallback
-        last7Days[last7Days.length - 1].orders += 1;
-        last7Days[last7Days.length - 1].revenue += o.totalAmount || 3500;
+        found.revenue += Number(o.totalAmount) || 0;
       }
     });
 
-    // If orders list is empty or minimal, seed realistic baseline distribution for smooth trend display
-    // If orders list is empty, display clean 0 baseline
-    if (orders.length === 0) {
-      last7Days.forEach((d) => {
-        d.orders = 0;
-        d.revenue = 0;
-      });
-    }
-
-    const maxRevenue = Math.max(...last7Days.map((d) => d.revenue), 10000);
-
-    return last7Days.map((d) => ({
-      dateStr: d.dateStr,
-      day: d.day,
-      short: d.short,
-      orders: d.orders,
-      revenue: d.revenue,
-      val: maxRevenue > 0 ? Math.max(0, Math.round((d.revenue / maxRevenue) * 90)) : 0,
-    }));
+    return last7Days;
   }, [orders]);
 
   const growthText = useMemo(() => {
-    const totalRev = weeklyAnalyticsData.reduce((acc, curr) => acc + curr.revenue, 0);
-    const baseline = Math.max(10000, totalRev * 0.75);
-    const diffPct = Math.round(((totalRev - baseline) / baseline) * 100);
+    if (!weeklyAnalyticsData || weeklyAnalyticsData.length === 0) return "0% sales growth";
+    const firstHalfRev = weeklyAnalyticsData.slice(0, 3).reduce((a, c) => a + c.revenue, 0);
+    const secondHalfRev = weeklyAnalyticsData.slice(3).reduce((a, c) => a + c.revenue, 0);
+
+    if (firstHalfRev === 0) {
+      if (secondHalfRev === 0) return "0% sales growth";
+      return "↑ +100% sales growth";
+    }
+
+    const diffPct = Math.round(((secondHalfRev - firstHalfRev) / firstHalfRev) * 100);
     return diffPct >= 0 ? `↑ +${diffPct}% sales growth` : `↓ ${diffPct}% sales growth`;
   }, [weeklyAnalyticsData]);
 
@@ -470,10 +478,10 @@ export default function DashboardView({
             </div>
           </div>
 
-          <div className="relative h-36 pt-2 pb-1 px-1">
+          <div className="relative h-36 pt-2">
             {chartType === "area" ? (
               <ResponsiveContainer width="100%" height={140}>
-                <AreaChart data={weeklyAnalyticsData} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
+                <AreaChart data={weeklyAnalyticsData} margin={{ top: 15, right: 10, left: -25, bottom: 0 }}>
                   <defs>
                     <linearGradient id="redGradientArea" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#E60000" stopOpacity={0.45} />
@@ -481,58 +489,94 @@ export default function DashboardView({
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? "#374151" : "#F1F5F9"} />
-                  <XAxis dataKey="short" tick={{ fontSize: 11, fontWeight: 800, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 10, fontWeight: 700, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
+                  <XAxis
+                    dataKey="dateStr"
+                    tickFormatter={(val) => {
+                      const found = weeklyAnalyticsData.find((d) => d.dateStr === val);
+                      return found ? found.short : "";
+                    }}
+                    tick={{ fontSize: 11, fontWeight: 800, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fontSize: 10, fontWeight: 700, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip
+                    cursor={{ stroke: isDarkMode ? "#4B5563" : "#CBD5E1", strokeWidth: 1, strokeDasharray: "4 4" }}
+                    wrapperStyle={{ outline: "none", zIndex: 100 }}
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         const data = payload[0].payload;
                         return (
-                          <div className="bg-slate-900 text-white p-2.5 rounded-2xl text-xs font-black shadow-xl border border-slate-700">
-                            <p className="text-white font-extrabold">{data.day}: Rs. {data.revenue.toLocaleString()}</p>
-                            <p className="text-[10px] text-red-400 font-bold mt-0.5">{data.orders} SIM Orders Dispatched</p>
+                          <div className="bg-slate-900 text-white px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-2xl border border-slate-700 font-sans space-y-0.5 pointer-events-none transform -translate-x-1/2 -translate-y-full -mt-3">
+                            <p className="text-white font-extrabold text-xs whitespace-nowrap">
+                              Rs. {(data.revenue || 0).toLocaleString()}
+                            </p>
+                            <p className="text-[#E60000] font-bold text-[10.5px] whitespace-nowrap">
+                              {data.orders} SIM {data.orders === 1 ? "Order" : "Orders"} Dispatched
+                            </p>
                           </div>
                         );
                       }
                       return null;
                     }}
                   />
-                  <Area type="monotone" dataKey="revenue" stroke="#E60000" strokeWidth={3} fillOpacity={1} fill="url(#redGradientArea)" />
+                  <Area type="monotone" dataKey="orders" stroke="#E60000" strokeWidth={3} fillOpacity={1} fill="url(#redGradientArea)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex items-end justify-between gap-3 h-full relative z-10 pt-4">
-                {weeklyAnalyticsData.map((bar, i) => {
-                  const isActive = activeAnalyticsDay === i;
-                  return (
-                    <div
-                      key={i}
-                      onClick={() => setActiveAnalyticsDay(i)}
-                      className="flex flex-col items-center gap-2 flex-1 h-full justify-end relative cursor-pointer group"
-                    >
-                      {isActive && (
-                        <div className="absolute -top-9 left-1/2 -translate-x-1/2 bg-slate-900 text-white shadow-xl text-[10px] font-black px-2.5 py-1 rounded-xl z-20 whitespace-nowrap animate-in fade-in zoom-in-95 border border-slate-700">
-                          Rs. {bar.revenue.toLocaleString()} ({bar.orders} SIMs)
-                        </div>
-                      )}
-
-                      <div
-                        style={{ height: `${bar.val}%` }}
-                        className={`w-full rounded-2xl transition-all duration-300 ${isActive
-                            ? "bg-[#7A0000] shadow-lg shadow-red-950/30"
-                            : bar.val > 55
-                              ? "bg-[#D80000] hover:bg-[#C00000]"
-                              : "bg-[#FFE4E4] dark:bg-red-950/50 hover:bg-[#FCD2D2]"
-                          }`}
-                      />
-
-                      <span className={`text-xs font-black transition-colors ${isActive ? "text-[#E60000]" : "text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200"}`}>
-                        {bar.short}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+              <ResponsiveContainer width="100%" height={140}>
+                <BarChart data={weeklyAnalyticsData} margin={{ top: 15, right: 10, left: -25, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="redBarGradientDashboard" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#E60000" stopOpacity={1} />
+                      <stop offset="100%" stopColor="#990000" stopOpacity={0.85} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? "#374151" : "#F1F5F9"} />
+                  <XAxis
+                    dataKey="dateStr"
+                    tickFormatter={(val) => {
+                      const found = weeklyAnalyticsData.find((d) => d.dateStr === val);
+                      return found ? found.short : "";
+                    }}
+                    tick={{ fontSize: 11, fontWeight: 800, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    tick={{ fontSize: 10, fontWeight: 700, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    cursor={{ fill: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.04)", radius: 8 }}
+                    wrapperStyle={{ outline: "none", zIndex: 100 }}
+                    content={({ active, payload }) => {
+                      if (active && payload && payload.length) {
+                        const data = payload[0].payload;
+                        return (
+                          <div className="bg-slate-900 text-white px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-2xl border border-slate-700 font-sans space-y-0.5 pointer-events-none transform -translate-x-1/2 -translate-y-full -mt-3">
+                            <p className="text-white font-extrabold text-xs whitespace-nowrap">
+                              Rs. {(data.revenue || 0).toLocaleString()}
+                            </p>
+                            <p className="text-[#E60000] font-bold text-[10.5px] whitespace-nowrap">
+                              {data.orders} SIM {data.orders === 1 ? "Order" : "Orders"} Dispatched
+                            </p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Bar dataKey="orders" fill="url(#redBarGradientDashboard)" radius={[10, 10, 0, 0]} barSize={34} />
+                </BarChart>
+              </ResponsiveContainer>
             )}
           </div>
         </div>

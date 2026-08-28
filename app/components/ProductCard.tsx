@@ -387,14 +387,14 @@ export default function ProductCard({
                 </div>
               </div>
 
-              {/* Primary Action Button (Cash on Delivery) */}
+              {/* Primary Action Button */}
               <motion.button
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={handleOrder}
                 className={`w-full bg-gradient-to-r ${theme.btnGradient} text-white py-4 rounded-2xl text-xs md:text-sm font-black uppercase tracking-wider shadow-xl ${theme.btnShadow} transition-all text-center cursor-pointer`}
               >
-                BUY NOW - CASH ON DELIVERY
+                BUY NOW - ORDER SIM ONLINE
               </motion.button>
 
               {/* Secondary Action: Direct WhatsApp Order */}
@@ -413,7 +413,7 @@ export default function ProductCard({
             <div className="mt-4 text-center border-t border-gray-100 pt-4">
               <span className="text-xs text-gray-500 font-medium inline-flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-gray-400" />
-                100% Guaranteed Genuine SIM | Pay on Delivery Across Pakistan
+                100% Guaranteed Genuine SIM | Express Delivery Across Pakistan
               </span>
             </div>
           </motion.div>

@@ -450,7 +450,7 @@ export default function AnalyticsView({
           {/* Recharts Bar Chart - Centered Perfectly Over Date Ticks */}
           <div className="h-[250px] w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 5, left: -20, bottom: 5 }}>
+              <BarChart data={dailyAnalyticsData} margin={{ top: 10, right: 10, left: 15, bottom: 5 }}>
                 <defs>
                   <linearGradient id="redBarGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#E60000" stopOpacity={1} />
@@ -467,7 +467,14 @@ export default function AnalyticsView({
                   padding={{ left: 5, right: 5 }}
                   tick={{ fontSize: 8.5, fontWeight: 700, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
                 />
-                <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 9, fill: isDarkMode ? "#9CA3AF" : "#64748B" }} />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  ticks={[0, 5, 10, 15, 20, 25, 30]}
+                  domain={[0, 30]}
+                  tickFormatter={(val) => `${val}`}
+                  tick={{ fontSize: 9, fontWeight: 700, fill: isDarkMode ? "#9CA3AF" : "#64748B" }}
+                />
                 <Tooltip
                   cursor={{ fill: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.04)", radius: 8 }}
                   content={({ active, payload }) => {
@@ -490,7 +497,7 @@ export default function AnalyticsView({
                     return null;
                   }}
                 />
-                <Bar dataKey="revenue" fill="url(#redBarGradient)" radius={[6, 6, 0, 0]} barSize={12} />
+                <Bar dataKey="orders" fill="url(#redBarGradient)" radius={[6, 6, 0, 0]} barSize={12} />
               </BarChart>
             </ResponsiveContainer>
           </div>

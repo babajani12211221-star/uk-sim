@@ -19,7 +19,7 @@ import { useCart } from "./CartProvider";
 const topBarAnnouncements = [
   "WhatsApp & Call Support: +92 340 8219725",
   "Official Vodafone UK & T-Mobile USA SIM Distributor in Pakistan",
-  "Free Cash on Delivery (COD) All Over Pakistan",
+  "Fast Express Delivery All Over Pakistan",
   "TikTok Live & Monetization Guaranteed Unblock",
   "Instant OTP SMS Verification for Wise, PayPal, Monzo & Banks",
   "Same-Day Dispatch • 2 to 3 Working Days Delivery",

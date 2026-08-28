@@ -106,7 +106,7 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
           {/* Subheading */}
           <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-8 leading-relaxed">
             Enjoy hassle-free UK &amp; USA mobile access for banking, OTP verification,
-            TikTok Live streaming, and global connectivity. Cash on delivery
+            TikTok Live streaming, and global connectivity. Fast express delivery
             across Pakistan.
           </p>
 

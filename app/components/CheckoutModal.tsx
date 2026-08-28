@@ -196,7 +196,7 @@ export default function CheckoutModal({
                   <h3 className="text-base font-black text-slate-900 tracking-tight">
                     SIM Card Checkout
                   </h3>
-                  <p className="text-xs text-slate-400 font-semibold">Cash on Delivery • Express Pakistan Delivery</p>
+                  <p className="text-xs text-slate-400 font-semibold">Express Pakistan Delivery</p>
                 </div>
               </div>
               <button
@@ -242,7 +242,7 @@ export default function CheckoutModal({
                         Rs. {selectedPrice.toLocaleString()}
                       </span>
                       <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200">
-                        Free COD Shipping
+                        Free Express Shipping
                       </span>
                     </div>
                   </div>
@@ -322,7 +322,7 @@ export default function CheckoutModal({
                       <span>Placing Order...</span>
                     </>
                   ) : (
-                    <span>CONFIRM CASH ON DELIVERY ORDER</span>
+                    <span>CONFIRM &amp; PLACE SIM ORDER</span>
                   )}
                 </button>
               </form>

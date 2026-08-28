@@ -250,7 +250,7 @@ function CheckoutContent() {
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
             <ShieldCheck className="w-4 h-4" />
-            <span>End-to-End Encrypted COD</span>
+            <span>End-to-End Encrypted Checkout</span>
           </div>
         </div>
 
@@ -264,7 +264,7 @@ function CheckoutContent() {
                   Express Delivery Address
                 </h1>
                 <p className="text-xs font-semibold text-slate-500 mt-1">
-                  Enter your details for Cash on Delivery across Pakistan.
+                  Enter your details for express delivery across Pakistan.
                 </p>
               </div>
 
@@ -412,7 +412,7 @@ function CheckoutContent() {
                 {/* Payment Selection */}
                 <div className="pt-4 border-t border-slate-100 space-y-3">
                   <label className="block text-xs font-extrabold text-slate-900 uppercase tracking-wider">
-                    PAYMENT METHOD
+                    DELIVERY METHOD
                   </label>
 
                   <div className="p-4 rounded-2xl bg-red-50/60 border-2 border-[#E60000] flex items-center justify-between">
@@ -421,8 +421,8 @@ function CheckoutContent() {
                         ✓
                       </div>
                       <div>
-                        <h4 className="text-xs font-black text-slate-900">Cash on Delivery (COD)</h4>
-                        <p className="text-[10px] text-slate-500 font-semibold">Pay cash to courier rider upon SIM delivery.</p>
+                        <h4 className="text-xs font-black text-slate-900">Express Delivery</h4>
+                        <p className="text-[10px] text-slate-500 font-semibold">Fast &amp; secure shipping directly to your doorstep.</p>
                       </div>
                     </div>
                     <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full uppercase">
@@ -443,7 +443,7 @@ function CheckoutContent() {
                       <span>Processing Order...</span>
                     </>
                   ) : (
-                    <span>CONFIRM &amp; PLACE COD ORDER</span>
+                    <span>CONFIRM &amp; PLACE ORDER</span>
                   )}
                 </button>
               </form>

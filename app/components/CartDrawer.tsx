@@ -161,7 +161,7 @@ export default function CartDrawer({
                 {/* Shipping & Guarantee Notice */}
                 <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 flex items-center justify-between text-xs font-bold text-emerald-800">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-emerald-600" /> Cash on Delivery (Pakistan)
+                    <Truck className="w-4 h-4 text-emerald-600" /> Express Shipping (Pakistan)
                   </span>
                   <span className="text-emerald-700 font-extrabold uppercase text-[10px] bg-emerald-100 px-2 py-0.5 rounded-full">
                     FREE
@@ -189,7 +189,7 @@ export default function CartDrawer({
                   onClick={() => onCheckout("Cart", subtotal)}
                   className="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl transition-all shadow-lg shadow-red-600/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>PROCEED TO CHECKOUT VIA COD</span>
+                  <span>PROCEED TO CHECKOUT</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

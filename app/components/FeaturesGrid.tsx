@@ -22,7 +22,7 @@ const features = [
   {
     icon: Lock,
     title: "Secure Delivery",
-    desc: "Tamper-proof packaging with live tracking. Cash on delivery with no hidden fees.",
+    desc: "Tamper-proof packaging with live tracking. Fast delivery with no hidden fees.",
   },
 ];
 
