@@ -447,7 +447,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const calcNetProfit = Math.round(totalRevenue * 0.52);
   const calcCOGS = Math.round(totalRevenue * 0.48);
-  const calcAOV = orders.length > 0 ? Math.round(totalRevenue / orders.length) : 3500;
+  const calcAOV = orders.length > 0 ? Math.round(totalRevenue / orders.length) : 3700;
 
   const liveAnalytics = useMemo(() => {
     const cityMap: Record<string, number> = {};
@@ -557,7 +557,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const waGeneratedMessage = useMemo(() => {
     const name = waCustomerName || waSelectedOrder?.customerName || "Customer";
     const orderId = waSelectedOrder?.id || "UK-849201";
-    const amount = waSelectedOrder?.totalAmount ? `Rs. ${waSelectedOrder.totalAmount.toLocaleString()}` : "Rs. 3,500";
+    const amount = waSelectedOrder?.totalAmount ? `Rs. ${waSelectedOrder.totalAmount.toLocaleString()}` : "Rs. 3,700";
     const city = waSelectedOrder?.city || "Pakistan";
     const address = waSelectedOrder?.address || "your delivery address";
     const pkgName = waSelectedOrder?.items?.[0]?.name || "Vodafone UK SIM Card";

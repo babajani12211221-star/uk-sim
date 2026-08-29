@@ -24,7 +24,7 @@ export default function ProductFormModal({
   const [productForm, setProductForm] = useState({
     name: "",
     category: "Vodafone UK",
-    price: 3500,
+    price: 3700,
     originalPrice: 6000,
     rating: 5.0,
     reviewsCount: 100,
@@ -42,7 +42,7 @@ export default function ProductFormModal({
       setProductForm({
         name: initialData.name || "",
         category: initialData.category || "Vodafone UK",
-        price: initialData.price || 3500,
+        price: initialData.price || 3700,
         originalPrice: initialData.originalPrice || 6000,
         rating: initialData.rating || 5.0,
         reviewsCount: initialData.reviewsCount || 100,
@@ -54,7 +54,7 @@ export default function ProductFormModal({
       setProductForm({
         name: "",
         category: "Vodafone UK",
-        price: 3500,
+        price: 3700,
         originalPrice: 6000,
         rating: 5.0,
         reviewsCount: 100,
@@ -192,7 +192,7 @@ export default function ProductFormModal({
                 }
                 onChange={(e) => {
                   const pct = Number(e.target.value);
-                  const price = productForm.price || 3500;
+                  const price = productForm.price || 3700;
                   const factor = 1 - pct / 100;
                   const newOriginal = pct > 0 && factor > 0 ? Math.round(price / factor) : price;
                   setProductForm((prev) => ({

@@ -163,7 +163,7 @@ Many Pakistani creators attempt to use free virtual app numbers or VPN proxies t
 
 At **Vodafone SIM Hub Pakistan**, we supply pre-activated, factory-sealed Vodafone UK physical SIM cards shipped directly to your city with **Free Cash on Delivery (COD)**.
 
-- **One-Time Cost:** Rs. 3,500 (No monthly bills)
+- **One-Time Cost:** Rs. 3,700 (No monthly bills)
 - **Delivery Time:** 24 to 48 Hours via courier across Karachi, Lahore, Islamabad, Rawalpindi, Multan, Peshawar, and all Pakistan cities.
 
 ---

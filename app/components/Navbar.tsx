@@ -39,7 +39,7 @@ const searchableProducts = [
   {
     id: "vodafone-uk-official",
     name: "Official Vodafone UK Pay-As-You-Go SIM Card",
-    price: 3500,
+    price: 3700,
     image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
     carrier: "Vodafone UK",
   },

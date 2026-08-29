@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       landmark: body.landmark || "",
       notes: body.notes || "",
       items: body.items,
-      totalAmount: body.totalAmount || 3500,
+      totalAmount: body.totalAmount || 3700,
       paymentMethod: "Cash on Delivery",
       status: "Pending",
       createdAt: new Date().toISOString(),

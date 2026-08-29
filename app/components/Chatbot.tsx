@@ -24,7 +24,7 @@ interface Message {
 const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: string[] }[] = [
   {
     keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne"],
-    answer: "Here are our latest SIM prices with FREE Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,500\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
+    answer: "Here are our latest SIM prices with FREE Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
     quickReplies: ["Order SIM Now", "TikTok RPM SIM", "Talk on WhatsApp"],
   },
   {

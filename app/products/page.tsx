@@ -45,7 +45,7 @@ const productsList: ProductItem[] = [
     id: "vodafone-uk-official",
     name: "Official Vodafone UK Pay-As-You-Go SIM Card",
     category: "Vodafone UK",
-    price: 3500,
+    price: 3700,
     originalPrice: 6000,
     rating: 5.0,
     reviewsCount: 312,

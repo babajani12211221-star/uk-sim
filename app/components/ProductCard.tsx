@@ -136,7 +136,7 @@ export default function ProductCard({
   const [quantity, setQuantity] = useState(1);
 
   const productTitle = product.title || product.name || "Official SIM Card";
-  const unitSalePrice = product.salePrice ?? product.price ?? 3500;
+  const unitSalePrice = product.salePrice ?? product.price ?? 3700;
   const unitOriginalPrice = product.originalPrice || unitSalePrice * 1.5;
   const rating = product.rating || 5.0;
   const reviewsCount = product.reviewsCount || 100;

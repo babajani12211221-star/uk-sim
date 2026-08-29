@@ -67,7 +67,7 @@ export default function BlogPostDetailClient({
 }: BlogPostDetailClientProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
-  const [selectedPrice, setSelectedPrice] = useState(3500);
+  const [selectedPrice, setSelectedPrice] = useState(3700);
 
   const [likesCount, setLikesCount] = useState<number>(() => getInitialLikes(post?.id));
   const [isLiked, setIsLiked] = useState<boolean>(false);
@@ -250,7 +250,7 @@ export default function BlogPostDetailClient({
                     <span>All Articles</span>
                   </Link>
                   <button
-                    onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3500)}
+                    onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition-all text-left cursor-pointer"
                   >
                     <Smartphone className="w-4 h-4 text-slate-500" />
@@ -298,7 +298,7 @@ export default function BlogPostDetailClient({
                   Vodafone UK &amp; T-Mobile USA SIMs
                 </h4>
                 <button
-                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3500)}
+                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
                   className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-[11px] font-black py-2 rounded-xl transition-all cursor-pointer shadow-2xs mt-2 uppercase tracking-wider"
                 >
                   Order SIM Now
@@ -524,7 +524,7 @@ export default function BlogPostDetailClient({
                     Vodafone UK Pay-As-You-Go SIM
                   </h3>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-[#E60000]">Rs. 3,500</span>
+                    <span className="text-2xl font-black text-[#E60000]">Rs. 3,700</span>
                     <span className="text-xs text-slate-400 line-through">Rs. 5,000</span>
                   </div>
                 </div>
@@ -545,7 +545,7 @@ export default function BlogPostDetailClient({
                 </ul>
 
                 <button
-                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3500)}
+                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
                   className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                 >
                   <ShoppingCart className="w-4 h-4" />

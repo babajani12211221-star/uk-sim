@@ -36,7 +36,7 @@ const getValidImageUrl = (src?: string) => {
 export default function BlogListingClient({ initialPosts }: BlogListingClientProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
-  const [selectedPrice, setSelectedPrice] = useState(3500);
+  const [selectedPrice, setSelectedPrice] = useState(3700);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");

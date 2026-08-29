@@ -134,7 +134,7 @@ const jsonLd = {
         "@type": "Offer",
         "url": `${siteUrl}/products/vodafone-uk-official`,
         "priceCurrency": "PKR",
-        "price": "3500",
+        "price": "3700",
         "priceValidUntil": "2027-12-31",
         "validFrom": "2024-01-01",
         "itemCondition": "https://schema.org/NewCondition",

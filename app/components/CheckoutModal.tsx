@@ -32,7 +32,7 @@ export default function CheckoutModal({
   isOpen,
   onClose,
   selectedPackage = "Official Vodafone UK Pay-As-You-Go SIM Card",
-  selectedPrice = 3500,
+  selectedPrice = 3700,
   selectedImage,
   selectedCarrier,
 }: CheckoutModalProps) {

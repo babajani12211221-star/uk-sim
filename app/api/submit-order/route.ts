@@ -189,7 +189,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
           id: item.id || `item-${Date.now()}-${idx}`,
           name: item.name || "Official SIM Card Package",
           qty: Number(item.qty) || 1,
-          price: Number(item.price) || 3500,
+          price: Number(item.price) || 3700,
           image: pkgImage,
           carrier: pkgCarrier,
         };
@@ -201,14 +201,14 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
           id: `item-${Date.now()}`,
           name: body.selectedPackage || "Official SIM Card Package",
           qty: 1,
-          price: Number(body.selectedPrice) || 3500,
+          price: Number(body.selectedPrice) || 3700,
           image: pkgImage,
           carrier: pkgCarrier,
         },
       ];
     }
 
-    const totalAmount = parsedItems.reduce((acc, curr) => acc + curr.qty * curr.price, 0) || Number(body.selectedPrice) || 3500;
+    const totalAmount = parsedItems.reduce((acc, curr) => acc + curr.qty * curr.price, 0) || Number(body.selectedPrice) || 3700;
 
     // Save to in-memory orders store for instant zero-latency admin panel sync
     const newOrderRecord = {

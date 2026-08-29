@@ -10,7 +10,7 @@ const vodafoneProduct: Product = {
   id: "vodafone-uk-official",
   title: "Official Vodafone UK Pay-As-You-Go SIM",
   carrier: "Vodafone UK",
-  salePrice: 3500,
+  salePrice: 3700,
   originalPrice: 6000,
   rating: 5.0,
   reviewsCount: 1248,

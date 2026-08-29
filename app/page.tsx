@@ -24,7 +24,7 @@ const homeProducts: Product[] = [
     id: "vodafone-uk-official",
     title: "Official Vodafone UK Pay-As-You-Go SIM",
     carrier: "Vodafone UK",
-    salePrice: 3500,
+    salePrice: 3700,
     originalPrice: 6000,
     rating: 5.0,
     reviewsCount: 1248,
@@ -113,7 +113,7 @@ const productSchemaVodafone = {
   offers: {
     "@type": "Offer",
     url: "https://uksims.pk/products/vodafone-uk-official",
-    price: "3500",
+    price: "3700",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
     validFrom: "2024-01-01",
