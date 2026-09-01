@@ -57,7 +57,7 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
         <tr>
           <td>
             <div style="color:#E60000;font-weight:700;font-size:13px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;">
-              Vodafone SIM Hub
+              UK SIMs Pakistan
             </div>
             <h1 style="margin:0;font-size:22px;font-weight:700;color:#0f172a;">
               New Order Received
@@ -127,7 +127,7 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
     </div>
 
     <div style="padding:22px 40px;background:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;">
-      Vodafone Pakistan SIM Hub • Official Automated Dispatch System
+      UK SIMs Pakistan • Automated Dispatch System
     </div>
   </div>
 </body>
@@ -170,7 +170,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
       const html = buildOrderEmailHtml(orderData);
 
       await transporter.sendMail({
-        from: `Vodafone SIM Hub <${gmailUser}>`,
+        from: `UK SIMs Pakistan <${gmailUser}>`,
         to: recipientList.join(", "),
         subject: emailSubject,
         html,
@@ -194,7 +194,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
         const html = buildOrderEmailHtml(orderData);
 
         await fallbackTransporter.sendMail({
-          from: `Vodafone SIM Hub <${gmailUser}>`,
+          from: `UK SIMs Pakistan <${gmailUser}>`,
           to: recipientList.join(", "),
           subject: emailSubject,
           html,
@@ -210,7 +210,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
   // 2. Try Resend API if RESEND_API_KEY is configured
   if (resendApiKey) {
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone SIM Hub <orders@resend.dev>";
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "UK SIMs Pakistan <orders@resend.dev>";
       const resend = new Resend(resendApiKey);
       const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
       const html = buildOrderEmailHtml(orderData);

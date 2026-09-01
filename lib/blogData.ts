@@ -83,7 +83,7 @@ Vodafone UK policy requires every Pay-As-You-Go mobile line to perform at least 
 
 ## 5. Where to Buy Official Vodafone UK SIM in Pakistan?
 
-At **Vodafone SIM Hub Pakistan (uksims.pk)**, we import genuine, original, factory-sealed Vodafone UK physical SIM cards directly from the United Kingdom. We offer nationwide **Cash on Delivery (COD)** delivery across Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, Faisalabad, Quetta, and all small towns across Pakistan.
+At **UK SIMs Pakistan (uksims.pk)**, an independent reseller, we import genuine, original, factory-sealed Vodafone UK physical SIM cards directly from the United Kingdom. We offer nationwide **Cash on Delivery (COD)** delivery across Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, Faisalabad, Quetta, and all small towns across Pakistan.
 
 ### What You Get With Your Order:
 - **Original Sealed Vodafone UK SIM Card** (3-in-1 universal cut: Standard, Micro, and Nano size).
@@ -161,7 +161,7 @@ Many Pakistani creators attempt to use free virtual app numbers or VPN proxies t
 
 ## 4. How to Order Your Official UK SIM Card in Pakistan
 
-At **Vodafone SIM Hub Pakistan**, we supply pre-activated, factory-sealed Vodafone UK physical SIM cards shipped directly to your city with **Free Cash on Delivery (COD)**.
+At **UK SIMs Pakistan**, an independent reseller, we supply pre-activated, factory-sealed Vodafone UK physical SIM cards shipped directly to your city with **Free Cash on Delivery (COD)**.
 
 - **One-Time Cost:** Rs. 3,700 (No monthly bills)
 - **Delivery Time:** 24 to 48 Hours via courier across Karachi, Lahore, Islamabad, Rawalpindi, Multan, Peshawar, and all Pakistan cities.

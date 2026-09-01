@@ -8,7 +8,7 @@ export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
 
 export const metadata: Metadata = {
-  title: "Official SIM Guides & OTP Verification Tutorials | Vodafone SIM Hub",
+  title: "Overseas SIM Guides & OTP Verification Tutorials | UK SIMs Pakistan",
   description:
     "Learn how to activate TikTok Live streaming in Pakistan, receive Wise / PayPal OTPs, and verify UK bank accounts using genuine Vodafone UK & T-Mobile USA SIM cards.",
   keywords: [
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/blog`,
   },
   openGraph: {
-    title: "Official SIM Guides & OTP Verification Tutorials in Pakistan",
+    title: "Overseas SIM Guides & OTP Verification Tutorials in Pakistan",
     description:
       "Step-by-step guides for enabling TikTok Live, UK bank OTPs, and US PayPal verification in Pakistan.",
     url: `${siteUrl}/blog`,
-    siteName: "Vodafone SIM Hub Pakistan",
+    siteName: "UK SIMs Pakistan",
     type: "website",
   },
 };

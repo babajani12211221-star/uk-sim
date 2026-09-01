@@ -130,7 +130,7 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Article Not Found | Vodafone SIM Hub Pakistan",
+      title: "Article Not Found | UK SIMs Pakistan",
       description: "The requested SIM guide article could not be found.",
     };
   }
@@ -141,10 +141,11 @@ export async function generateMetadata({
     : `${siteUrl}${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`;
 
   return {
-    title: `${post.title} | Vodafone SIM Hub Pakistan`,
+    title: `${post.title} | UK SIMs Pakistan`,
     description: post.excerpt,
     keywords: [
       post.category,
+      "UK SIM Pakistan",
       "Vodafone UK SIM",
       "T-Mobile USA SIM",
       "TikTok Live Pakistan",
@@ -157,7 +158,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: canonicalUrl,
-      siteName: "Vodafone SIM Hub Pakistan",
+      siteName: "UK SIMs Pakistan",
       type: "article",
       publishedTime: post.date,
       authors: [post.author],

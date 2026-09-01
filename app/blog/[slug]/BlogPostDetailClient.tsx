@@ -502,7 +502,7 @@ export default function BlogPostDetailClient({
                 <div className="space-y-1">
                   <h4 className="text-sm font-extrabold text-slate-900">{post.author || "Vodafone SIM Desk"}</h4>
                   <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                    Official Telecom &amp; Verification Specialist at Vodafone SIM Hub Pakistan. Guiding Pakistani freelancers, TikTok Live creators, and e-commerce sellers since 2026.
+                    Telecom &amp; Verification Specialist at UK SIMs Pakistan. Guiding Pakistani freelancers, TikTok Live creators, and e-commerce sellers since 2026.
                   </p>
                 </div>
               </div>

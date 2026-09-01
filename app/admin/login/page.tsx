@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             {mode === "login"
-              ? "Vodafone SIM Hub Admin"
+              ? "UK SIMs Pakistan Admin"
               : mode === "forgot"
               ? "Reset Admin Password"
               : "Enter OTP Verification"}

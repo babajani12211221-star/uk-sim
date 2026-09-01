@@ -18,7 +18,7 @@ import { useCart } from "./CartProvider";
 
 const topBarAnnouncements = [
   "WhatsApp & Call Support: +92 340 8219725",
-  "Official Vodafone UK & T-Mobile USA SIM Distributor in Pakistan",
+  "Genuine UK & USA Overseas SIM Card Reseller in Pakistan",
   "Fast Express Delivery All Over Pakistan",
   "TikTok Live & Monetization Guaranteed Unblock",
   "Instant OTP SMS Verification for Wise, PayPal, Monzo & Banks",
@@ -167,13 +167,13 @@ export default function Navbar({
                     className={`text-lg font-black leading-tight tracking-tight transition-colors ${isTransparentTheme ? "text-white" : "text-slate-900"
                       }`}
                   >
-                    Vodafone
+                    UK SIMs
                   </span>
                   <span
                     className={`text-[10px] font-bold leading-none -mt-0.5 transition-colors ${isTransparentTheme ? "text-white/80" : "text-slate-500"
                       }`}
                   >
-                    Pakistan SIM Hub
+                    Pakistan Store
                   </span>
                 </div>
               </Link>

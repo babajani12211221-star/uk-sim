@@ -121,7 +121,7 @@ const productSchemaVodafone = {
     availability: "https://schema.org/InStock",
     seller: {
       "@type": "Organization",
-      name: "Vodafone SIM Hub Pakistan",
+      name: "UK SIMs Pakistan",
     },
     hasMerchantReturnPolicy: merchantReturnPolicy,
     shippingDetails: shippingDetails,
@@ -171,7 +171,7 @@ const productSchemaTMobile = {
     availability: "https://schema.org/InStock",
     seller: {
       "@type": "Organization",
-      name: "Vodafone SIM Hub Pakistan",
+      name: "UK SIMs Pakistan",
     },
     hasMerchantReturnPolicy: merchantReturnPolicy,
     shippingDetails: shippingDetails,

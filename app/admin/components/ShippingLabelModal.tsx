@@ -87,7 +87,7 @@ export default function ShippingLabelModal({
         <div id="printable-shipping-label" className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 bg-white text-slate-900 font-sans space-y-5">
           <div className="flex items-center justify-between border-b-2 border-slate-900 pb-4">
             <div>
-              <span className="text-xs font-black uppercase tracking-widest text-[#E60000] block">VODAFONE PAKISTAN SIM HUB</span>
+              <span className="text-xs font-black uppercase tracking-widest text-[#E60000] block">UK SIMS PAKISTAN DESK</span>
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">EXPRESS COURIER DISPATCH SLIP</span>
             </div>
             <div className="text-right">

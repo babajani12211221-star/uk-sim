@@ -8,7 +8,7 @@ interface SettingsViewProps {
 }
 
 export default function SettingsView({ isDarkMode }: SettingsViewProps) {
-  const [storeName, setStoreName] = useState("Vodafone SIM Hub Pakistan");
+  const [storeName, setStoreName] = useState("UK SIMs Pakistan");
   const [currency, setCurrency] = useState("PKR");
   const [enableVoice, setEnableVoice] = useState(true);
   const [saved, setSaved] = useState(false);

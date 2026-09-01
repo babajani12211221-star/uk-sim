@@ -63,7 +63,7 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome-1",
     sender: "bot",
-    text: "Assalam-o-Alaikum! 👋 Welcome to Vodafone SIM Hub Pakistan. I am your 24/7 Vodafone Virtual Assistant.",
+    text: "Assalam-o-Alaikum! 👋 Welcome to UK SIMs Pakistan. I am your 24/7 Virtual Assistant for UK & USA SIM cards.",
     timestamp: "Just now",
   },
   {

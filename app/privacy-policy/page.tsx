@@ -6,9 +6,9 @@ import LegalLayout, { P, UL, LI } from "../components/LegalLayout";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Vodafone SIM Hub Pakistan",
+  title: "Privacy Policy | UK SIMs Pakistan",
   description:
-    "Read the Privacy Policy of Vodafone SIM Hub Pakistan. Learn how we collect, use, store, and protect your personal information when you order UK & USA SIM cards online.",
+    "Read the Privacy Policy of UK SIMs Pakistan (Independent Reseller). Learn how we collect, use, store, and protect your personal information when you order UK & USA SIM cards online.",
   robots: { index: true, follow: true },
 };
 
@@ -334,8 +334,8 @@ export default function PrivacyPolicyPage() {
         introduction={
           <>
             <P>
-              This Privacy Policy explains how <strong className="text-slate-900">Vodafone SIM
-              Hub Pakistan</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, stores, and protects
+              This Privacy Policy explains how <strong className="text-slate-900">UK SIMs
+              Pakistan</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, stores, and protects
               your personal information when you visit our website, place an order, or interact
               with our services.
             </P>

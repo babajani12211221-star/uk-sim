@@ -6,9 +6,9 @@ import LegalLayout, { P, UL, LI } from "../components/LegalLayout";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Vodafone SIM Hub Pakistan",
+  title: "Terms of Service | UK SIMs Pakistan",
   description:
-    "Read the Terms of Service of Vodafone SIM Hub Pakistan. Understand the terms governing orders, payments (COD), shipping, returns, and use of our UK & USA SIM card services.",
+    "Read the Terms of Service of UK SIMs Pakistan (Independent Reseller). Understand the terms governing orders, payments (COD), shipping, returns, and use of our UK & USA SIM card services.",
   robots: { index: true, follow: true },
 };
 
@@ -19,7 +19,7 @@ const sections = [
     body: (
       <>
         <P>
-          Welcome to Vodafone SIM Hub Pakistan. These Terms of Service (&quot;Terms&quot;) govern your
+          Welcome to UK SIMs Pakistan. These Terms of Service (&quot;Terms&quot;) govern your
           access to and use of our website, products, and services. By placing an order, browsing
           our website, or contacting us, you acknowledge that you have read, understood, and agree
           to be bound by these Terms.
@@ -242,7 +242,7 @@ const sections = [
       <>
         <P>
           All content on our website — including text, graphics, logos, images, and design — is
-          owned by or licensed to Vodafone SIM Hub Pakistan and is protected by applicable
+          owned by or licensed to UK SIMs Pakistan and is protected by applicable
           intellectual property laws. You may not reproduce, distribute, or use our content
           without our prior written permission.
         </P>
@@ -280,7 +280,7 @@ const sections = [
     body: (
       <>
         <P>
-          To the maximum extent permitted by law, Vodafone SIM Hub Pakistan shall not be liable
+          To the maximum extent permitted by law, UK SIMs Pakistan shall not be liable
           for any indirect, incidental, special, consequential, or punitive damages — including
           loss of profits, data, or opportunities — arising out of or related to your use of our
           products or services.
@@ -298,7 +298,7 @@ const sections = [
     body: (
       <>
         <P>
-          You agree to indemnify, defend, and hold harmless Vodafone SIM Hub Pakistan, its
+          You agree to indemnify, defend, and hold harmless UK SIMs Pakistan, its
           officers, employees, and partners from and against any claims, damages, liabilities,
           costs, or expenses (including legal fees) arising from your breach of these Terms or
           your unlawful or improper use of our products or services.
@@ -389,7 +389,7 @@ export default function TermsOfServicePage() {
           <>
             <P>
               These Terms of Service constitute a legally binding agreement between you and{" "}
-              <strong className="text-slate-900">Vodafone SIM Hub Pakistan</strong> (&quot;we&quot;, &quot;us&quot;,
+              <strong className="text-slate-900">UK SIMs Pakistan</strong> (&quot;we&quot;, &quot;us&quot;,
               or &quot;our&quot;) regarding your use of our website, products, and services.
             </P>
             <P>

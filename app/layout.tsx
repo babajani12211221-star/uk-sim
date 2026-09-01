@@ -24,16 +24,16 @@ const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Buy Vodafone UK & T-Mobile USA SIM Card in Pakistan | Cash on Delivery",
-    template: "%s | Vodafone SIM Hub Pakistan",
+    default: "Buy UK & USA SIM Cards in Pakistan | Cash on Delivery | UK SIMs Pakistan",
+    template: "%s | UK SIMs Pakistan",
   },
   description:
-    "Official Vodafone UK, T-Mobile USA & European physical SIM cards in Pakistan. Instant SMS OTP verification for Wise, PayPal, Monzo & Bank Apps. Free Cash on Delivery (COD) nationwide.",
+    "Genuine Vodafone UK, T-Mobile USA & European physical SIM cards in Pakistan provided by UK SIMs Pakistan (Independent Reseller). Instant SMS OTP verification for Wise, PayPal, Monzo & Bank Apps. Free Cash on Delivery (COD) nationwide.",
   keywords: [
-    "Vodafone UK SIM Pakistan",
-    "T-Mobile USA SIM Pakistan",
     "UK SIM card Pakistan",
     "USA SIM card Pakistan",
+    "Vodafone UK SIM Pakistan",
+    "T-Mobile USA SIM Pakistan",
     "TikTok Live SIM",
     "PayPal verification SIM",
     "UK banking OTP SIM",
@@ -43,11 +43,11 @@ export const metadata: Metadata = {
     "international SIM card Pakistan",
   ],
   openGraph: {
-    title: "Buy Official Vodafone UK & T-Mobile USA SIM Cards in Pakistan",
+    title: "Buy Genuine UK & USA SIM Cards in Pakistan | UK SIMs Pakistan",
     description:
-      "Genuine UK & USA physical SIM cards with Free Cash on Delivery across Pakistan. Instant SMS OTP for Wise, PayPal, Monzo & Banking Apps.",
+      "Genuine UK & USA physical SIM cards with Free Cash on Delivery across Pakistan. Independent reseller offering instant SMS OTP for Wise, PayPal, Monzo & Banking Apps.",
     url: siteUrl,
-    siteName: "Vodafone SIM Hub Pakistan",
+    siteName: "UK SIMs Pakistan",
     type: "website",
     locale: "en_PK",
     images: [
@@ -56,15 +56,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Vodafone UK & T-Mobile USA SIM Cards in Pakistan",
+        alt: "UK & USA SIM Cards in Pakistan - UK SIMs Pakistan",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buy Vodafone UK & T-Mobile USA SIM in Pakistan",
+    title: "Buy UK & USA SIM Cards in Pakistan | UK SIMs Pakistan",
     description:
-      "Official UK & USA SIM cards with Free Cash on Delivery across Pakistan. Instant OTP verification for international banking.",
+      "Genuine UK & USA SIM cards with Free Cash on Delivery across Pakistan. Instant OTP verification for international banking.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -99,7 +99,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      "name": "Vodafone SIM Hub Pakistan",
+      "name": "UK SIMs Pakistan",
       "url": siteUrl,
       "logo": `${siteUrl}/icon.svg`,
       "contactPoint": {
@@ -114,7 +114,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       "url": siteUrl,
-      "name": "Vodafone SIM Hub Pakistan",
+      "name": "UK SIMs Pakistan",
       "publisher": {
         "@id": `${siteUrl}/#organization`
       }
@@ -122,9 +122,9 @@ const jsonLd = {
     {
       "@type": "Product",
       "@id": `${siteUrl}/#product-vodafone`,
-      "name": "Official Vodafone UK Pay-As-You-Go Physical SIM Card",
+      "name": "Genuine Vodafone UK Pay-As-You-Go Physical SIM Card",
       "image": `${siteUrl}/og-image.jpg`,
-      "description": "Pre-activated official Vodafone UK physical SIM card in Pakistan. Free Cash on Delivery (COD). Instant SMS OTP verification for Wise, PayPal, Monzo & TikTok Live.",
+      "description": "Pre-activated genuine Vodafone UK physical SIM card sold by UK SIMs Pakistan (Independent Reseller). Free Cash on Delivery (COD). Instant SMS OTP verification for Wise, PayPal, Monzo & TikTok Live.",
       "sku": "vodafone-uk-official",
       "brand": {
         "@type": "Brand",
@@ -141,7 +141,7 @@ const jsonLd = {
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
-          "name": "Vodafone SIM Hub Pakistan"
+          "name": "UK SIMs Pakistan"
         },
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",

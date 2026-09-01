@@ -204,7 +204,7 @@ export default function ProductDetailPage({
       availability: "https://schema.org/InStock",
       seller: {
         "@type": "Organization",
-        name: "Vodafone SIM Hub Pakistan",
+        name: "UK SIMs Pakistan",
       },
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",

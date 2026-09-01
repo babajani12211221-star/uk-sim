@@ -10,11 +10,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 pb-12">
           {/* Column 1: Brand Info */}
           <div>
-            <h3 className="text-xl font-bold text-[#E60000] mb-4">
-              Vodafone UK
+            <h3 className="text-xl font-bold text-red-500 mb-4">
+              UK SIMs Pakistan
             </h3>
             <p className="text-white/60 text-sm max-w-xs mb-6 leading-relaxed">
-              The leading provider of original UK SIM cards in Pakistan. Helping
+              Independent third-party reseller of original UK &amp; USA SIM cards in Pakistan. Helping
               content creators and entrepreneurs stay connected globally.
             </p>
             {/* Social Buttons */}
@@ -116,16 +116,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* GIANT CENTER RED VODAFONE WATERMARK TEXT */}
+        {/* GIANT CENTER WATERMARK TEXT */}
         <div className="py-8 my-4 text-center overflow-hidden select-none">
-          <h2 className="text-6xl sm:text-8xl md:text-[140px] lg:text-[160px] font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#E60000] via-[#CC0000]/80 to-[#880000]/40 opacity-90 leading-none drop-shadow-2xl">
-            VODAFONE
+          <h2 className="text-6xl sm:text-8xl md:text-[130px] lg:text-[150px] font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#E60000] via-[#CC0000]/80 to-[#880000]/40 opacity-90 leading-none drop-shadow-2xl">
+            UK SIMS PK
           </h2>
+        </div>
+
+        {/* Reseller Legal Disclaimer Banner */}
+        <div className="my-6 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-400 leading-relaxed text-center max-w-4xl mx-auto">
+          <span className="font-semibold text-slate-300">Legal Disclaimer:</span> uksims.pk is an independent third-party reseller of overseas physical SIM cards in Pakistan. We are not officially affiliated with, endorsed by, sponsored by, or an official representative of Vodafone Group Plc, T-Mobile US, or any telecom network operator. All product names, logos, and trademarks belong to their respective owners.
         </div>
 
         {/* Bottom Copyright Bar */}
         <div className="border-t border-white/10 pt-6 flex items-center justify-center text-xs text-white/40">
-          <p>© 2026 Vodafone UK Pakistan. All rights reserved.</p>
+          <p>© 2026 UK SIMs Pakistan. All rights reserved.</p>
         </div>
       </div>
     </footer>
