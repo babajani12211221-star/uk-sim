@@ -163,10 +163,8 @@ export default function AdminHeader({
               }`}
             >
               <Bell className="w-4.5 h-4.5" />
-              {unreadNotifCount > 0 ? (
+              {unreadNotifCount > 0 && (
                 <span className="w-2.5 h-2.5 rounded-full bg-red-600 absolute -top-0.5 -right-0.5 border border-white dark:border-slate-800 animate-pulse" />
-              ) : (
-                <span className="w-2.5 h-2.5 rounded-full bg-red-600 absolute -top-0.5 -right-0.5 border border-white dark:border-slate-800" />
               )}
             </button>
 
