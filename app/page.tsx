@@ -12,6 +12,7 @@ import PhotoReviews from "./components/PhotoReviews";
 import FAQAccordion from "./components/FAQAccordion";
 import CheckoutModal from "./components/CheckoutModal";
 import { useCart } from "./components/CartProvider";
+import { useProducts } from "./components/ProductsProvider";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import SalesToast from "./components/SalesToast";
@@ -254,8 +255,22 @@ export default function Home() {
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(0);
 
-  // Global Cart State
+  // Global Cart & Live Products State
   const { addToCart } = useCart();
+  const { products: liveProducts } = useProducts();
+
+  // Merge live price updates from DB store into homepage product templates
+  const dynamicHomeProducts = homeProducts.map((p) => {
+    const matched = liveProducts.find((lp) => lp.id === p.id);
+    if (!matched) return p;
+    return {
+      ...p,
+      salePrice: matched.price,
+      originalPrice: matched.originalPrice || matched.price * 1.5,
+      rating: matched.rating || p.rating,
+      reviewsCount: matched.reviewsCount || p.reviewsCount,
+    };
+  });
 
   const openCheckout = (pkg?: string, price?: number) => {
     if (pkg) setSelectedPkg(pkg);
@@ -294,7 +309,7 @@ export default function Home() {
         <Marquee />
 
         {/* Dynamic Product Cards Rendering */}
-        {homeProducts.map((product, index) => (
+        {dynamicHomeProducts.map((product, index) => (
           <article key={product.id}>
             <ProductCard
               product={product}

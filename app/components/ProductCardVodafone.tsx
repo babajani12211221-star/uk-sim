@@ -5,6 +5,7 @@
  * This wrapper is kept for backward compatibility and redirects to the unified `<ProductCard />`.
  */
 import ProductCard, { Product } from "./ProductCard";
+import { useProducts } from "./ProductsProvider";
 
 const vodafoneProduct: Product = {
   id: "vodafone-uk-official",
@@ -42,9 +43,18 @@ export default function ProductCardVodafone({
     carrier: string;
   }) => void;
 }) {
+  const { getProductById } = useProducts();
+  const live = getProductById("vodafone-uk-official");
+
+  const productData: Product = {
+    ...vodafoneProduct,
+    salePrice: live ? live.price : vodafoneProduct.salePrice,
+    originalPrice: live?.originalPrice || vodafoneProduct.originalPrice,
+  };
+
   return (
     <ProductCard
-      product={vodafoneProduct}
+      product={productData}
       onOrderClick={onOrderClick}
       onAddToCart={onAddToCart}
     />

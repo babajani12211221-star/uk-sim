@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
 import CartProvider from "./components/CartProvider";
+import { ProductsProvider } from "./components/ProductsProvider";
 import AnalyticsTracker from "./components/AnalyticsTracker";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -226,7 +227,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AnalyticsTracker />
-        <CartProvider>{children}</CartProvider>
+        <ProductsProvider>
+          <CartProvider>{children}</CartProvider>
+        </ProductsProvider>
       </body>
     </html>
   );

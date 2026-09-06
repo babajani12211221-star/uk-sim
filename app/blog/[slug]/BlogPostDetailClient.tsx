@@ -6,6 +6,7 @@ import Footer from "../../components/Footer";
 import Chatbot from "../../components/Chatbot";
 import SalesToast from "../../components/SalesToast";
 import CheckoutModal from "../../components/CheckoutModal";
+import { useProducts } from "../../components/ProductsProvider";
 import Link from "next/link";
 import Image from "next/image";
 import { BlogPost } from "../../../lib/blogData";
@@ -65,9 +66,12 @@ export default function BlogPostDetailClient({
   post,
   relatedPosts,
 }: BlogPostDetailClientProps) {
+  const { getProductPrice } = useProducts();
+  const vodafonePrice = getProductPrice("vodafone-uk-official", 3700);
+
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
-  const [selectedPrice, setSelectedPrice] = useState(3700);
+  const [selectedPrice, setSelectedPrice] = useState(vodafonePrice);
 
   const [likesCount, setLikesCount] = useState<number>(() => getInitialLikes(post?.id));
   const [isLiked, setIsLiked] = useState<boolean>(false);
@@ -250,7 +254,7 @@ export default function BlogPostDetailClient({
                     <span>All Articles</span>
                   </Link>
                   <button
-                    onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
+                    onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition-all text-left cursor-pointer"
                   >
                     <Smartphone className="w-4 h-4 text-slate-500" />
@@ -298,7 +302,7 @@ export default function BlogPostDetailClient({
                   Vodafone UK &amp; T-Mobile USA SIMs
                 </h4>
                 <button
-                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
+                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
                   className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-[11px] font-black py-2 rounded-xl transition-all cursor-pointer shadow-2xs mt-2 uppercase tracking-wider"
                 >
                   Order SIM Now
@@ -545,7 +549,7 @@ export default function BlogPostDetailClient({
                 </ul>
 
                 <button
-                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", 3700)}
+                  onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
                   className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                 >
                   <ShoppingCart className="w-4 h-4" />

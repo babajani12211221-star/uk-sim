@@ -5,6 +5,7 @@
  * This wrapper is kept for backward compatibility and redirects to the unified `<ProductCard />`.
  */
 import ProductCard, { Product } from "./ProductCard";
+import { useProducts } from "./ProductsProvider";
 
 const tmobileProduct: Product = {
   id: "tmobile-usa-official",
@@ -42,9 +43,18 @@ export default function ProductCardTMobile({
     carrier: string;
   }) => void;
 }) {
+  const { getProductById } = useProducts();
+  const live = getProductById("tmobile-usa-official");
+
+  const productData: Product = {
+    ...tmobileProduct,
+    salePrice: live ? live.price : tmobileProduct.salePrice,
+    originalPrice: live?.originalPrice || tmobileProduct.originalPrice,
+  };
+
   return (
     <ProductCard
-      product={tmobileProduct}
+      product={productData}
       onOrderClick={onOrderClick}
       onAddToCart={onAddToCart}
       layoutReverse

@@ -1,0 +1,140 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+
+export interface ProductItem {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  originalPrice: number;
+  rating: number;
+  reviewsCount: number;
+  image: string;
+  description: string;
+  isBestSeller?: boolean;
+}
+
+export const INITIAL_PRODUCTS: ProductItem[] = [
+  {
+    id: "vodafone-uk-official",
+    name: "Official Vodafone UK Pay-As-You-Go SIM Card",
+    category: "Vodafone UK",
+    price: 3700,
+    originalPrice: 6000,
+    rating: 5.0,
+    reviewsCount: 312,
+    image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
+    description:
+      "Factory sealed physical Vodafone UK SIM. Zero monthly contract. Guaranteed UK OTPs, Wise, Monzo, and PayPal UK accounts.",
+    isBestSeller: true,
+  },
+  {
+    id: "tmobile-usa-official",
+    name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
+    category: "T-Mobile USA",
+    price: 10500,
+    originalPrice: 16000,
+    rating: 4.9,
+    reviewsCount: 189,
+    image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
+    description:
+      "Genuine T-Mobile USA SIM with full US number (+1). Roaming in 210+ countries. Ideal for PayPal US & US TikTok Live.",
+    isBestSeller: true,
+  },
+  {
+    id: "usa-tiktok-rpm-sim",
+    name: "USA SIM Card for Only TikTok Audience Target & Increase RPM",
+    category: "T-Mobile USA",
+    price: 2000,
+    originalPrice: 4500,
+    rating: 4.9,
+    reviewsCount: 214,
+    image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
+    description:
+      "Dedicated USA SIM Card designed exclusively for Pakistani TikTokers to unlock USA-only audience targeting, maximize your RPM earnings, and go LIVE on TikTok with a genuine US number (+1).",
+    isBestSeller: true,
+  },
+];
+
+interface ProductsContextType {
+  products: ProductItem[];
+  loading: boolean;
+  refetchProducts: () => Promise<void>;
+  getProductById: (id: string) => ProductItem | undefined;
+  getProductPrice: (id: string, fallbackPrice?: number) => number;
+}
+
+const ProductsContext = createContext<ProductsContextType>({
+  products: INITIAL_PRODUCTS,
+  loading: false,
+  refetchProducts: async () => {},
+  getProductById: () => undefined,
+  getProductPrice: (_, fallback) => fallback || 3700,
+});
+
+export function ProductsProvider({ children }: { children: React.ReactNode }) {
+  const [products, setProducts] = useState<ProductItem[]>(INITIAL_PRODUCTS);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const fetchProducts = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("/api/products", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+          setProducts(data.products);
+        }
+      }
+    } catch (err) {
+      console.error("[ProductsProvider] Error fetching live products:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
+
+  const getProductById = useCallback(
+    (id: string) => {
+      const normalized = id.toLowerCase().trim();
+      return products.find(
+        (p) =>
+          p.id.toLowerCase() === normalized ||
+          p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === normalized ||
+          (normalized.length > 3 && p.id.toLowerCase().includes(normalized)) ||
+          (normalized.length > 3 && normalized.includes(p.id.toLowerCase()))
+      );
+    },
+    [products]
+  );
+
+  const getProductPrice = useCallback(
+    (id: string, fallbackPrice = 3700) => {
+      const prod = getProductById(id);
+      return prod ? prod.price : fallbackPrice;
+    },
+    [getProductById]
+  );
+
+  return (
+    <ProductsContext.Provider
+      value={{
+        products,
+        loading,
+        refetchProducts: fetchProducts,
+        getProductById,
+        getProductPrice,
+      }}
+    >
+      {children}
+    </ProductsContext.Provider>
+  );
+}
+
+export function useProducts() {
+  return useContext(ProductsContext);
+}

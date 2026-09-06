@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import Chatbot from "../components/Chatbot";
 import SalesToast from "../components/SalesToast";
 import CheckoutModal from "../components/CheckoutModal";
+import { useProducts } from "../components/ProductsProvider";
 import Link from "next/link";
 import Image from "next/image";
 import { BlogPost } from "../../lib/blogData";
@@ -34,9 +35,12 @@ const getValidImageUrl = (src?: string) => {
 };
 
 export default function BlogListingClient({ initialPosts }: BlogListingClientProps) {
+  const { getProductPrice } = useProducts();
+  const vodafonePrice = getProductPrice("vodafone-uk-official", 3700);
+
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("Vodafone UK 1 SIM Card");
-  const [selectedPrice, setSelectedPrice] = useState(3700);
+  const [selectedPrice, setSelectedPrice] = useState(vodafonePrice);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("All");

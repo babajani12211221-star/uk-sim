@@ -15,6 +15,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
+import { useProducts } from "./ProductsProvider";
 
 const topBarAnnouncements = [
   "WhatsApp & Call Support: +92 340 8219725",
@@ -82,8 +83,19 @@ export default function Navbar({
 
   // Global Cart & Wishlist State (shared across the whole site)
   const { cartCount, wishlistItems, openCart, openWishlist } = useCart();
+  const { products: liveProducts } = useProducts();
 
-  const searchResults = searchableProducts.filter(
+  const dynamicSearchProducts = searchableProducts.map((p) => {
+    const matched = liveProducts.find((lp) => lp.id === p.id);
+    if (!matched) return p;
+    return {
+      ...p,
+      name: matched.name || p.name,
+      price: matched.price,
+    };
+  });
+
+  const searchResults = dynamicSearchProducts.filter(
     (p) =>
       searchQuery.trim() !== "" &&
       (p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

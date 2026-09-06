@@ -83,7 +83,7 @@ function ProductsContent() {
   const [products, setProducts] = useState<ProductItem[]>(productsList);
 
   useEffect(() => {
-    fetch("/api/products")
+    fetch("/api/products", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.products) {
