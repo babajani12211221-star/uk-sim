@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   Search,
   Moon,
@@ -102,6 +103,11 @@ export default function AdminHeader({
   setSearchQuery,
   onLogout,
 }: AdminHeaderProps) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const displayEmail = loginEmail || "admin@vodafone.pk";
   const displayName = profileName || "Vodafone Admin";
   const userInitial = displayName.charAt(0).toUpperCase() || "V";
@@ -163,7 +169,7 @@ export default function AdminHeader({
               }`}
             >
               <Bell className="w-4.5 h-4.5" />
-              {unreadNotifCount > 0 && (
+              {mounted && unreadNotifCount > 0 && (
                 <span className="w-2.5 h-2.5 rounded-full bg-red-600 absolute -top-0.5 -right-0.5 border border-white dark:border-slate-800 animate-pulse" />
               )}
             </button>
