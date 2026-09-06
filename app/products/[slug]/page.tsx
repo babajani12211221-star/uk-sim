@@ -365,8 +365,8 @@ export default function ProductDetailPage({
                         {discountPercent}% OFF
                       </span>
                     </div>
-                    <p className="text-xs text-emerald-600 font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Free Cash on Delivery across Pakistan
+                    <p className="text-xs text-slate-700 font-bold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Cash on Delivery across Pakistan
                     </p>
                   </div>
 

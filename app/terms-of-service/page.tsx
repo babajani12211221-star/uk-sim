@@ -114,7 +114,7 @@ const sections = [
           </LI>
           <LI>
             <strong className="text-slate-900">Promotions &amp; Coupons:</strong> discounts or
-            coupon codes (such as SIM500) may be offered from time to time. Coupons are
+            coupon codes may be offered from time to time. Coupons are
             single-use, non-transferable, and cannot be combined unless stated otherwise.
           </LI>
         </UL>

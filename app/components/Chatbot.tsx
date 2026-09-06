@@ -24,7 +24,7 @@ interface Message {
 const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: string[] }[] = [
   {
     keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne"],
-    answer: "Here are our latest SIM prices with FREE Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
+    answer: "Here are our latest SIM prices with Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
     quickReplies: ["Order SIM Now", "TikTok RPM SIM", "Talk on WhatsApp"],
   },
   {
@@ -34,7 +34,7 @@ const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: strin
   },
   {
     keywords: ["rpm", "cpm", "earnings", "usa audience", "tiktok rpm", "target", "audience"],
-    answer: "🇺🇸 USA SIM Card for TikTok Audience Target & Increase RPM\n\nPrice: Rs. 2,000 only!\n\n✅ Target USA-only audience on TikTok\n✅ Increase RPM & CPM earnings\n✅ Go LIVE with genuine US number (+1)\n✅ No VPN needed — just insert & start earning\n✅ FREE Cash on Delivery across Pakistan",
+    answer: "🇺🇸 USA SIM Card for TikTok Audience Target & Increase RPM\n\nPrice: Rs. 2,000 only!\n\n✅ Target USA-only audience on TikTok\n✅ Increase RPM & CPM earnings\n✅ Go LIVE with genuine US number (+1)\n✅ No VPN needed — just insert & start earning\n✅ Cash on Delivery across Pakistan",
     quickReplies: ["Order SIM Now", "SIM Packages", "Talk on WhatsApp"],
   },
   {
@@ -44,7 +44,7 @@ const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: strin
   },
   {
     keywords: ["delivery", "cod", "pakistan", "shipping", "days", "dino"],
-    answer: "We offer FREE Cash on Delivery (COD) all over Pakistan! Orders usually deliver in 2-3 working days in major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, etc.).",
+    answer: "We offer Cash on Delivery (COD) all over Pakistan! Orders usually deliver in 2-3 working days in major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, etc.).",
     quickReplies: ["Order SIM Now", "SIM Packages", "Talk on WhatsApp"],
   },
   {

@@ -72,6 +72,7 @@ function CheckoutContent() {
 
   const [paymentMethod, setPaymentMethod] = useState<"cod">("cod");
   const [couponCode, setCouponCode] = useState("");
+  const [couponError, setCouponError] = useState("");
   const [discountApplied, setDiscountApplied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderSubmitted, setOrderSubmitted] = useState(false);
@@ -106,15 +107,15 @@ function CheckoutContent() {
   const orderItems =
     cartItemsParam.length > 0
       ? cartItemsParam.map((item) => ({
-          id: item.id || `pkg-${Date.now()}`,
-          name: item.name,
-          qty: item.quantity || 1,
-          price: item.price,
-          image: item.image,
-          carrier: item.carrier,
-        }))
+        id: item.id || `pkg-${Date.now()}`,
+        name: item.name,
+        qty: item.quantity || 1,
+        price: item.price,
+        image: item.image,
+        carrier: item.carrier,
+      }))
       : hasSelectedPackage
-      ? [
+        ? [
           {
             id: `pkg-${Date.now()}`,
             name: dynamicTitle,
@@ -124,7 +125,7 @@ function CheckoutContent() {
             carrier: dynamicCarrier,
           },
         ]
-      : [];
+        : [];
 
   const baseSubtotal = orderItems.reduce((sum, item) => sum + item.price * item.qty, 0);
   const discountAmount = discountApplied ? 500 : 0;
@@ -132,11 +133,12 @@ function CheckoutContent() {
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
-    if (couponCode.trim().toUpperCase() === "VODAFONE500" || couponCode.trim().toUpperCase() === "SIM500") {
-      setDiscountApplied(true);
-    } else {
-      alert("Invalid coupon code. Try 'SIM500' for Rs. 500 off!");
+    if (!couponCode.trim()) {
+      setCouponError("Please enter a discount code.");
+      return;
     }
+    setDiscountApplied(false);
+    setCouponError("This promo offer has expired or is no longer active.");
   };
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
@@ -237,7 +239,7 @@ function CheckoutContent() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans flex flex-col justify-between pt-24 sm:pt-28">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 space-y-8">
-        
+
         {/* Back link */}
         <div className="flex items-center justify-between">
           <Link
@@ -256,7 +258,7 @@ function CheckoutContent() {
 
         {!orderSubmitted ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Left Column: Customer Form (7 Cols) */}
             <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xl space-y-6">
               <div>
@@ -337,8 +339,8 @@ function CheckoutContent() {
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 font-semibold focus:outline-none focus:border-[#E60000] focus:bg-white transition-all cursor-pointer"
                     >
-                      <option value="Karachi">Karachi (Same Day / Next Day)</option>
-                      <option value="Lahore">Lahore (Next Day Express)</option>
+                      <option value="Karachi">Karachi</option>
+                      <option value="Lahore">Lahore</option>
                       <option value="Islamabad">Islamabad</option>
                       <option value="Rawalpindi">Rawalpindi</option>
                       <option value="Faisalabad">Faisalabad</option>
@@ -425,8 +427,8 @@ function CheckoutContent() {
                         <p className="text-[10px] text-slate-500 font-semibold">Fast &amp; secure shipping directly to your doorstep.</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full uppercase">
-                      FREE SHIPPING
+                    <span className="text-[10px] font-black text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full uppercase border border-slate-200">
+                      EXPRESS DELIVERY
                     </span>
                   </div>
                 </div>
@@ -450,8 +452,8 @@ function CheckoutContent() {
             </div>
 
             {/* Right Column: Order Summary (5 Cols) */}
-            <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xl space-y-6">
-              
+            <div className="lg:col-span-5 bg-white p-8 sm:p-10 md:p-12 rounded-[32px] border border-slate-200/80 shadow-2xl space-y-8 min-h-[520px]">
+
               <div className="flex items-center gap-2.5 pb-4 border-b border-slate-100">
                 <ShoppingBag className="w-5 h-5 text-[#E60000]" />
                 <h3 className="text-lg font-black text-slate-900 tracking-tight uppercase">
@@ -500,21 +502,31 @@ function CheckoutContent() {
                   ))}
 
                   {/* Coupon Code Input */}
-                  <form onSubmit={handleApplyCoupon} className="flex gap-2 pt-2">
-                    <input
-                      type="text"
-                      placeholder="DISCOUNT CODE (E.G. SIM500)"
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value)}
-                      className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 uppercase placeholder-slate-400 focus:outline-none focus:border-[#E60000]"
-                    />
-                    <button
-                      type="submit"
-                      className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer"
-                    >
-                      Apply
-                    </button>
-                  </form>
+                  <div>
+                    <form onSubmit={handleApplyCoupon} className="flex gap-2 pt-2">
+                      <input
+                        type="text"
+                        placeholder="ENTER DISCOUNT CODE"
+                        value={couponCode}
+                        onChange={(e) => {
+                          setCouponCode(e.target.value);
+                          if (couponError) setCouponError("");
+                        }}
+                        className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 uppercase placeholder-slate-400 focus:outline-none focus:border-[#E60000]"
+                      />
+                      <button
+                        type="submit"
+                        className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer"
+                      >
+                        Apply
+                      </button>
+                    </form>
+                    {couponError && (
+                      <p className="text-[11px] text-rose-600 font-bold mt-2 bg-rose-50 border border-rose-200/80 px-3 py-2 rounded-xl flex items-center gap-1.5">
+                        <span>{couponError}</span>
+                      </p>
+                    )}
+                  </div>
 
                   {/* Pricing Breakdown */}
                   <div className="space-y-2 pt-4 border-t border-slate-100 text-xs">
@@ -532,7 +544,7 @@ function CheckoutContent() {
 
                     <div className="flex justify-between text-slate-600 font-semibold">
                       <span>Shipping (COD Courier)</span>
-                      <span className="text-emerald-600 font-bold uppercase">FREE</span>
+                      <span className="text-slate-700 font-bold uppercase">Standard</span>
                     </div>
 
                     <div className="flex justify-between text-base font-black text-slate-900 pt-3 border-t border-slate-200">
@@ -579,7 +591,7 @@ function CheckoutContent() {
       </main>
 
       <Footer />
-      <Chatbot onOrderClick={() => {}} />
+      <Chatbot onOrderClick={() => { }} />
     </div>
   );
 }
@@ -588,7 +600,7 @@ export default function CheckoutPage() {
   return (
     <>
       <header>
-        <Navbar onOrderClick={() => {}} />
+        <Navbar onOrderClick={() => { }} />
       </header>
       <Suspense fallback={<div className="min-h-screen pt-32 text-center text-xs font-bold">Loading Checkout...</div>}>
         <CheckoutContent />

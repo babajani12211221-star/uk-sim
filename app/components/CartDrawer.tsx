@@ -159,12 +159,12 @@ export default function CartDrawer({
             {items.length > 0 && (
               <div className="p-5 border-t border-slate-200 bg-white space-y-4 shadow-lg">
                 {/* Shipping & Guarantee Notice */}
-                <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl p-2.5 flex items-center justify-between text-xs font-bold text-emerald-800">
+                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex items-center justify-between text-xs font-bold text-slate-800">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-emerald-600" /> Express Shipping (Pakistan)
+                    <Truck className="w-4 h-4 text-slate-600" /> Express Shipping (Pakistan)
                   </span>
-                  <span className="text-emerald-700 font-extrabold uppercase text-[10px] bg-emerald-100 px-2 py-0.5 rounded-full">
-                    FREE
+                  <span className="text-slate-700 font-extrabold uppercase text-[10px] bg-slate-200 px-2 py-0.5 rounded-full">
+                    COD
                   </span>
                 </div>
 
@@ -176,7 +176,7 @@ export default function CartDrawer({
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>Delivery Charges</span>
-                    <span className="font-bold text-emerald-600">FREE</span>
+                    <span className="font-bold text-slate-700">Standard</span>
                   </div>
                   <div className="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-slate-100">
                     <span>Total Amount</span>

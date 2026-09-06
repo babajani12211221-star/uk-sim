@@ -140,7 +140,8 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
     const phone = (body.phone || body.whatsapp || "").trim();
     const city = (body.city || "").trim();
     const address = (body.address || "Standard Courier Delivery Address").trim();
-    const email = body.email ? body.email.trim() : body.whatsapp ? `${phone}@whatsapp.com` : undefined;
+    const rawEmail = body.email ? body.email.trim() : "";
+    const email = rawEmail && !rawEmail.includes("@whatsapp.com") ? rawEmail : undefined;
     const landmark = body.landmark ? body.landmark.trim() : undefined;
     const notes = body.notes ? body.notes.trim() : undefined;
 

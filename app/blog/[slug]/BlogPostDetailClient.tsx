@@ -296,7 +296,7 @@ export default function BlogPostDetailClient({
               {/* Express Delivery Box */}
               <div className="p-4 rounded-2xl bg-red-50 border border-red-200/80 text-slate-900 space-y-2 shadow-2xs font-sans">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[#E60000]">
-                  FREE COD SHIPPING
+                  EXPRESS COD SHIPPING
                 </span>
                 <h4 className="text-xs font-black text-slate-900 leading-snug">
                   Vodafone UK &amp; T-Mobile USA SIMs
@@ -544,7 +544,7 @@ export default function BlogPostDetailClient({
                   </li>
                   <li className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Free Cash on Delivery Nationwide</span>
+                    <span>Cash on Delivery Nationwide</span>
                   </li>
                 </ul>
 

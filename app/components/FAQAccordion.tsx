@@ -28,7 +28,7 @@ const faqs = [
   {
     num: "05",
     q: "How does Cash on Delivery (COD) work in Pakistan?",
-    a: "We offer Free Cash on Delivery across all major cities in Pakistan. You pay cash to the rider only when your SIM card package arrives at your doorstep (takes 2-3 business days).",
+    a: "We offer Cash on Delivery across all major cities in Pakistan. You pay cash to the rider only when your SIM card package arrives at your doorstep (takes 2-3 business days).",
   },
 ];
 

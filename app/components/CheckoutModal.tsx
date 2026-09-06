@@ -209,14 +209,14 @@ export default function CheckoutModal({
             </div>
 
             {!success ? (
-              <form onSubmit={handleSubmit} className="px-6 py-6 space-y-4 font-sans">
-                
+              <form onSubmit={handleSubmit} className="px-6 sm:px-8 py-7 space-y-5 font-sans">
+
                 {/* Dynamic Order Summary Box */}
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
+                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-3">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider block">
                     SELECTED SIM PACKAGE SUMMARY
                   </span>
-                  
+
                   <div className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200/80">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-12 h-12 rounded-xl bg-slate-100 relative overflow-hidden border border-slate-200 shrink-0">
@@ -241,8 +241,8 @@ export default function CheckoutModal({
                       <span className="text-base font-black text-slate-900 block">
                         Rs. {selectedPrice.toLocaleString()}
                       </span>
-                      <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200">
-                        Free Express Shipping
+                      <span className="text-[9px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full inline-block border border-slate-200">
+                        Express Delivery
                       </span>
                     </div>
                   </div>
@@ -298,11 +298,10 @@ export default function CheckoutModal({
                         placeholder={field.placeholder}
                         value={form[field.key as keyof typeof form]}
                         onChange={(e) => handleChange(field.key, e.target.value)}
-                        className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                          errors[field.key]
+                        className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${errors[field.key]
                             ? "border-red-400 focus:border-red-500"
                             : "border-slate-200 focus:border-[#E60000]"
-                        }`}
+                          }`}
                       />
                     </div>
                     {errors[field.key] && (

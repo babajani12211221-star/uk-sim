@@ -146,7 +146,9 @@ export default function OrderDetailModal({
                 <Mail className="w-4 h-4 text-[#E60000] shrink-0" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Email</span>
-                  <span className="text-xs font-bold">{order.email || "Not provided"}</span>
+                  <span className="text-xs font-bold">
+                    {order.email && !order.email.includes("@whatsapp.com") ? order.email : "Not provided"}
+                  </span>
                 </div>
               </div>
 

@@ -38,7 +38,7 @@ export default function CountdownPromo({
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/hero-2.png"
+          src="/hero/2nd.jpg"
           alt="Workspace background"
           fill
           className="object-cover opacity-25"

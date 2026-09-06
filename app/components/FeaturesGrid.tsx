@@ -7,7 +7,7 @@ const features = [
   {
     icon: Truck,
     title: "Fast Shipping",
-    desc: "Free delivery across all major cities in Pakistan within 2-3 business days.",
+    desc: "Express delivery across all major cities in Pakistan within 2-3 business days.",
   },
   {
     icon: ShieldCheck,

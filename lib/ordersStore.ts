@@ -42,11 +42,13 @@ let inMemoryOrdersStore: Order[] = [];
 
 function mapPrismaOrder(o: Record<string, unknown>): Order {
   const itemsArray = Array.isArray(o.items) ? o.items : [];
+  const rawEmail = String(o.email || "").trim();
+  const cleanEmail = rawEmail && !rawEmail.includes("@whatsapp.com") ? rawEmail : "";
   return {
     id: String(o.orderNumber || ""),
     customerName: String(o.customerName || ""),
     phone: String(o.phone || ""),
-    email: String(o.email || ""),
+    email: cleanEmail,
     city: String(o.city || ""),
     address: String(o.address || ""),
     landmark: String(o.landmark || ""),

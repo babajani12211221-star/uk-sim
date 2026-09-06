@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Order } from "../../../lib/ordersStore";
 import {
   ShoppingBag,
@@ -65,6 +65,19 @@ export default function OrdersView({
   isDarkMode,
 }: OrdersViewProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 10;
+
+  // Reset to page 1 whenever filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, selectedCityFilter, selectedDateFilter, filteredOrders.length]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / ITEMS_PER_PAGE));
+  const validPage = Math.min(currentPage, totalPages);
+  const startIndex = (validPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = Math.min(filteredOrders.length, startIndex + ITEMS_PER_PAGE);
+  const paginatedOrders = filteredOrders.slice(startIndex, endIndex);
 
   const handleCopyId = (id: string) => {
     navigator.clipboard.writeText(id);
@@ -257,7 +270,7 @@ export default function OrdersView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {filteredOrders.map((order) => (
+                {paginatedOrders.map((order) => (
                   <tr
                     key={order.id}
                     className={`transition-colors group cursor-pointer ${selectedOrderIds.includes(order.id)
@@ -427,6 +440,69 @@ export default function OrdersView({
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {/* Pagination Controls Bar */}
+        {filteredOrders.length > 0 && (
+          <div
+            className={`px-6 py-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs ${
+              isDarkMode ? "bg-slate-800/60 border-slate-800 text-slate-300" : "bg-slate-50/80 border-slate-200/80 text-slate-600"
+            }`}
+          >
+            <div className="font-semibold text-slate-500">
+              Showing <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{startIndex + 1}</span> to{" "}
+              <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{endIndex}</span> of{" "}
+              <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{filteredOrders.length}</span> orders
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex items-center gap-1.5">
+                <button
+                  disabled={validPage === 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                    validPage === 1
+                      ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400"
+                      : isDarkMode
+                      ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 shadow-2xs"
+                  }`}
+                >
+                  Previous
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-8 h-8 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center ${
+                      validPage === pageNum
+                        ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
+                        : isDarkMode
+                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                        : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+
+                <button
+                  disabled={validPage === totalPages}
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                    validPage === totalPages
+                      ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400"
+                      : isDarkMode
+                      ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100 shadow-2xs"
+                  }`}
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

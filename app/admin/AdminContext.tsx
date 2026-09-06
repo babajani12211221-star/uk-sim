@@ -531,8 +531,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     const headers = "Order ID,Customer Name,Phone,Email,City,Address,Total Amount,Status,Date\n";
     const rows = orders
       .map(
-        (o) =>
-          `"${o.id}","${o.customerName}","${o.phone}","${o.email || ""}","${o.city}","${o.address.replace(/"/g, '""')}","${o.totalAmount}","${o.status}","${new Date(o.createdAt).toLocaleDateString()}"`
+        (o) => {
+          const cleanEmail = o.email && !o.email.includes("@whatsapp.com") ? o.email : "";
+          return `"${o.id}","${o.customerName}","${o.phone}","${cleanEmail}","${o.city}","${o.address.replace(/"/g, '""')}","${o.totalAmount}","${o.status}","${new Date(o.createdAt).toLocaleDateString()}"`;
+        }
       )
       .join("\n");
     const blob = new Blob([headers + rows], { type: "text/csv" });
