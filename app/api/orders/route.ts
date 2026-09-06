@@ -6,48 +6,18 @@ import { prisma } from "../../../lib/prisma";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-// GET /api/orders - Fetch all orders live from PostgreSQL or perform lightweight delta check
-export async function GET(request: Request) {
+// GET /api/orders - Fetch all orders live from PostgreSQL DB with zero edge caching
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url);
-    const checkCount = searchParams.get("checkCount");
-    const lastCount = searchParams.get("lastCount");
-
-    // Fast 1ms count check to prevent server crashes and database strain
-    if (checkCount === "true") {
-      try {
-        const currentCount = await prisma.order.count();
-        const prevCount = lastCount ? Number(lastCount) : -1;
-        const hasChanged = currentCount !== prevCount;
-
-        return NextResponse.json(
-          { success: true, changed: hasChanged, count: currentCount },
-          {
-            status: 200,
-            headers: {
-              "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
-            },
-          }
-        );
-      } catch (err) {
-        console.warn("[Orders API Count Check Pool Fallback]:", err);
-        const orders = await getStoredOrdersAsync();
-        const currentCount = orders.length;
-        const prevCount = lastCount ? Number(lastCount) : -1;
-        return NextResponse.json(
-          { success: true, changed: currentCount !== prevCount, count: currentCount },
-          { status: 200 }
-        );
-      }
-    }
-
     const orders = await getStoredOrdersAsync();
     return NextResponse.json(
       { success: true, orders, count: orders.length },
       {
         status: 200,
         headers: {
-          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
+          "Pragma": "no-cache",
+          "Expires": "0",
         },
       }
     );

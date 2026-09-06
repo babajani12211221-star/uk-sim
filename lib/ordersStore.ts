@@ -35,7 +35,7 @@ export function generateEnterpriseOrderId(): string {
   return `VOD-${dateTag}-${randCode}`;
 }
 
-// In-Memory Order Cache for seamless development & fallback mode
+// In-Memory Order Cache for real live database orders
 export const INITIAL_MOCK_ORDERS: Order[] = [];
 
 let inMemoryOrdersStore: Order[] = [];
