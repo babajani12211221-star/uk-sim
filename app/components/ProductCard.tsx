@@ -73,13 +73,13 @@ function getCarrierTheme(carrierStr: string): CarrierTheme {
 
   if (carrier.includes("t-mobile")) {
     return {
-      primaryColor: "#E20074",
-      badgeBg: "bg-pink-50",
-      badgeText: "text-[#E20074]",
-      badgeBorder: "border-pink-200/60",
-      btnGradient: "from-[#E20074] to-[#C70067] hover:from-[#C70067] hover:to-[#AC0059]",
-      btnShadow: "shadow-pink-500/25",
-      accentBorder: "border-[#E20074] ring-2 ring-[#E20074]/30",
+      primaryColor: "#581c87",
+      badgeBg: "bg-purple-50",
+      badgeText: "text-purple-900",
+      badgeBorder: "border-purple-200/60",
+      btnGradient: "from-purple-900 to-purple-950 hover:from-purple-950 hover:to-purple-900",
+      btnShadow: "shadow-purple-900/30",
+      accentBorder: "border-purple-900 ring-2 ring-purple-900/30",
     };
   }
 

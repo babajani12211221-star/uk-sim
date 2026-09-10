@@ -85,9 +85,9 @@ function CheckoutContent() {
   const dynamicTitle = pkgParam || "Official Vodafone UK Pay-As-You-Go SIM Card";
 
   if (pkgParam.toLowerCase().includes("t-mobile")) {
-    dynamicImage = imageParam || "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
+    dynamicImage = imageParam || "/product pictures/tiktok.jpeg";
     dynamicCarrier = "T-Mobile USA";
-    if (!priceParam) dynamicPrice = 10500;
+    if (!priceParam) dynamicPrice = 1799;
   } else if (pkgParam.toLowerCase().includes("giffgaff")) {
     dynamicImage = imageParam || "/product pictures/vodafone-sim.png";
     dynamicCarrier = "Giffgaff UK";

@@ -28,7 +28,7 @@ const homeProducts: Product[] = [
     salePrice: 3700,
     originalPrice: 6000,
     rating: 5.0,
-    reviewsCount: 1248,
+    reviewsCount: 8500,
     description:
       "Works perfectly for TikTok Live in Pakistan, UK number verification for PayPal/Stripe, and international roaming without monthly contracts.",
     images: [
@@ -39,28 +39,22 @@ const homeProducts: Product[] = [
       "/product pictures/Vodafone_img1_202304.jpg",
       "/vodafone/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
     ],
-    badge: "Best Seller",
     isStock: true,
   },
   {
     id: "tmobile-usa-official",
-    title: "Official T-Mobile USA Pay-As-You-Go SIM",
+    title: "Official TikTok USA Pay-As-You-Go SIM",
     carrier: "T-Mobile USA",
-    salePrice: 10500,
-    originalPrice: 15000,
+    salePrice: 1799,
+    originalPrice: 3500,
     rating: 4.9,
-    reviewsCount: 180,
+    reviewsCount: 7000,
     description:
       "Works for PayPal, US bank verification, genuine US phone numbers (+1), TikTok Live, and global roaming in 210+ countries without monthly contracts.",
     images: [
-      "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
-      "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
-      "/t-mobile/images (1).jpg",
-      "/t-mobile/images (7).jpg",
-      "/t-mobile/new-iphone-purchase-came-with-four-extra-sim-cards-v0-2pp8piqk1pcc1.webp",
-      "/WhatsApp Image 2026-08-04 at 3.28.43 AM.jpeg",
+      "/product pictures/tikotk 2 .jpeg",
+      "/product pictures/tiktok.jpeg",
     ],
-    badge: "US Carrier",
     isStock: true,
   },
 ];
@@ -129,8 +123,8 @@ const productSchemaVodafone = {
   },
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "312",
+    ratingValue: "5.0",
+    reviewCount: "8500",
     bestRating: "5",
     worstRating: "1",
   },
@@ -156,7 +150,7 @@ const productSchemaVodafone = {
 const productSchemaTMobile = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "T-Mobile USA Pay-As-You-Go SIM Card",
+  name: "Official TikTok USA Pay-As-You-Go SIM Card",
   description:
     "Genuine T-Mobile USA SIM with full roaming in 210+ countries. US number for PayPal, TikTok Live.",
   sku: "tmobile-usa-official",
@@ -164,7 +158,7 @@ const productSchemaTMobile = {
   offers: {
     "@type": "Offer",
     url: "https://uksims.pk/products/tmobile-usa-official",
-    price: "10500",
+    price: "1799",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
     validFrom: "2024-01-01",
@@ -180,7 +174,7 @@ const productSchemaTMobile = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "4.9",
-    reviewCount: "180",
+    reviewCount: "7000",
     bestRating: "5",
     worstRating: "1",
   },
@@ -200,7 +194,7 @@ const productSchemaTMobile = {
       datePublished: "2024-03-10",
     },
   ],
-  image: "https://uksims.pk/t-mobile/WhatsApp%20Image%202026-08-04%20at%203.28.45%20AM.jpeg",
+  image: "https://uksims.pk/product%20pictures/tikotk%202%20.jpeg",
 };
 
 const faqSchema = {

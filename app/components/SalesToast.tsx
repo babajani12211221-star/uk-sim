@@ -77,7 +77,7 @@ export default function SalesToast() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 40, scale: 0.9 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="fixed bottom-20 left-4 sm:left-6 z-40 max-w-[320px] sm:max-w-[360px] bg-white text-gray-900 border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-2xl p-3.5 flex items-center gap-3.5 overflow-hidden"
+          className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-40 max-w-[320px] sm:max-w-[360px] bg-white text-gray-900 border border-gray-100 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-2xl p-3.5 flex items-center gap-3.5 overflow-hidden"
         >
           {/* Avatar Icon */}
           <div

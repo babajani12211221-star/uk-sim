@@ -47,8 +47,8 @@ const searchableProducts = [
   {
     id: "tmobile-usa-official",
     name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
-    price: 10500,
-    image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg",
+    price: 1799,
+    image: "/product pictures/tiktok.jpeg",
     carrier: "T-Mobile USA",
   },
   {
