@@ -54,7 +54,7 @@ const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: strin
   },
   {
     keywords: ["whatsapp", "contact", "call", "agent", "human", "number"],
-    answer: "You can chat directly with our official customer support on WhatsApp:\n\n📱 +92 340 8219725",
+    answer: "You can chat directly with our official customer support on WhatsApp.",
     quickReplies: ["Open WhatsApp"],
   },
 ];
@@ -116,7 +116,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
 
     // Process Bot Response
     setTimeout(() => {
-      let botResponse = "Thank you for reaching out! For custom inquiries or instant assistance, you can chat with our team on WhatsApp: +92 340 8219725";
+      let botResponse = "Thank you for reaching out! For custom inquiries or instant assistance, you can chat with our team on WhatsApp.";
       let matchedReplies: string[] | undefined = ["SIM Packages", "Delivery & COD", "Open WhatsApp"];
 
       const lower = queryText.toLowerCase();
@@ -129,7 +129,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
         }
       } else if (lower.includes("open whatsapp") || lower.includes("talk on whatsapp")) {
         window.open("https://wa.me/923408219725", "_blank");
-        botResponse = "Opening WhatsApp chat with +92 340 8219725...";
+        botResponse = "Opening WhatsApp chat...";
         matchedReplies = undefined;
       } else {
         const match = KNOWLEDGE_BASE.find((kb) =>
@@ -345,7 +345,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
             {/* Quick Contact Footer */}
             <div className="bg-slate-100 px-3 py-1.5 text-center text-[10px] text-gray-500 flex items-center justify-center gap-1 border-t border-gray-200">
               <PhoneCall className="w-3 h-3 text-green-600" />
-              <span>Need human agent? Chat on WhatsApp: +92 340 8219725</span>
+              <span>Need human agent? Chat on WhatsApp</span>
             </div>
           </motion.div>
         )}

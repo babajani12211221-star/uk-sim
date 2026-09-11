@@ -18,7 +18,7 @@ import { useCart } from "./CartProvider";
 import { useProducts } from "./ProductsProvider";
 
 const topBarAnnouncements = [
-  "WhatsApp & Call Support: +92 340 8219725",
+  "24/7 WhatsApp & Online Support Available",
   "Genuine UK & USA Overseas SIM Card Reseller in Pakistan",
   "Fast Express Delivery All Over Pakistan",
   "TikTok Live & Monetization Guaranteed Unblock",

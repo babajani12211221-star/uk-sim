@@ -22,6 +22,22 @@ import Script from "next/script";
 // Structured Product Data for Homepage
 const homeProducts: Product[] = [
   {
+    id: "tmobile-usa-official",
+    title: "Official TikTok USA Pay-As-You-Go SIM",
+    carrier: "T-Mobile USA",
+    salePrice: 1799,
+    originalPrice: 3500,
+    rating: 4.9,
+    reviewsCount: 7000,
+    description:
+      "Works for PayPal, US bank verification, genuine US phone numbers (+1), TikTok Live, and global roaming in 210+ countries without monthly contracts.",
+    images: [
+      "/product pictures/tikotk 2 .jpeg",
+      "/product pictures/tiktok.jpeg",
+    ],
+    isStock: true,
+  },
+  {
     id: "vodafone-uk-official",
     title: "Official Vodafone UK Pay-As-You-Go SIM",
     carrier: "Vodafone UK",
@@ -38,22 +54,6 @@ const homeProducts: Product[] = [
       "/vodafone/WhatsApp Image 2026-08-04 at 3.20.28 AM.jpeg",
       "/product pictures/Vodafone_img1_202304.jpg",
       "/vodafone/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
-    ],
-    isStock: true,
-  },
-  {
-    id: "tmobile-usa-official",
-    title: "Official TikTok USA Pay-As-You-Go SIM",
-    carrier: "T-Mobile USA",
-    salePrice: 1799,
-    originalPrice: 3500,
-    rating: 4.9,
-    reviewsCount: 7000,
-    description:
-      "Works for PayPal, US bank verification, genuine US phone numbers (+1), TikTok Live, and global roaming in 210+ countries without monthly contracts.",
-    images: [
-      "/product pictures/tikotk 2 .jpeg",
-      "/product pictures/tiktok.jpeg",
     ],
     isStock: true,
   },
