@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, X, ArrowRight } from "lucide-react";
+import { Plus, X } from "lucide-react";
 
 const faqs = [
   {
@@ -112,28 +112,6 @@ export default function FAQAccordion() {
             );
           })}
         </div>
-
-        {/* Bottom WhatsApp CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mt-12"
-        >
-          <p className="text-xs md:text-sm font-medium text-gray-500 mb-1">
-            Have any other questions?
-          </p>
-          <a
-            href="https://wa.me/923408219725?text=Hi!%20I%20have%20a%20question%20about%20SIM%20cards"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F172A] hover:text-[#E60000] transition-colors group"
-          >
-            WhatsApp Support
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

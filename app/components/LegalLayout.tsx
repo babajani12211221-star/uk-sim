@@ -155,14 +155,12 @@ export default function LegalLayout({
                   {footerNote || "Our support team is available 24/7 to help you with any questions or concerns."}
                 </p>
               </div>
-              <a
-                href="https://wa.me/923408219725"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/products"
                 className="inline-flex items-center gap-2 bg-white text-[#E60000] text-xs font-black px-5 py-3 rounded-full hover:bg-red-50 transition-all shadow-md shrink-0"
               >
-                Contact Support <ArrowUpRight className="w-4 h-4" />
-              </a>
+                Browse Products <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Star, Plus, Minus, Lock, ShoppingCart, MessageCircle, Check } from "lucide-react";
+import { Star, Plus, Minus, Lock, ShoppingCart, Check } from "lucide-react";
 import Image from "next/image";
 
 // ============================================================================
@@ -396,17 +396,6 @@ export default function ProductCard({
               >
                 BUY NOW - ORDER SIM ONLINE
               </motion.button>
-
-              {/* Secondary Action: Direct WhatsApp Order */}
-              <a
-                href={`https://wa.me/923000000000?text=${whatsappMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full border border-emerald-500/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 py-3 rounded-xl text-xs md:text-sm font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-600" />
-                Quick Order via WhatsApp
-              </a>
             </div>
 
             {/* Trust Footer */}

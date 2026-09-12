@@ -3,12 +3,10 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  MessageSquare,
   X,
   Send,
   Bot,
   User,
-  PhoneCall,
   ChevronRight,
   RefreshCw,
 } from "lucide-react";
@@ -25,37 +23,32 @@ const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: strin
   {
     keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne"],
     answer: "Here are our latest SIM prices with Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
-    quickReplies: ["Order SIM Now", "TikTok RPM SIM", "Talk on WhatsApp"],
+    quickReplies: ["Order SIM Now", "TikTok RPM SIM"],
   },
   {
     keywords: ["tiktok", "live", "stream", "monetization"],
     answer: "Yes! Our SIM cards unlock native TikTok LIVE & monetization without VPN!\n\nFor TikTok creators, we have a special:\n\n🇺🇸 USA TikTok RPM SIM — Only Rs. 2,000!\nTarget USA-only audience, increase your RPM/CPM earnings, and go LIVE with a genuine US number (+1).",
-    quickReplies: ["TikTok RPM SIM", "SIM Packages", "Talk on WhatsApp"],
+    quickReplies: ["TikTok RPM SIM", "SIM Packages"],
   },
   {
     keywords: ["rpm", "cpm", "earnings", "usa audience", "tiktok rpm", "target", "audience"],
     answer: "🇺🇸 USA SIM Card for TikTok Audience Target & Increase RPM\n\nPrice: Rs. 2,000 only!\n\n✅ Target USA-only audience on TikTok\n✅ Increase RPM & CPM earnings\n✅ Go LIVE with genuine US number (+1)\n✅ No VPN needed — just insert & start earning\n✅ Cash on Delivery across Pakistan",
-    quickReplies: ["Order SIM Now", "SIM Packages", "Talk on WhatsApp"],
+    quickReplies: ["Order SIM Now", "SIM Packages"],
   },
   {
     keywords: ["activate", "activation", "chalayein", "chale gi", "setup"],
     answer: "SIM cards are pre-activated! Simply insert the SIM card into your unlocked phone, restart your device, and enable Roaming in your phone settings. It will connect to network automatically.",
-    quickReplies: ["Delivery Time", "OTP Verification", "Talk on WhatsApp"],
+    quickReplies: ["Delivery Time", "OTP Verification"],
   },
   {
     keywords: ["delivery", "cod", "pakistan", "shipping", "days", "dino"],
     answer: "We offer Cash on Delivery (COD) all over Pakistan! Orders usually deliver in 2-3 working days in major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, etc.).",
-    quickReplies: ["Order SIM Now", "SIM Packages", "Talk on WhatsApp"],
+    quickReplies: ["Order SIM Now", "SIM Packages"],
   },
   {
     keywords: ["otp", "bank", "paypal", "wise", "stripe", "verification"],
     answer: "Our SIMs receive 100% free incoming SMS OTPs in Pakistan for UK Banking apps, PayPal, Wise, Stripe, Telegram, and WhatsApp verification.",
-    quickReplies: ["SIM Packages", "Talk on WhatsApp"],
-  },
-  {
-    keywords: ["whatsapp", "contact", "call", "agent", "human", "number"],
-    answer: "You can chat directly with our official customer support on WhatsApp.",
-    quickReplies: ["Open WhatsApp"],
+    quickReplies: ["SIM Packages"],
   },
 ];
 
@@ -76,7 +69,6 @@ const INITIAL_MESSAGES: Message[] = [
       "TikTok Live Setup",
       "How to Activate SIM",
       "Delivery & COD Info",
-      "Talk on WhatsApp",
     ],
   },
 ];
@@ -116,8 +108,8 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
 
     // Process Bot Response
     setTimeout(() => {
-      let botResponse = "Thank you for reaching out! For custom inquiries or instant assistance, you can chat with our team on WhatsApp.";
-      let matchedReplies: string[] | undefined = ["SIM Packages", "Delivery & COD", "Open WhatsApp"];
+      let botResponse = "Thank you for reaching out! Please pick an option or ask any question about SIMs, prices, or delivery.";
+      let matchedReplies: string[] | undefined = ["SIM Packages", "Delivery & COD"];
 
       const lower = queryText.toLowerCase();
 
@@ -127,10 +119,6 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
           botResponse = "Opening checkout modal for you! Fill in your delivery address for Cash on Delivery.";
           matchedReplies = undefined;
         }
-      } else if (lower.includes("open whatsapp") || lower.includes("talk on whatsapp")) {
-        window.open("https://wa.me/923408219725", "_blank");
-        botResponse = "Opening WhatsApp chat...";
-        matchedReplies = undefined;
       } else {
         const match = KNOWLEDGE_BASE.find((kb) =>
           kb.keywords.some((kw) => lower.includes(kw))
@@ -155,10 +143,6 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
   };
 
   const handleQuickReply = (reply: string) => {
-    if (reply === "Open WhatsApp" || reply === "Talk on WhatsApp") {
-      window.open("https://wa.me/923408219725", "_blank");
-      return;
-    }
     if (reply === "Order SIM Now") {
       if (onOrderClick) onOrderClick();
       setIsOpen(false);
@@ -340,12 +324,6 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
               >
                 <Send className="w-4 h-4" />
               </button>
-            </div>
-
-            {/* Quick Contact Footer */}
-            <div className="bg-slate-100 px-3 py-1.5 text-center text-[10px] text-gray-500 flex items-center justify-center gap-1 border-t border-gray-200">
-              <PhoneCall className="w-3 h-3 text-green-600" />
-              <span>Need human agent? Chat on WhatsApp</span>
             </div>
           </motion.div>
         )}

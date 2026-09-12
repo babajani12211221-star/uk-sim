@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Home, ShoppingCart, MessageCircle } from "lucide-react";
+import { Home, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -77,24 +77,6 @@ export default function NotFound() {
               <ShoppingCart className="w-4 h-4 text-[#E60000]" />
               Browse SIM Cards
             </Link>
-          </motion.div>
-
-          {/* Direct Support Sublink */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="pt-4"
-          >
-            <a
-              href="https://wa.me/923408219725?text=Hi!%20I%20hit%20a%20404%20page%20and%20need%20assistance"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#E60000] transition-colors font-medium"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-              Need assistance? Chat with Support Team
-            </a>
           </motion.div>
         </div>
       </main>

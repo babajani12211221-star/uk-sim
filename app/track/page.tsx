@@ -261,7 +261,7 @@ function TrackContent() {
 
                       {[
                         { step: 1, label: "Order Received", desc: "SIM Order Recorded", icon: Clock },
-                        { step: 2, label: "Address Verified", desc: "WhatsApp Verified", icon: ShieldCheck },
+                        { step: 2, label: "Address Verified", desc: "Phone Verified", icon: ShieldCheck },
                         { step: 3, label: "In-Transit", desc: "TCS / Leopard Pickup", icon: Truck },
                         { step: 4, label: "Delivered", desc: "Handed to Customer", icon: CheckCircle2 },
                       ].map((st) => {
@@ -332,28 +332,6 @@ function TrackContent() {
                         <span className="text-lg font-black text-slate-900">Rs. {foundOrder.totalAmount.toLocaleString()}</span>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Direct WhatsApp Action Bar */}
-                  <div className="bg-emerald-50 border border-emerald-200/80 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                        <MessageCircle className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-black text-emerald-950">Have a question about your delivery?</h4>
-                        <p className="text-[11px] text-emerald-700 font-medium">Chat directly with our dispatch team on WhatsApp.</p>
-                      </div>
-                    </div>
-
-                    <a
-                      href={`https://wa.me/923000000000?text=Hi%20Vodafone%20Team,%20I%20am%20checking%20status%20for%20order%20%23${foundOrder.id}.`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all text-center cursor-pointer uppercase tracking-wider shrink-0"
-                    >
-                      Chat on WhatsApp
-                    </a>
                   </div>
 
                 </div>

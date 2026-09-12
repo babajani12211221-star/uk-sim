@@ -17,14 +17,38 @@ const defaultProducts = [
   },
   {
     id: "tmobile-usa-official",
-    name: "Official TikTok USA Pay-As-You-Go SIM Card",
-    category: "T-Mobile USA",
+    name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    category: "Vodafone UK",
     price: 1799,
     originalPrice: 3500,
     rating: 4.9,
     reviewsCount: 7000,
     image: "/product pictures/tikotk 2 .jpeg",
-    description: "Genuine T-Mobile USA SIM with full US number (+1). Roaming in 210+ countries. Ideal for PayPal US & US TikTok Live.",
+    description: "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization. Note: This SIM card does not receive OTP or SMS verification codes.",
+    isBestSeller: true,
+  },
+  {
+    id: "tmobile-usa-official-10500",
+    name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
+    category: "T-Mobile USA",
+    price: 10500,
+    originalPrice: 15000,
+    rating: 4.9,
+    reviewsCount: 4800,
+    image: "/product pictures/tikotk 2 .jpeg",
+    description: "Official physical T-Mobile USA SIM with full US (+1) mobile number. Global roaming in 210+ countries, pre-activated for US banking OTPs, Wise, PayPal US, Stripe, and US TikTok Live.",
+    isBestSeller: true,
+  },
+  {
+    id: "usa-tiktok-rpm-sim",
+    name: "USA SIM Card for Only TikTok Audience Target & Increase RPM",
+    category: "T-Mobile USA",
+    price: 2000,
+    originalPrice: 4500,
+    rating: 4.9,
+    reviewsCount: 214,
+    image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
+    description: "Dedicated USA SIM Card designed exclusively for Pakistani TikTokers to unlock USA-only audience targeting, maximize your RPM earnings, and go LIVE on TikTok with a genuine US number (+1).",
     isBestSeller: true,
   },
   {
@@ -106,6 +130,9 @@ const defaultBlogPosts = [
 
 async function main() {
   console.log("Seeding database...");
+
+  // Clear existing products to ensure clean sync with latest store catalog
+  await prisma.product.deleteMany({});
 
   for (const prod of defaultProducts) {
     await prisma.product.upsert({

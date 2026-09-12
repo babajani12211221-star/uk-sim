@@ -23,17 +23,24 @@ import Script from "next/script";
 const homeProducts: Product[] = [
   {
     id: "tmobile-usa-official",
-    title: "Official TikTok USA Pay-As-You-Go SIM",
-    carrier: "T-Mobile USA",
+    title: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    carrier: "Vodafone UK",
     salePrice: 1799,
     originalPrice: 3500,
     rating: 4.9,
     reviewsCount: 7000,
     description:
-      "Works for PayPal, US bank verification, genuine US phone numbers (+1), TikTok Live, and global roaming in 210+ countries without monthly contracts.",
+      "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization. Important Note: This SIM card does not receive OTP or SMS verification codes.",
+    features: [
+      "TikTok LIVE, YouTube LIVE & BIGO LIVE",
+      "TikTok Monetization & Live Features",
+      "Pay-As-You-Go with Zero Monthly Contract",
+      "No OTP / SMS Verification Support",
+    ],
     images: [
       "/product pictures/tikotk 2 .jpeg",
       "/product pictures/tiktok.jpeg",
+      "/product pictures/uk 1799.jpeg",
     ],
     isStock: true,
   },

@@ -13,6 +13,14 @@ interface ProductFormModalProps {
   isDarkMode?: boolean;
 }
 
+const PREDEFINED_CATEGORIES = [
+  "Vodafone UK",
+  "T-Mobile USA",
+  "Giffgaff UK",
+  "EE UK",
+  "Lebara UK",
+];
+
 export default function ProductFormModal({
   isOpen,
   editingProductId,
@@ -33,15 +41,19 @@ export default function ProductFormModal({
     isBestSeller: false,
   });
 
+  const [isCustomCategory, setIsCustomCategory] = useState(false);
+  const [customCategoryText, setCustomCategoryText] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
     if (initialData) {
+      const cat = initialData.category || "Vodafone UK";
+      const isCustom = Boolean(cat) && !PREDEFINED_CATEGORIES.includes(cat);
       setProductForm({
         name: initialData.name || "",
-        category: initialData.category || "Vodafone UK",
+        category: cat,
         price: initialData.price || 3700,
         originalPrice: initialData.originalPrice || 6000,
         rating: initialData.rating || 5.0,
@@ -50,6 +62,8 @@ export default function ProductFormModal({
         description: initialData.description || "",
         isBestSeller: Boolean(initialData.isBestSeller),
       });
+      setIsCustomCategory(isCustom);
+      setCustomCategoryText(isCustom ? cat : "");
     } else {
       setProductForm({
         name: "",
@@ -62,6 +76,8 @@ export default function ProductFormModal({
         description: "",
         isBestSeller: false,
       });
+      setIsCustomCategory(false);
+      setCustomCategoryText("");
     }
   }, [initialData, isOpen]);
 
@@ -93,6 +109,12 @@ export default function ProductFormModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (isCustomCategory && !customCategoryText.trim()) {
+      setErrorMsg("Please enter a custom carrier category name.");
+      return;
+    }
+
     setSaving(true);
     setErrorMsg("");
 
@@ -100,10 +122,15 @@ export default function ProductFormModal({
       const url = editingProductId ? `/api/products/${editingProductId}` : "/api/products";
       const method = editingProductId ? "PATCH" : "POST";
 
+      const finalForm = {
+        ...productForm,
+        category: isCustomCategory ? customCategoryText.trim() : productForm.category,
+      };
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(productForm),
+        body: JSON.stringify(finalForm),
       });
 
       const data = await res.json();
@@ -149,13 +176,44 @@ export default function ProductFormModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
             <div>
               <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">Carrier Category</label>
-              <select value={productForm.category} onChange={(e) => setProductForm({ ...productForm, category: e.target.value })} className="w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] cursor-pointer">
+              <select
+                value={isCustomCategory ? "Other" : productForm.category}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val === "Other") {
+                    setIsCustomCategory(true);
+                    const defaultCustom = PREDEFINED_CATEGORIES.includes(productForm.category) ? "" : productForm.category;
+                    setCustomCategoryText(defaultCustom);
+                    setProductForm((prev) => ({ ...prev, category: defaultCustom }));
+                  } else {
+                    setIsCustomCategory(false);
+                    setProductForm((prev) => ({ ...prev, category: val }));
+                  }
+                }}
+                className="w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] cursor-pointer"
+              >
                 <option value="Vodafone UK">Vodafone UK</option>
                 <option value="T-Mobile USA">T-Mobile USA</option>
                 <option value="Giffgaff UK">Giffgaff UK</option>
                 <option value="EE UK">EE UK</option>
                 <option value="Lebara UK">Lebara UK</option>
+                <option value="Other">Other / Add Custom Category</option>
               </select>
+
+              {isCustomCategory && (
+                <input
+                  type="text"
+                  required
+                  placeholder="Type custom category (e.g. O2 UK, AT&T USA)..."
+                  value={customCategoryText}
+                  onChange={(e) => {
+                    const text = e.target.value;
+                    setCustomCategoryText(text);
+                    setProductForm((prev) => ({ ...prev, category: text }));
+                  }}
+                  className="w-full mt-2 border rounded-2xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000]"
+                />
+              )}
             </div>
 
             <div>

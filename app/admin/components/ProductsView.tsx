@@ -22,7 +22,7 @@ export default function ProductsView({
 }: ProductsViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-  const categories = ["all", "Vodafone UK", "T-Mobile USA"];
+  const categories = ["all", ...Array.from(new Set(products.map((p) => p.category).filter(Boolean)))];
 
   const filteredProducts = products.filter((prod) => {
     if (selectedCategory === "all") return true;

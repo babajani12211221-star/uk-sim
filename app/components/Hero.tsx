@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -122,18 +122,6 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </Link>
-
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              href="https://wa.me/923408219725?text=Hi!%20I%20want%20to%20order%20a%20SIM%20card"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-2 border-brand-green text-brand-green hover:bg-brand-green hover:text-white px-8 py-3.5 rounded-xl text-sm font-bold transition-all duration-300 flex items-center gap-2"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Order via WhatsApp
-            </motion.a>
           </div>
         </motion.div>
       </div>
