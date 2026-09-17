@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const productRoutes = [
     "vodafone-uk-official",
+    "vodafone-uk-tiktok",
     "tmobile-usa-official",
     "usa-tiktok-rpm-sim",
   ].map((slug) => ({

@@ -49,24 +49,28 @@ export interface SubmitOrderErrorResponse {
 // ============================================================================
 
 function resolveCarrierAndImage(selectedPackage?: string, selectedImage?: string, selectedCarrier?: string) {
-  let pkgImage = selectedImage || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
-  let pkgCarrier = selectedCarrier || "Vodafone UK";
+  let pkgImage = selectedImage;
+  let pkgCarrier = selectedCarrier;
 
-  if (selectedPackage) {
-    const pkgLower = selectedPackage.toLowerCase();
-    if (pkgLower.includes("t-mobile")) {
-      pkgImage = selectedImage || "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
-      pkgCarrier = "T-Mobile USA";
+  if (!pkgImage) {
+    const pkgLower = (selectedPackage || "").toLowerCase();
+    if (pkgLower.includes("tiktok live") || pkgLower.includes("tiktok monetization") || pkgLower.includes("tiktok")) {
+      pkgImage = "/product pictures/tikotk 2 .jpeg";
+      if (!pkgCarrier) pkgCarrier = "Vodafone UK";
+    } else if (pkgLower.includes("t-mobile")) {
+      pkgImage = "/product pictures/tikotk 2 .jpeg";
+      if (!pkgCarrier) pkgCarrier = "T-Mobile USA";
     } else if (pkgLower.includes("giffgaff")) {
-      pkgImage = selectedImage || "/product pictures/vodafone-sim.png";
-      pkgCarrier = "Giffgaff UK";
-    } else if (pkgLower.includes("ee")) {
-      pkgImage = selectedImage || "/ee/ee-sim-card.svg";
-      pkgCarrier = "EE UK";
-    } else if (pkgLower.includes("lebara")) {
-      pkgImage = selectedImage || "/lebara/lebara-sim-card.svg";
-      pkgCarrier = "Lebara UK";
+      pkgImage = "/product pictures/vodafone-sim.png";
+      if (!pkgCarrier) pkgCarrier = "Giffgaff UK";
+    } else {
+      pkgImage = "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
+      if (!pkgCarrier) pkgCarrier = "Vodafone UK";
     }
+  }
+
+  if (!pkgCarrier) {
+    pkgCarrier = "Vodafone UK";
   }
 
   return { pkgImage, pkgCarrier };

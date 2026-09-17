@@ -16,7 +16,7 @@ const defaultProducts = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official",
+    id: "vodafone-uk-tiktok",
     name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
     category: "Vodafone UK",
     price: 1799,
@@ -28,7 +28,7 @@ const defaultProducts = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official-10500",
+    id: "tmobile-usa-official",
     name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
     category: "T-Mobile USA",
     price: 10500,
@@ -62,30 +62,6 @@ const defaultProducts = [
     image: "/product pictures/vodafone-sim.png",
     description: "Official Giffgaff UK SIM Card delivered across Pakistan. Ideal for TikTok Live, UK banking OTPs, and PayPal verification.",
     isBestSeller: true,
-  },
-  {
-    id: "ee-uk-sim",
-    name: "EE UK Pay-As-You-Go SIM Card in Pakistan",
-    category: "EE UK",
-    price: 4000,
-    originalPrice: 7000,
-    rating: 4.9,
-    reviewsCount: 127,
-    image: "/ee/ee-sim-card.svg",
-    description: "Official EE UK SIM on the UK's fastest 5G-ready network. Perfect for UK banking OTPs, TikTok Live, PayPal verification, and international roaming without contracts.",
-    isBestSeller: false,
-  },
-  {
-    id: "lebara-uk-sim",
-    name: "Lebara UK Pay-As-You-Go SIM Card in Pakistan",
-    category: "Lebara UK",
-    price: 2500,
-    originalPrice: 4500,
-    rating: 4.7,
-    reviewsCount: 88,
-    image: "/lebara/lebara-sim-card.svg",
-    description: "Official Lebara UK SIM with affordable international calling rates. Ideal for UK banking OTPs, PayPal, Wise, and TikTok Live in Pakistan.",
-    isBestSeller: false,
   },
 ];
 

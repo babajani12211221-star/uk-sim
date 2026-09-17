@@ -22,7 +22,7 @@ import Script from "next/script";
 // Structured Product Data for Homepage
 const homeProducts: Product[] = [
   {
-    id: "tmobile-usa-official",
+    id: "vodafone-uk-tiktok",
     title: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
     carrier: "Vodafone UK",
     salePrice: 1799,
@@ -154,17 +154,17 @@ const productSchemaVodafone = {
   image: "https://uksims.pk/vodafone/WhatsApp%20Image%202026-08-04%20at%203.18.06%20AM.jpeg",
 };
 
-const productSchemaTMobile = {
+const productSchemaTikTok = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Official TikTok USA Pay-As-You-Go SIM Card",
+  name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
   description:
-    "Genuine T-Mobile USA SIM with full roaming in 210+ countries. US number for PayPal, TikTok Live.",
-  sku: "tmobile-usa-official",
-  brand: { "@type": "Brand", name: "T-Mobile USA" },
+    "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization.",
+  sku: "vodafone-uk-tiktok",
+  brand: { "@type": "Brand", name: "Vodafone UK" },
   offers: {
     "@type": "Offer",
-    url: "https://uksims.pk/products/tmobile-usa-official",
+    url: "https://uksims.pk/products/vodafone-uk-tiktok",
     price: "1799",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
@@ -255,6 +255,8 @@ export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPkg, setSelectedPkg] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(0);
+  const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+  const [selectedCarrier, setSelectedCarrier] = useState<string | undefined>(undefined);
 
   // Global Cart & Live Products State
   const { addToCart } = useCart();
@@ -273,9 +275,11 @@ export default function Home() {
     };
   });
 
-  const openCheckout = (pkg?: string, price?: number) => {
+  const openCheckout = (pkg?: string, price?: number, image?: string, carrier?: string) => {
     if (pkg) setSelectedPkg(pkg);
     if (price) setSelectedPrice(price);
+    setSelectedImage(image);
+    setSelectedCarrier(carrier);
     setModalOpen(true);
   };
 
@@ -289,10 +293,10 @@ export default function Home() {
         }}
       />
       <Script
-        id="schema-tmobile"
+        id="schema-tiktok"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productSchemaTMobile),
+          __html: JSON.stringify(productSchemaTikTok),
         }}
       />
       <Script
@@ -314,7 +318,7 @@ export default function Home() {
           <article key={product.id}>
             <ProductCard
               product={product}
-              onOrderClick={(pkg, price) => openCheckout(pkg, price)}
+              onOrderClick={(pkg, price, image, id, carrier) => openCheckout(pkg, price, image, carrier)}
               onAddToCart={addToCart}
               layoutReverse={index % 2 !== 0}
             />
@@ -323,9 +327,9 @@ export default function Home() {
 
         <CountdownPromo onOrderClick={() => openCheckout()} />
         <FeaturesGrid />
-        <Testimonials />
-        <PhotoReviews />
         <StatsCounterStrip />
+        <PhotoReviews />
+        <Testimonials />
         <FAQAccordion />
       </main>
 
@@ -339,6 +343,8 @@ export default function Home() {
         onClose={() => setModalOpen(false)}
         selectedPackage={selectedPkg}
         selectedPrice={selectedPrice}
+        selectedImage={selectedImage}
+        selectedCarrier={selectedCarrier}
       />
     </>
   );

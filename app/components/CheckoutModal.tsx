@@ -49,21 +49,28 @@ export default function CheckoutModal({
   const [orderId, setOrderId] = useState("");
 
   // Determine thumbnail image & carrier dynamically
-  let pkgImage = selectedImage || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
-  let pkgCarrier = selectedCarrier || "Vodafone UK";
+  let pkgImage = selectedImage;
+  let pkgCarrier = selectedCarrier;
 
-  if (selectedPackage && selectedPackage.toLowerCase().includes("t-mobile")) {
-    pkgImage = "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.45 AM.jpeg";
-    pkgCarrier = "T-Mobile USA";
-  } else if (selectedPackage && selectedPackage.toLowerCase().includes("giffgaff")) {
-    pkgImage = "/product pictures/vodafone-sim.png";
-    pkgCarrier = "Giffgaff UK";
-  } else if (selectedPackage && selectedPackage.toLowerCase().includes("ee")) {
-    pkgImage = "/ee/ee-sim-card.svg";
-    pkgCarrier = "EE UK";
-  } else if (selectedPackage && selectedPackage.toLowerCase().includes("lebara")) {
-    pkgImage = "/lebara/lebara-sim-card.svg";
-    pkgCarrier = "Lebara UK";
+  if (!pkgImage) {
+    const pkgLower = (selectedPackage || "").toLowerCase();
+    if (pkgLower.includes("tiktok live") || pkgLower.includes("tiktok monetization") || pkgLower.includes("tiktok")) {
+      pkgImage = "/product pictures/tikotk 2 .jpeg";
+      if (!pkgCarrier) pkgCarrier = "Vodafone UK";
+    } else if (pkgLower.includes("t-mobile")) {
+      pkgImage = "/product pictures/tikotk 2 .jpeg";
+      if (!pkgCarrier) pkgCarrier = "T-Mobile USA";
+    } else if (pkgLower.includes("giffgaff")) {
+      pkgImage = "/product pictures/vodafone-sim.png";
+      if (!pkgCarrier) pkgCarrier = "Giffgaff UK";
+    } else {
+      pkgImage = "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
+      if (!pkgCarrier) pkgCarrier = "Vodafone UK";
+    }
+  }
+
+  if (!pkgCarrier) {
+    pkgCarrier = "Vodafone UK";
   }
 
   const validate = () => {

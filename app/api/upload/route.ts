@@ -14,6 +14,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (file.size > 15 * 1024 * 1024) {
+      return NextResponse.json(
+        { success: false, message: "File size exceeds 15MB limit. Please upload a smaller image." },
+        { status: 400 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
@@ -24,11 +31,13 @@ export async function POST(request: Request) {
     }
 
     // Generate safe, unique filename
-    const fileExt = path.extname(file.name) || ".jpg";
-    const cleanBaseName = path
-      .basename(file.name, fileExt)
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "-");
+    const fileExt = (path.extname(file.name) || ".jpg").toLowerCase();
+    const cleanBaseName =
+      path
+        .basename(file.name, path.extname(file.name))
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "-")
+        .replace(/^-+|-+$/g, "") || "product-image";
     const uniqueFilename = `${cleanBaseName}-${Date.now()}${fileExt}`;
     const filePath = path.join(uploadsDir, uniqueFilename);
 

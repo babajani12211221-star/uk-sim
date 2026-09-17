@@ -32,7 +32,7 @@ export interface Product {
 
 export interface ProductCardProps {
   product: Product;
-  onOrderClick: (pkgLabel: string, price: number) => void;
+  onOrderClick: (pkgLabel: string, price: number, image?: string, id?: string, carrier?: string) => void;
   onAddToCart?: (item: {
     id: string;
     name: string;
@@ -172,7 +172,7 @@ export default function ProductCard({
 
   const handleOrder = () => {
     const pkgLabel = `${productTitle} (Qty: ${quantity})`;
-    onOrderClick(pkgLabel, currentSalePrice);
+    onOrderClick(pkgLabel, currentSalePrice, thumbnails[0], product.id, product.carrier);
   };
 
   const handleCartClick = () => {

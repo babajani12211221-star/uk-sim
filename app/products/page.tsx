@@ -54,7 +54,7 @@ const productsList: ProductItem[] = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official",
+    id: "vodafone-uk-tiktok",
     name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
     category: "Vodafone UK",
     price: 1799,
@@ -66,7 +66,7 @@ const productsList: ProductItem[] = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official-10500",
+    id: "tmobile-usa-official",
     name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
     category: "T-Mobile USA",
     price: 10500,
@@ -137,9 +137,12 @@ function ProductsContent() {
   };
 
   const router = useRouter();
-  const openCheckout = (pkg?: string, price?: number) => {
+  const openCheckout = (pkg?: string, price?: number, image?: string, carrier?: string, id?: string) => {
     if (pkg && price) {
-      router.push(`/checkout?pkg=${encodeURIComponent(pkg)}&price=${price}`);
+      const imgQuery = image ? `&image=${encodeURIComponent(image)}` : "";
+      const carrierQuery = carrier ? `&carrier=${encodeURIComponent(carrier)}` : "";
+      const idQuery = id ? `&id=${encodeURIComponent(id)}` : "";
+      router.push(`/checkout?pkg=${encodeURIComponent(pkg)}&price=${price}${imgQuery}${carrierQuery}${idQuery}`);
     } else {
       router.push(`/checkout`);
     }
@@ -582,7 +585,7 @@ function ProductsContent() {
                             </button>
 
                             <button
-                              onClick={() => openCheckout(product.name, product.price)}
+                              onClick={() => openCheckout(product.name, product.price, product.image, product.category, product.id)}
                               className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-2 px-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
                             >
                               <span className="truncate">Buy Now</span>

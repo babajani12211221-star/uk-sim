@@ -58,15 +58,27 @@ const defaultProducts: ProductItem[] = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official",
-    name: "Official TikTok USA Pay-As-You-Go SIM Card",
-    category: "T-Mobile USA",
+    id: "vodafone-uk-tiktok",
+    name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    category: "Vodafone UK",
     price: 1799,
     originalPrice: 3500,
     rating: 4.9,
     reviewsCount: 7000,
     image: "/product pictures/tikotk 2 .jpeg",
-    description: "Genuine T-Mobile USA SIM with full US number (+1). Roaming in 210+ countries. Ideal for PayPal US & US TikTok Live.",
+    description: "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization. Note: This SIM card does not receive OTP or SMS verification codes.",
+    isBestSeller: true,
+  },
+  {
+    id: "tmobile-usa-official",
+    name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
+    category: "T-Mobile USA",
+    price: 10500,
+    originalPrice: 15000,
+    rating: 4.9,
+    reviewsCount: 4800,
+    image: "/product pictures/tikotk 2 .jpeg",
+    description: "Official physical T-Mobile USA SIM with full US (+1) mobile number. Global roaming in 210+ countries, pre-activated for US banking OTPs, Wise, PayPal US, Stripe, and US TikTok Live.",
     isBestSeller: true,
   },
   {
@@ -159,7 +171,9 @@ export default function ProductDetailPage({
 
   const handleOrder = () => {
     const pkgName = `${product.name} (Qty: ${quantity})`;
-    router.push(`/checkout?pkg=${encodeURIComponent(pkgName)}&price=${currentPrice}`);
+    router.push(
+      `/checkout?pkg=${encodeURIComponent(pkgName)}&price=${currentPrice}&image=${encodeURIComponent(product.image)}&carrier=${encodeURIComponent(product.category)}&id=${product.id}`
+    );
   };
 
   const handleAddToCart = () => {

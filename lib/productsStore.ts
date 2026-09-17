@@ -27,7 +27,7 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official",
+    id: "vodafone-uk-tiktok",
     name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
     category: "Vodafone UK",
     price: 1799,
@@ -39,7 +39,7 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     isBestSeller: true,
   },
   {
-    id: "tmobile-usa-official-10500",
+    id: "tmobile-usa-official",
     name: "Official T-Mobile USA Pay-As-You-Go SIM Card",
     category: "T-Mobile USA",
     price: 10500,
@@ -115,19 +115,25 @@ export async function addProductAsync(
   newProductData: Omit<ProductItem, "id">
 ): Promise<ProductItem> {
   try {
-    const newId = `product-${Date.now()}`;
+    const cleanSlug = (newProductData.name || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    const newId = cleanSlug ? `${cleanSlug}-${Date.now().toString().slice(-4)}` : `product-${Date.now()}`;
+
     const created = await prisma.product.create({
       data: {
         id: newId,
-        name: newProductData.name,
-        category: newProductData.category,
-        price: newProductData.price,
-        originalPrice: newProductData.originalPrice,
-        rating: newProductData.rating || 5.0,
-        reviewsCount: newProductData.reviewsCount || 0,
-        image: newProductData.image,
-        description: newProductData.description,
-        isBestSeller: newProductData.isBestSeller || false,
+        name: String(newProductData.name || "SIM Package"),
+        category: String(newProductData.category || "Vodafone UK"),
+        price: Number(newProductData.price || 0),
+        originalPrice: Number(newProductData.originalPrice || (Number(newProductData.price) * 1.5) || 0),
+        rating: Number(newProductData.rating || 5.0),
+        reviewsCount: Number(newProductData.reviewsCount || 0),
+        image: String(newProductData.image || "/product pictures/Vodafone_img1_202304.jpg"),
+        description: String(newProductData.description || ""),
+        isBestSeller: Boolean(newProductData.isBestSeller),
       },
     });
 
@@ -154,18 +160,39 @@ export async function updateProduct(
   updatedFields: Partial<ProductItem>
 ): Promise<ProductItem | null> {
   try {
+    const existing = await prisma.product.findUnique({ where: { id } });
+
+    if (!existing) {
+      const fallback = INITIAL_MOCK_PRODUCTS.find((p) => p.id === id);
+      const created = await prisma.product.create({
+        data: {
+          id,
+          name: String(updatedFields.name || fallback?.name || "SIM Package"),
+          category: String(updatedFields.category || fallback?.category || "Vodafone UK"),
+          price: Number(updatedFields.price !== undefined ? updatedFields.price : fallback?.price || 3700),
+          originalPrice: Number(updatedFields.originalPrice !== undefined ? updatedFields.originalPrice : fallback?.originalPrice || 6000),
+          rating: Number(updatedFields.rating !== undefined ? updatedFields.rating : fallback?.rating || 5.0),
+          reviewsCount: Number(updatedFields.reviewsCount !== undefined ? updatedFields.reviewsCount : fallback?.reviewsCount || 100),
+          image: String(updatedFields.image || fallback?.image || "/product pictures/Vodafone_img1_202304.jpg"),
+          description: String(updatedFields.description !== undefined ? updatedFields.description : fallback?.description || ""),
+          isBestSeller: Boolean(updatedFields.isBestSeller !== undefined ? updatedFields.isBestSeller : fallback?.isBestSeller || false),
+        },
+      });
+      return mapPrismaProduct(created);
+    }
+
     const updated = await prisma.product.update({
       where: { id },
       data: {
-        ...(updatedFields.name !== undefined && { name: updatedFields.name }),
-        ...(updatedFields.category !== undefined && { category: updatedFields.category }),
-        ...(updatedFields.price !== undefined && { price: updatedFields.price }),
-        ...(updatedFields.originalPrice !== undefined && { originalPrice: updatedFields.originalPrice }),
-        ...(updatedFields.rating !== undefined && { rating: updatedFields.rating }),
-        ...(updatedFields.reviewsCount !== undefined && { reviewsCount: updatedFields.reviewsCount }),
-        ...(updatedFields.image !== undefined && { image: updatedFields.image }),
-        ...(updatedFields.description !== undefined && { description: updatedFields.description }),
-        ...(updatedFields.isBestSeller !== undefined && { isBestSeller: updatedFields.isBestSeller }),
+        ...(updatedFields.name !== undefined && { name: String(updatedFields.name) }),
+        ...(updatedFields.category !== undefined && { category: String(updatedFields.category) }),
+        ...(updatedFields.price !== undefined && { price: Number(updatedFields.price) }),
+        ...(updatedFields.originalPrice !== undefined && { originalPrice: Number(updatedFields.originalPrice) }),
+        ...(updatedFields.rating !== undefined && { rating: Number(updatedFields.rating) }),
+        ...(updatedFields.reviewsCount !== undefined && { reviewsCount: Number(updatedFields.reviewsCount) }),
+        ...(updatedFields.image !== undefined && { image: String(updatedFields.image) }),
+        ...(updatedFields.description !== undefined && { description: String(updatedFields.description) }),
+        ...(updatedFields.isBestSeller !== undefined && { isBestSeller: Boolean(updatedFields.isBestSeller) }),
       },
     });
 

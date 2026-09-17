@@ -79,27 +79,33 @@ function CheckoutContent() {
   const [generatedOrderId, setGeneratedOrderId] = useState("");
 
   // Determine dynamic package details
-  let dynamicImage = imageParam || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
-  let dynamicCarrier = carrierParam || "Vodafone UK";
+  let dynamicImage = imageParam;
+  let dynamicCarrier = carrierParam;
   let dynamicPrice = priceParam || 3700;
   const dynamicTitle = pkgParam || "Official Vodafone UK Pay-As-You-Go SIM Card";
 
-  if (pkgParam.toLowerCase().includes("t-mobile")) {
-    dynamicImage = imageParam || "/product pictures/tiktok.jpeg";
-    dynamicCarrier = "T-Mobile USA";
-    if (!priceParam) dynamicPrice = 1799;
-  } else if (pkgParam.toLowerCase().includes("giffgaff")) {
-    dynamicImage = imageParam || "/product pictures/vodafone-sim.png";
-    dynamicCarrier = "Giffgaff UK";
-    if (!priceParam) dynamicPrice = 2000;
-  } else if (pkgParam.toLowerCase().includes("ee")) {
-    dynamicImage = imageParam || "/ee/ee-sim-card.svg";
-    dynamicCarrier = "EE UK";
-    if (!priceParam) dynamicPrice = 4000;
-  } else if (pkgParam.toLowerCase().includes("lebara")) {
-    dynamicImage = imageParam || "/lebara/lebara-sim-card.svg";
-    dynamicCarrier = "Lebara UK";
-    if (!priceParam) dynamicPrice = 2500;
+  if (!dynamicImage) {
+    const pkgLower = dynamicTitle.toLowerCase();
+    if (pkgLower.includes("tiktok live") || pkgLower.includes("tiktok monetization") || pkgLower.includes("tiktok")) {
+      dynamicImage = "/product pictures/tikotk 2 .jpeg";
+      if (!dynamicCarrier) dynamicCarrier = "Vodafone UK";
+      if (!priceParam) dynamicPrice = 1799;
+    } else if (pkgLower.includes("t-mobile")) {
+      dynamicImage = "/product pictures/tikotk 2 .jpeg";
+      if (!dynamicCarrier) dynamicCarrier = "T-Mobile USA";
+      if (!priceParam) dynamicPrice = 10500;
+    } else if (pkgLower.includes("giffgaff")) {
+      dynamicImage = "/product pictures/vodafone-sim.png";
+      if (!dynamicCarrier) dynamicCarrier = "Giffgaff UK";
+      if (!priceParam) dynamicPrice = 2000;
+    } else {
+      dynamicImage = "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg";
+      if (!dynamicCarrier) dynamicCarrier = "Vodafone UK";
+    }
+  }
+
+  if (!dynamicCarrier) {
+    dynamicCarrier = "Vodafone UK";
   }
 
   // Dynamic Order Items (from cart drawer, or single package fallback)
