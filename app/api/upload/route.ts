@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
 import path from "path";
+import { uploadToCloudinaryBuffer } from "@/lib/cloudinary";
 
 export async function POST(request: Request) {
   try {
@@ -24,37 +24,31 @@ export async function POST(request: Request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Ensure public/uploads directory exists
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
-    }
-
-    // Generate safe, unique filename
-    const fileExt = (path.extname(file.name) || ".jpg").toLowerCase();
+    // Generate safe, unique filename for Cloudinary public_id
     const cleanBaseName =
       path
         .basename(file.name, path.extname(file.name))
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "-")
         .replace(/^-+|-+$/g, "") || "product-image";
-    const uniqueFilename = `${cleanBaseName}-${Date.now()}${fileExt}`;
-    const filePath = path.join(uploadsDir, uniqueFilename);
+    const uniqueFilename = `${cleanBaseName}-${Date.now()}`;
 
-    // Save to server disk
-    await fs.promises.writeFile(filePath, buffer);
-
-    const publicUrl = `/uploads/${uniqueFilename}`;
+    // Upload directly to Cloudinary CDN
+    const uploadResult = await uploadToCloudinaryBuffer(
+      buffer,
+      "uk_sim_website",
+      uniqueFilename
+    );
 
     return NextResponse.json({
       success: true,
-      message: "Image uploaded and saved successfully to server storage.",
-      url: publicUrl,
+      message: "Image uploaded and saved successfully to Cloudinary.",
+      url: uploadResult.secure_url,
     });
   } catch (error: any) {
-    console.error("File Upload API Error:", error);
+    console.error("Cloudinary Upload API Error:", error);
     return NextResponse.json(
-      { success: false, message: error.message || "Failed to save file to server." },
+      { success: false, message: error.message || "Failed to upload image to Cloudinary." },
       { status: 500 }
     );
   }
