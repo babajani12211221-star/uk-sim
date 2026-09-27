@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, RefreshCw, Upload, CheckCircle2, AlertCircle } from "lucide-react";
+import { X, RefreshCw, Upload, CheckCircle2, AlertCircle, FileText } from "lucide-react";
 
 interface BlogFormModalProps {
   isOpen: boolean;
@@ -147,32 +147,46 @@ export default function BlogFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-sans animate-in fade-in">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
+        className={`w-full max-w-2xl rounded-[24px] sm:rounded-[28px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
           isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
         }`}
       >
-        <div className="p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs">
-          <div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-white/80">SEO Content Publishing</div>
-            <h2 className="text-xl font-black">{editingArticle ? "Edit Blog Article" : "Upload New Blog Article"}</h2>
+        {/* Header */}
+        <div className={`p-5 sm:p-6 border-b flex items-center justify-between shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
+          <div className="flex items-center gap-3">
+            <FileText className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
+            <div>
+              <h2 className={`text-lg sm:text-xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
+                {editingArticle ? "Edit Blog Article" : "Upload New Blog Article"}
+              </h2>
+              <p className={`text-[11px] sm:text-xs font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                SEO Content Publishing & Blog Management
+              </p>
+            </div>
           </div>
-          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer">
+          <button
+            onClick={onClose}
+            className={`p-2 rounded-xl transition-colors cursor-pointer shrink-0 ${
+              isDarkMode ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            }`}
+            aria-label="Close"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {errorMsg && (
-          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-bold flex items-center gap-2">
+          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-bold flex items-center gap-2 shrink-0">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-y-4 flex-1">
           <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               Article Title
             </label>
             <input
@@ -187,9 +201,10 @@ export default function BlogFormModal({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Metadata Row: Category, Author, Read Time */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Category
               </label>
               <select
@@ -234,7 +249,7 @@ export default function BlogFormModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Author Name
               </label>
               <input
@@ -248,62 +263,9 @@ export default function BlogFormModal({
                 }`}
               />
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
-                Cover Image URL / Upload
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  required
-                  placeholder="/uploads/... or /vodafone/... or https://..."
-                  value={blogForm.coverImage}
-                  onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
-                  className={`flex-1 border rounded-2xl px-3.5 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
-                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
-                  }`}
-                />
-                <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-bold px-3.5 py-3 rounded-2xl cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-sm">
-                  {uploadingImage ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
-                  <span>{uploadingImage ? "Uploading..." : "Upload File"}</span>
-                  <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
-                </label>
-              </div>
-
-              {successMsg && (
-                <p className="mt-1.5 text-[11px] font-bold text-emerald-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>{successMsg}</span>
-                </p>
-              )}
-
-              {blogForm.coverImage && (
-                <div className="mt-2.5 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center gap-3">
-                  <div className="w-16 h-12 rounded-xl overflow-hidden bg-slate-200 shrink-0 border relative">
-                    <img
-                      src={blogForm.coverImage}
-                      alt="Cover Preview"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLElement).style.display = "none";
-                      }}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[10px] font-black uppercase text-slate-400">Image Preview</p>
-                    <p className="text-xs font-mono font-medium truncate text-slate-600 dark:text-slate-300">
-                      {blogForm.coverImage}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
 
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Read Time
               </label>
               <input
@@ -318,8 +280,65 @@ export default function BlogFormModal({
             </div>
           </div>
 
+          {/* Article Cover Image & Preview Container */}
           <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
+              Article Cover Image &amp; Preview
+            </label>
+            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border ${
+              isDarkMode ? "bg-slate-800/50 border-slate-700" : "bg-[#F8FAFC] border-slate-200"
+            }`}>
+              {/* Image Preview Thumbnail */}
+              <div className={`w-20 h-20 rounded-2xl overflow-hidden border shrink-0 flex items-center justify-center relative shadow-xs ${
+                isDarkMode ? "border-slate-700 bg-slate-800" : "border-slate-200 bg-white"
+              }`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={blogForm.coverImage || "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg"}
+                  alt="Cover Preview"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "/vodafone/vodafone_uk_sim_pakistan_blog_realistic.jpg";
+                  }}
+                />
+              </div>
+
+              {/* Controls & Path */}
+              <div className="flex-1 w-full space-y-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <input
+                    type="text"
+                    required
+                    placeholder="/uploads/... or /vodafone/... or https://..."
+                    value={blogForm.coverImage}
+                    onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
+                    className={`flex-1 text-xs font-mono font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                      isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+                    }`}
+                  />
+                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-full cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                    {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
+                    <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                  </label>
+                </div>
+
+                {successMsg && (
+                  <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 px-3 py-1 rounded-lg inline-flex items-center gap-1.5">
+                    <span>✓</span> {successMsg}
+                  </p>
+                )}
+                {!successMsg && (
+                  <p className={`text-[11px] font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                    Supports JPG, PNG, WEBP, SVG up to 15MB. Image automatically saves to server storage.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               Short Excerpt (Summary for Cards)
             </label>
             <textarea
@@ -335,7 +354,7 @@ export default function BlogFormModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-400">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               Article Content
             </label>
             <textarea
@@ -350,20 +369,24 @@ export default function BlogFormModal({
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/40">
+          {/* Action Buttons */}
+          <div className={`flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-4 border-t shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+              className={`px-6 py-2.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+                isDarkMode ? "bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300" : "bg-white border-slate-200 hover:bg-slate-50 text-slate-700"
+              }`}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-full transition-all shadow-lg shadow-red-600/30 uppercase tracking-wider cursor-pointer flex items-center gap-2"
+              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-full transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
-              {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "PUBLISH ARTICLE"}
+              {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
+              <span>{saving ? "Publishing..." : (blogForm.id ? "Update Article" : "Publish Article")}</span>
             </button>
           </div>
         </form>

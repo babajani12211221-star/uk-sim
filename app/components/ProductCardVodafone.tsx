@@ -48,8 +48,15 @@ export default function ProductCardVodafone({
 
   const productData: Product = {
     ...vodafoneProduct,
+    title: live?.name || vodafoneProduct.title,
+    description: live?.description || vodafoneProduct.description,
+    features: live?.features && live.features.length > 0 ? live.features : vodafoneProduct.features,
+    carrier: live?.category || vodafoneProduct.carrier,
     salePrice: live ? live.price : vodafoneProduct.salePrice,
     originalPrice: live?.originalPrice || vodafoneProduct.originalPrice,
+    images: live?.image
+      ? [live.image, ...(vodafoneProduct.images ? vodafoneProduct.images.filter((img) => img !== live.image) : [])]
+      : vodafoneProduct.images,
   };
 
   return (

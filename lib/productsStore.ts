@@ -10,6 +10,7 @@ export interface ProductItem {
   reviewsCount: number;
   image: string;
   description: string;
+  features?: string[];
   isBestSeller?: boolean;
 }
 
@@ -24,6 +25,11 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     reviewsCount: 8500,
     image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
     description: "Factory sealed physical Vodafone UK SIM. Zero monthly contract. Guaranteed UK OTPs, Wise, Monzo, and PayPal UK accounts.",
+    features: [
+      "Pre-activated physical SIM card — ready for immediate use.",
+      "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+      "No monthly contracts or hidden subscription fees.",
+    ],
     isBestSeller: true,
   },
   {
@@ -36,6 +42,11 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     reviewsCount: 7000,
     image: "/product pictures/tikotk 2 .jpeg",
     description: "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization. Note: This SIM card does not receive OTP or SMS verification codes.",
+    features: [
+      "TikTok LIVE, YouTube LIVE & BIGO LIVE",
+      "TikTok Monetization & Live Features",
+      "Pay-As-You-Go with Zero Monthly Contract",
+    ],
     isBestSeller: true,
   },
   {
@@ -48,6 +59,11 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     reviewsCount: 4800,
     image: "/product pictures/tikotk 2 .jpeg",
     description: "Official physical T-Mobile USA SIM with full US (+1) mobile number. Global roaming in 210+ countries, pre-activated for US banking OTPs, Wise, PayPal US, Stripe, and US TikTok Live.",
+    features: [
+      "Official US (+1) Mobile Number included.",
+      "Pre-activated for US Banking OTPs, Wise, PayPal & Stripe.",
+      "Global Roaming active in 210+ countries.",
+    ],
     isBestSeller: true,
   },
   {
@@ -60,11 +76,40 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
     reviewsCount: 214,
     image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
     description: "USA SIM Card (+1) for TikTok Shop, TikTok Live & Monetization. Earn in USD with USA Audience targeting and High RPM content strategy. Best for USA TikTok account setup, dropshipping stores, affiliate marketing, digital products, and faceless USA content. Limited stock available. Contact: 0340-8219725.",
+    features: [
+      "Target USA Audience for higher RPM & CPM earnings.",
+      "USA (+1) TikTok LIVE & Shop pre-activated.",
+      "No VPN required — instant plug and play.",
+    ],
     isBestSeller: true,
   },
 ];
 
+function encodeDescriptionWithFeatures(desc: string, features?: string[]): string {
+  const cleanDesc = (desc || "").split("|||FEATURES|||")[0].trim();
+  if (features && Array.isArray(features) && features.length > 0) {
+    const validFeatures = features.map((f) => String(f).trim()).filter(Boolean);
+    if (validFeatures.length > 0) {
+      return `${cleanDesc}\n|||FEATURES|||\n${JSON.stringify(validFeatures)}`;
+    }
+  }
+  return cleanDesc;
+}
+
 function mapPrismaProduct(p: Record<string, unknown>): ProductItem {
+  let descriptionStr = String(p.description || "");
+  let features: string[] | undefined = undefined;
+
+  if (descriptionStr.includes("|||FEATURES|||")) {
+    const parts = descriptionStr.split("|||FEATURES|||");
+    descriptionStr = parts[0].trim();
+    try {
+      features = JSON.parse(parts[1].trim());
+    } catch {
+      features = parts[1].split("\n").map((s) => s.trim()).filter(Boolean);
+    }
+  }
+
   return {
     id: String(p.id || ""),
     name: String(p.name || ""),
@@ -74,7 +119,8 @@ function mapPrismaProduct(p: Record<string, unknown>): ProductItem {
     rating: Number(p.rating || 5.0),
     reviewsCount: Number(p.reviewsCount || 0),
     image: String(p.image || ""),
-    description: String(p.description || ""),
+    description: descriptionStr,
+    features: features && features.length > 0 ? features : undefined,
     isBestSeller: Boolean(p.isBestSeller),
   };
 }
@@ -122,6 +168,11 @@ export async function addProductAsync(
       .replace(/^-+|-+$/g, "");
     const newId = cleanSlug ? `${cleanSlug}-${Date.now().toString().slice(-4)}` : `product-${Date.now()}`;
 
+    const fullDescription = encodeDescriptionWithFeatures(
+      newProductData.description || "",
+      newProductData.features
+    );
+
     const created = await prisma.product.create({
       data: {
         id: newId,
@@ -132,7 +183,7 @@ export async function addProductAsync(
         rating: Number(newProductData.rating || 5.0),
         reviewsCount: Number(newProductData.reviewsCount || 0),
         image: String(newProductData.image || "/product pictures/Vodafone_img1_202304.jpg"),
-        description: String(newProductData.description || ""),
+        description: fullDescription,
         isBestSeller: Boolean(newProductData.isBestSeller),
       },
     });
@@ -162,6 +213,16 @@ export async function updateProduct(
   try {
     const existing = await prisma.product.findUnique({ where: { id } });
 
+    const newDescription =
+      updatedFields.description !== undefined || updatedFields.features !== undefined
+        ? encodeDescriptionWithFeatures(
+            updatedFields.description !== undefined
+              ? updatedFields.description
+              : existing?.description || "",
+            updatedFields.features
+          )
+        : undefined;
+
     if (!existing) {
       const fallback = INITIAL_MOCK_PRODUCTS.find((p) => p.id === id);
       const created = await prisma.product.create({
@@ -174,7 +235,7 @@ export async function updateProduct(
           rating: Number(updatedFields.rating !== undefined ? updatedFields.rating : fallback?.rating || 5.0),
           reviewsCount: Number(updatedFields.reviewsCount !== undefined ? updatedFields.reviewsCount : fallback?.reviewsCount || 100),
           image: String(updatedFields.image || fallback?.image || "/product pictures/Vodafone_img1_202304.jpg"),
-          description: String(updatedFields.description !== undefined ? updatedFields.description : fallback?.description || ""),
+          description: newDescription !== undefined ? newDescription : String(fallback?.description || ""),
           isBestSeller: Boolean(updatedFields.isBestSeller !== undefined ? updatedFields.isBestSeller : fallback?.isBestSeller || false),
         },
       });
@@ -191,7 +252,7 @@ export async function updateProduct(
         ...(updatedFields.rating !== undefined && { rating: Number(updatedFields.rating) }),
         ...(updatedFields.reviewsCount !== undefined && { reviewsCount: Number(updatedFields.reviewsCount) }),
         ...(updatedFields.image !== undefined && { image: String(updatedFields.image) }),
-        ...(updatedFields.description !== undefined && { description: String(updatedFields.description) }),
+        ...(newDescription !== undefined && { description: newDescription }),
         ...(updatedFields.isBestSeller !== undefined && { isBestSeller: Boolean(updatedFields.isBestSeller) }),
       },
     });

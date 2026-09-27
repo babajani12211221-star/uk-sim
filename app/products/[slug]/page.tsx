@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   ArrowLeft,
   CheckCircle2,
+  Check,
   Share2,
   Heart,
   Zap,
@@ -41,6 +42,7 @@ interface ProductItem {
   reviewsCount: number;
   image: string;
   description: string;
+  features?: string[];
   isBestSeller?: boolean;
 }
 
@@ -391,18 +393,21 @@ export default function ProductDetailPage({
 
                   {/* Specs Highlights */}
                   <div className="space-y-2.5 mb-8">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                      <span>Pre-activated physical SIM card — ready for immediate use.</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                      <span>100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                      <span>No monthly contracts or hidden subscription fees.</span>
-                    </div>
+                    {(product.features && product.features.length > 0
+                      ? product.features
+                      : [
+                          "Pre-activated physical SIM card — ready for immediate use.",
+                          "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+                          "No monthly contracts or hidden subscription fees.",
+                        ]
+                    ).map((feat, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                        <span className="w-4 h-4 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                        <span>{feat}</span>
+                      </div>
+                    ))}
                   </div>
 
                   {/* Quantity Selector & Add To Cart */}

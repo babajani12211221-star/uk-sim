@@ -190,20 +190,18 @@ export default function CheckoutModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.96 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-slate-200"
+            className="relative bg-white rounded-[24px] sm:rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between rounded-t-3xl z-10">
+            <div className="sticky top-0 bg-white border-b border-slate-100 px-5 sm:px-6 py-4 flex items-center justify-between rounded-t-3xl z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-red-50 rounded-2xl flex items-center justify-center border border-red-200 shadow-2xs">
-                  <Wifi className="w-5 h-5 text-[#E60000]" />
-                </div>
+                <Wifi className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
                 <div>
-                  <h3 className="text-base font-black text-slate-900 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
                     SIM Card Checkout
                   </h3>
-                  <p className="text-xs text-slate-400 font-semibold">Express Pakistan Delivery</p>
+                  <p className="text-[11px] sm:text-xs text-slate-400 font-semibold">Express Pakistan Delivery</p>
                 </div>
               </div>
               <button

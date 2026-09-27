@@ -43,8 +43,15 @@ export default function ProductCardTMobile({
 
   const productData: Product = {
     ...tmobileProduct,
+    title: live?.name || tmobileProduct.title,
+    description: live?.description || tmobileProduct.description,
+    features: live?.features && live.features.length > 0 ? live.features : tmobileProduct.features,
+    carrier: live?.category || tmobileProduct.carrier,
     salePrice: live ? live.price : tmobileProduct.salePrice,
     originalPrice: live?.originalPrice || tmobileProduct.originalPrice,
+    images: live?.image
+      ? [live.image, ...(tmobileProduct.images ? tmobileProduct.images.filter((img) => img !== live.image) : [])]
+      : tmobileProduct.images,
   };
 
   return (

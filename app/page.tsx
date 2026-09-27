@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -10,14 +11,15 @@ import FeaturesGrid from "./components/FeaturesGrid";
 import Testimonials from "./components/Testimonials";
 import PhotoReviews from "./components/PhotoReviews";
 import FAQAccordion from "./components/FAQAccordion";
-import CheckoutModal from "./components/CheckoutModal";
 import { useCart } from "./components/CartProvider";
 import { useProducts } from "./components/ProductsProvider";
 import Footer from "./components/Footer";
-import Chatbot from "./components/Chatbot";
-import SalesToast from "./components/SalesToast";
 import StatsCounterStrip from "./components/StatsCounterStrip";
 import Script from "next/script";
+
+const CheckoutModal = dynamic(() => import("./components/CheckoutModal"), { ssr: false });
+const Chatbot = dynamic(() => import("./components/Chatbot"), { ssr: false });
+const SalesToast = dynamic(() => import("./components/SalesToast"), { ssr: false });
 
 // Structured Product Data for Homepage
 const homeProducts: Product[] = [
@@ -262,16 +264,23 @@ export default function Home() {
   const { addToCart } = useCart();
   const { products: liveProducts } = useProducts();
 
-  // Merge live price updates from DB store into homepage product templates
+  // Merge live updates (name, description, features, category, image, prices) from DB store into homepage products
   const dynamicHomeProducts = homeProducts.map((p) => {
     const matched = liveProducts.find((lp) => lp.id === p.id);
     if (!matched) return p;
     return {
       ...p,
+      title: matched.name || p.title,
+      description: matched.description || p.description,
+      features: matched.features && matched.features.length > 0 ? matched.features : p.features,
+      carrier: matched.category || p.carrier,
       salePrice: matched.price,
       originalPrice: matched.originalPrice || matched.price * 1.5,
       rating: matched.rating || p.rating,
       reviewsCount: matched.reviewsCount || p.reviewsCount,
+      images: matched.image
+        ? [matched.image, ...(p.images ? p.images.filter((img) => img !== matched.image) : [])]
+        : p.images,
     };
   });
 

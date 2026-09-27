@@ -37,6 +37,7 @@ interface ProductItem {
   reviewsCount: number;
   image: string;
   description: string;
+  features?: string[];
   isBestSeller?: boolean;
 }
 

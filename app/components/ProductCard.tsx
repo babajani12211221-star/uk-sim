@@ -232,8 +232,9 @@ export default function ProductCard({
                   src={thumbnails[activeThumb] || thumbnails[0]}
                   alt={productTitle}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
                   className="object-cover transition-all duration-300"
-                  priority
                 />
               </div>
             </div>
@@ -318,18 +319,23 @@ export default function ProductCard({
             </p>
 
             {/* Features Bullet List */}
-            {product.features && product.features.length > 0 && (
-              <ul className="space-y-2 mb-6">
-                {product.features.map((feat, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-xs md:text-sm font-semibold text-slate-700">
-                    <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                    {feat}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="space-y-2 mb-6">
+              {(product.features && product.features.length > 0
+                ? product.features
+                : [
+                    "Pre-activated physical SIM card — ready for immediate use.",
+                    "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+                    "No monthly contracts or hidden subscription fees.",
+                  ]
+              ).map((feat, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-xs md:text-sm font-semibold text-slate-700">
+                  <span className="w-4 h-4 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                  </span>
+                  {feat}
+                </li>
+              ))}
+            </ul>
 
             {/* Price Display Row */}
             <div className="flex items-center gap-3 mb-6">

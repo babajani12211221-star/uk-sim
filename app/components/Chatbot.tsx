@@ -21,33 +21,33 @@ interface Message {
 
 const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: string[] }[] = [
   {
-    keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne"],
-    answer: "Here are our latest SIM prices with Cash on Delivery across Pakistan:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
-    quickReplies: ["Order SIM Now", "TikTok RPM SIM"],
+    keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne", "keemat", "paisa"],
+    answer: "Hamari latest SIM prices Cash on Delivery ke sath pooray Pakistan mein yeh hain:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
+    quickReplies: ["Abhi Order Karein", "TikTok RPM SIM"],
   },
   {
     keywords: ["tiktok", "live", "stream", "monetization"],
-    answer: "Yes! Our SIM cards unlock native TikTok LIVE & monetization without VPN!\n\nFor TikTok creators, we have a special:\n\n🇺🇸 USA TikTok RPM SIM — Only Rs. 2,000!\nTarget USA-only audience, increase your RPM/CPM earnings, and go LIVE with a genuine US number (+1).",
+    answer: "Jee bilkul! Hamari SIM cards bina VPN ke TikTok LIVE aur monetization unlock karti hain!\n\nTikTok creators ke liye khas offer:\n\n🇺🇸 USA TikTok RPM SIM — Sirf Rs. 2,000 mein!\nUS audience ko target karein, apni RPM/CPM earnings barhayein aur real US number (+1) se LIVE aayein.",
     quickReplies: ["TikTok RPM SIM", "SIM Packages"],
   },
   {
     keywords: ["rpm", "cpm", "earnings", "usa audience", "tiktok rpm", "target", "audience"],
-    answer: "🇺🇸 USA SIM Card for TikTok Audience Target & Increase RPM\n\nPrice: Rs. 2,000 only!\n\n✅ Target USA-only audience on TikTok\n✅ Increase RPM & CPM earnings\n✅ Go LIVE with genuine US number (+1)\n✅ No VPN needed — just insert & start earning\n✅ Cash on Delivery across Pakistan",
-    quickReplies: ["Order SIM Now", "SIM Packages"],
+    answer: "🇺🇸 USA SIM Card — TikTok Audience Target & RPM Earnings Barhayein\n\nKeemat: Sirf Rs. 2,000!\n\n✅ TikTok par sirf USA audience target karein\n✅ RPM & CPM earnings barhayein\n✅ Real US number (+1) se LIVE aayein\n✅ Koi VPN zaroori nahi — bas SIM dalein aur earning shuru karein\n✅ Cash on Delivery pooray Pakistan mein",
+    quickReplies: ["Abhi Order Karein", "SIM Packages"],
   },
   {
-    keywords: ["activate", "activation", "chalayein", "chale gi", "setup"],
-    answer: "SIM cards are pre-activated! Simply insert the SIM card into your unlocked phone, restart your device, and enable Roaming in your phone settings. It will connect to network automatically.",
+    keywords: ["activate", "activation", "chalayein", "chale gi", "setup", "kaise"],
+    answer: "SIM cards pehle se pre-activated hoti hain! Bas SIM card apne phone mein dalein, phone restart karein aur settings mein Roaming enable kar dein. Network khud-ba-khud connect ho jaye ga.",
     quickReplies: ["Delivery Time", "OTP Verification"],
   },
   {
-    keywords: ["delivery", "cod", "pakistan", "shipping", "days", "dino"],
-    answer: "We offer Cash on Delivery (COD) all over Pakistan! Orders usually deliver in 2-3 working days in major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan, etc.).",
-    quickReplies: ["Order SIM Now", "SIM Packages"],
+    keywords: ["delivery", "cod", "pakistan", "shipping", "days", "dino", "kab"],
+    answer: "Hum pooray Pakistan mein Cash on Delivery (COD) provide karte hain! Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan waghaira) mein 2 se 3 working days mein delivery ho jati hai.",
+    quickReplies: ["Abhi Order Karein", "SIM Packages"],
   },
   {
-    keywords: ["otp", "bank", "paypal", "wise", "stripe", "verification"],
-    answer: "Our SIMs receive 100% free incoming SMS OTPs in Pakistan for UK Banking apps, PayPal, Wise, Stripe, Telegram, and WhatsApp verification.",
+    keywords: ["otp", "bank", "paypal", "wise", "stripe", "verification", "sms"],
+    answer: "Hamari SIMs par UK Banking apps, PayPal, Wise, Stripe, Telegram aur WhatsApp verification ke liye 100% free incoming SMS OTPs aate hain.",
     quickReplies: ["SIM Packages"],
   },
 ];
@@ -56,18 +56,18 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome-1",
     sender: "bot",
-    text: "Assalam-o-Alaikum! 👋 Welcome to UK SIMs Pakistan. I am your 24/7 Virtual Assistant for UK & USA SIM cards.",
-    timestamp: "Just now",
+    text: "Assalam-o-Alaikum! 👋 UK SIMs Pakistan mein khush-amdeed. Main UK aur USA SIM cards ke liye aapka 24/7 Virtual Assistant hoon.",
+    timestamp: "Abhi",
   },
   {
     id: "welcome-2",
     sender: "bot",
-    text: "How can I help you today? Pick a quick question below or type your inquiry:",
-    timestamp: "Just now",
+    text: "Aaj main aapki kya madad kar sakta hoon? Neeche diye gaye sawalat par click karein ya apna sawal type karein:",
+    timestamp: "Abhi",
     quickReplies: [
       "SIM Packages & Prices",
       "TikTok Live Setup",
-      "How to Activate SIM",
+      "SIM Kaise Activate Karein",
       "Delivery & COD Info",
     ],
   },
@@ -108,15 +108,15 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
 
     // Process Bot Response
     setTimeout(() => {
-      let botResponse = "Thank you for reaching out! Please pick an option or ask any question about SIMs, prices, or delivery.";
-      let matchedReplies: string[] | undefined = ["SIM Packages", "Delivery & COD"];
+      let botResponse = "Rabta karne ka shukriya! Meharbani karke neeche se koi option select karein ya SIMs, prices aur delivery ke baare mein apna sawal pochein.";
+      let matchedReplies: string[] | undefined = ["SIM Packages", "Delivery & COD Info"];
 
       const lower = queryText.toLowerCase();
 
-      if (lower.includes("order") || lower.includes("buy")) {
+      if (lower.includes("order") || lower.includes("buy") || lower.includes("kharid")) {
         if (onOrderClick) {
           onOrderClick();
-          botResponse = "Opening checkout modal for you! Fill in your delivery address for Cash on Delivery.";
+          botResponse = "Aapke liye Checkout modal open kar diya hai! Cash on Delivery ke liye apna delivery address fill karein.";
           matchedReplies = undefined;
         }
       } else {
@@ -143,7 +143,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
   };
 
   const handleQuickReply = (reply: string) => {
-    if (reply === "Order SIM Now") {
+    if (reply === "Abhi Order Karein" || reply === "Order SIM Now") {
       if (onOrderClick) onOrderClick();
       setIsOpen(false);
       return;
@@ -207,7 +207,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-extrabold text-sm text-white tracking-tight">Vodafone Virtual Assistant</h3>
                   </div>
-                  <p className="text-[11px] font-medium text-red-100/90">Vodafone UK • 24/7 AI Support</p>
+                  <p className="text-[11px] font-medium text-red-100/90">Vodafone UK • 24/7 Assistant (Roman Urdu)</p>
                 </div>
               </div>
 
@@ -310,7 +310,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
             <div className="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
               <input
                 type="text"
-                placeholder="Ask about SIMs, price, TikTok..."
+                placeholder="SIMs, price, TikTok ke baare mein pochein..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}

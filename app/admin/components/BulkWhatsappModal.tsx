@@ -35,23 +35,23 @@ export default function BulkWhatsappModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-sans animate-in fade-in">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden flex flex-col ${
+        className={`w-full max-w-lg rounded-[24px] sm:rounded-[32px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
           isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
         }`}
       >
-        <div className="p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <MessageCircle className="w-5 h-5 text-white" />
-            <h2 className="text-base font-black">Bulk WhatsApp Broadcast ({selectedOrders.length} Customers)</h2>
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3">
+            <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[2.2] shrink-0" />
+            <h2 className="text-sm sm:text-base font-black">Bulk WhatsApp Broadcast ({selectedOrders.length} Customers)</h2>
           </div>
-          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer">
+          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4 text-xs">
+        <div className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex-1">
           <p className="text-slate-400 font-semibold">
             Send personalized broadcast messages sequentially to all selected customer phone numbers via WhatsApp Web API.
           </p>

@@ -41,6 +41,12 @@ export default function ProductFormModal({
     isBestSeller: false,
   });
 
+  const [featurePoints, setFeaturePoints] = useState<string[]>([
+    "Pre-activated physical SIM card — ready for immediate use.",
+    "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+    "No monthly contracts or hidden subscription fees.",
+  ]);
+
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [customCategoryText, setCustomCategoryText] = useState("");
   const [saving, setSaving] = useState(false);
@@ -52,6 +58,14 @@ export default function ProductFormModal({
     if (initialData) {
       const cat = initialData.category || "Vodafone UK";
       const isCustom = Boolean(cat) && !PREDEFINED_CATEGORIES.includes(cat);
+      const feats = initialData.features && initialData.features.length > 0
+        ? [initialData.features[0] || "", initialData.features[1] || "", initialData.features[2] || ""]
+        : [
+            "Pre-activated physical SIM card — ready for immediate use.",
+            "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+            "No monthly contracts or hidden subscription fees.",
+          ];
+
       setProductForm({
         name: initialData.name || "",
         category: cat,
@@ -63,20 +77,22 @@ export default function ProductFormModal({
         description: initialData.description || "",
         isBestSeller: Boolean(initialData.isBestSeller),
       });
+      setFeaturePoints(feats);
       setIsCustomCategory(isCustom);
       setCustomCategoryText(isCustom ? cat : "");
     } else {
       setProductForm({
         name: "",
         category: "Vodafone UK",
-        price: 3700,
-        originalPrice: 6000,
+        price: 0,
+        originalPrice: 0,
         rating: 5.0,
-        reviewsCount: 100,
-        image: "/product pictures/Vodafone_img1_202304.jpg",
+        reviewsCount: 0,
+        image: "",
         description: "",
         isBestSeller: false,
       });
+      setFeaturePoints(["", "", ""]);
       setIsCustomCategory(false);
       setCustomCategoryText("");
     }
@@ -137,6 +153,7 @@ export default function ProductFormModal({
       const finalForm = {
         ...productForm,
         category: isCustomCategory ? customCategoryText.trim() : productForm.category,
+        features: featurePoints.map((f) => f.trim()).filter(Boolean),
       };
 
       const res = await fetch(url, {
@@ -160,26 +177,28 @@ export default function ProductFormModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="max-w-2xl w-full rounded-[28px] p-6 sm:p-8 bg-white border border-slate-200/90 text-slate-900 shadow-2xl space-y-6 font-sans">
+    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden font-sans">
+      <div className={`max-w-2xl w-full rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 md:p-8 border shadow-2xl space-y-5 my-4 sm:my-8 transition-colors max-h-[92vh] flex flex-col ${
+        isDarkMode ? "bg-slate-900 border-slate-800 text-slate-100" : "bg-white border-slate-200/90 text-slate-900"
+      }`}>
         {/* Header */}
-        <div className="flex items-center justify-between border-b pb-4 border-slate-100">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-red-50 text-[#E60000] border border-red-100 font-black text-sm flex items-center justify-center shadow-2xs">
-              <Package className="w-5 h-5 text-[#E60000]" />
-            </div>
+        <div className={`flex items-center justify-between border-b pb-4 shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
+          <div className="flex items-center gap-3">
+            <Package className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
             <div>
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">
+              <h3 className={`text-lg sm:text-xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                 {editingProductId ? "Edit SIM Product" : "Add New SIM Product"}
               </h3>
-              <p className="text-xs text-slate-500 font-medium">
-                Configure SIM offer, carrier branding, and dynamic price
+              <p className={`text-[11px] sm:text-xs font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
+                Configure SIM offer, description, carrier branding, and dynamic price
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-2 rounded-xl transition-colors cursor-pointer"
+            className={`p-2 rounded-xl transition-colors cursor-pointer shrink-0 ${
+              isDarkMode ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            }`}
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -187,16 +206,16 @@ export default function ProductFormModal({
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-xs font-bold flex items-center gap-2">
+          <div className="p-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-xs font-bold flex items-center gap-2 shrink-0">
             <span>⚠️</span>
             <span>{errorMsg}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs font-sans">
+        <form onSubmit={handleSubmit} className="space-y-4 text-xs font-sans overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex-1 pr-1">
           {/* SIM Package Name */}
           <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-700">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               SIM Package Name
             </label>
             <input
@@ -205,14 +224,18 @@ export default function ProductFormModal({
               placeholder="e.g. Official Vodafone UK Pay-As-You-Go SIM Card"
               value={productForm.name}
               onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-              className="w-full bg-white border border-slate-200 text-slate-900 text-xs font-semibold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all placeholder:text-slate-400"
+              className={`w-full text-xs font-semibold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                isDarkMode
+                  ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
+                  : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+              }`}
             />
           </div>
 
           {/* Carrier, Sale Price, and Discount Offer */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-700">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Carrier Category
               </label>
               <select
@@ -229,7 +252,9 @@ export default function ProductFormModal({
                     setProductForm((prev) => ({ ...prev, category: val }));
                   }
                 }}
-                className="w-full bg-white border border-slate-200 text-slate-900 text-xs font-bold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer"
+                className={`w-full text-xs font-bold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer ${
+                  isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+                }`}
               >
                 <option value="Vodafone UK">Vodafone UK</option>
                 <option value="T-Mobile USA">T-Mobile USA</option>
@@ -248,20 +273,23 @@ export default function ProductFormModal({
                     setCustomCategoryText(text);
                     setProductForm((prev) => ({ ...prev, category: text }));
                   }}
-                  className="w-full mt-2 bg-white border border-slate-200 text-slate-900 rounded-2xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] shadow-2xs"
+                  className={`w-full mt-2 rounded-2xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] shadow-2xs ${
+                    isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+                  }`}
                 />
               )}
             </div>
 
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-700">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Sale Price (PKR)
               </label>
               <input
                 type="number"
                 required
                 min={100}
-                value={productForm.price}
+                placeholder="e.g. 3700"
+                value={productForm.price || ""}
                 onChange={(e) => {
                   const newPrice = Number(e.target.value);
                   const currentPct = productForm.originalPrice > productForm.price
@@ -275,12 +303,14 @@ export default function ProductFormModal({
                     originalPrice: calculatedOriginal > newPrice ? calculatedOriginal : Math.round(newPrice * 1.5),
                   }));
                 }}
-                className="w-full bg-white border border-slate-200 text-slate-900 text-xs font-bold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all font-mono"
+                className={`w-full text-xs font-bold rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all font-mono ${
+                  isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+                }`}
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-700">
+              <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                 Discount Offer (% OFF)
               </label>
               <select
@@ -299,7 +329,9 @@ export default function ProductFormModal({
                     originalPrice: newOriginal,
                   }));
                 }}
-                className="w-full bg-red-50/60 border border-red-200 text-[#E60000] text-xs font-black rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer"
+                className={`w-full border text-[#E60000] text-xs font-black rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer ${
+                  isDarkMode ? "bg-red-950/30 border-red-900/50" : "bg-red-50/60 border-red-200"
+                }`}
               >
                 <option value={0}>0% OFF (No Discount)</option>
                 <option value={10}>10% OFF</option>
@@ -316,7 +348,7 @@ export default function ProductFormModal({
               {productForm.originalPrice > productForm.price && (
                 <div className="mt-1.5 text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
                   <span>Original:</span>
-                  <span className="line-through text-slate-700 font-bold font-mono">
+                  <span className={`line-through font-bold font-mono ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
                     Rs. {productForm.originalPrice.toLocaleString()}
                   </span>
                 </div>
@@ -324,14 +356,67 @@ export default function ProductFormModal({
             </div>
           </div>
 
+          {/* SIM Package Description */}
+          <div>
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
+              Product Description
+            </label>
+            <textarea
+              rows={2}
+              placeholder="Enter detailed description of the SIM package (e.g. OTP verification support, roaming features, compatibility, delivery notes)..."
+              value={productForm.description}
+              onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
+              className={`w-full text-xs font-medium rounded-2xl px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all resize-y ${
+                isDarkMode
+                  ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
+                  : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+              }`}
+            />
+          </div>
+
+          {/* 3 Checkmark Feature Bullet Points */}
+          <div className="space-y-2">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
+              3 Feature Highlight Bullet Points (Checkmarks)
+            </label>
+            <div className="space-y-2">
+              {[0, 1, 2].map((idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                    ✓
+                  </span>
+                  <input
+                    type="text"
+                    placeholder={`Point ${idx + 1} (e.g. Pre-activated physical SIM card)...`}
+                    value={featurePoints[idx] || ""}
+                    onChange={(e) => {
+                      const updated = [...featurePoints];
+                      updated[idx] = e.target.value;
+                      setFeaturePoints(updated);
+                    }}
+                    className={`flex-1 text-xs font-semibold rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                      isDarkMode
+                        ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
+                        : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
+                    }`}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Product Image & Preview */}
           <div>
-            <label className="block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 text-slate-700">
+            <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               Product Image &amp; Preview
             </label>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-[#F8FAFC]">
+            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border ${
+              isDarkMode ? "bg-slate-800/50 border-slate-700" : "bg-[#F8FAFC] border-slate-200"
+            }`}>
               {/* Image Preview Thumbnail */}
-              <div className="w-20 h-20 rounded-2xl overflow-hidden border border-slate-200 bg-white shrink-0 flex items-center justify-center relative shadow-xs">
+              <div className={`w-20 h-20 rounded-2xl overflow-hidden border shrink-0 flex items-center justify-center relative shadow-xs ${
+                isDarkMode ? "border-slate-700 bg-slate-800" : "border-slate-200 bg-white"
+              }`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={productForm.image || "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg"}
@@ -345,16 +430,18 @@ export default function ProductFormModal({
 
               {/* Controls & Path */}
               <div className="flex-1 w-full space-y-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   <input
                     type="text"
                     required
                     placeholder="/uploads/my-sim.jpg or https://..."
                     value={productForm.image}
                     onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
-                    className="flex-1 bg-white border border-slate-200 text-slate-900 text-xs font-mono font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all"
+                    className={`flex-1 text-xs font-mono font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                      isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+                    }`}
                   />
-                  <label className="bg-slate-900 hover:bg-black text-white text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer transition-all flex items-center gap-2 shrink-0 shadow-xs active:scale-[0.98]">
+                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-full cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
                     {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -362,12 +449,12 @@ export default function ProductFormModal({
                 </div>
 
                 {uploadSuccess && (
-                  <p className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg inline-flex items-center gap-1.5">
+                  <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 px-3 py-1 rounded-lg inline-flex items-center gap-1.5">
                     <span>✓</span> Image uploaded and updated successfully!
                   </p>
                 )}
                 {!uploadSuccess && (
-                  <p className="text-[11px] text-slate-500 font-medium">
+                  <p className={`text-[11px] font-medium ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
                     Supports JPG, PNG, WEBP, SVG up to 15MB. Image automatically saves to server storage.
                   </p>
                 )}
@@ -376,18 +463,20 @@ export default function ProductFormModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <div className={`flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-4 border-t shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all cursor-pointer shadow-2xs"
+              className={`px-6 py-2.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+                isDarkMode ? "bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300" : "bg-white border-slate-200 hover:bg-slate-50 text-slate-700"
+              }`}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-full transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center gap-2"
+              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-full transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
               <span>{saving ? "Saving..." : "Save Product"}</span>

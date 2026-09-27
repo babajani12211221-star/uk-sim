@@ -34,30 +34,33 @@ export default function OrderDetailModal({
   if (!order) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 font-sans animate-in fade-in">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
+        className={`w-full max-w-2xl rounded-[24px] sm:rounded-[32px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
           }`}
       >
         {/* Header */}
-        <div className="p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs">
-          <div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-white/80">
-              SIM Order Specification
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs shrink-0">
+          <div className="flex items-center gap-3">
+            <Package className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[2.2] shrink-0" />
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-widest text-white/80">
+                SIM Order Specification
+              </div>
+              <h2 className="text-lg sm:text-xl font-black font-mono">#{order.id}</h2>
             </div>
-            <h2 className="text-xl font-black font-mono">#{order.id}</h2>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => onPrintLabel(order)}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer"
+              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0"
               title="Print Courier Shipping Slip"
             >
               <Printer className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer"
+              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -65,7 +68,7 @@ export default function OrderDetailModal({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-y-6 flex-1">
           {/* Status Bar */}
           <div
             className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${isDarkMode ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80"

@@ -30,7 +30,7 @@ export default function ShippingLabelModal({
   });
 
   return (
-    <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 transition-all duration-300 animate-in fade-in">
+    <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 transition-all duration-300 animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <style jsx global>{`
         @media print {
           @page {
@@ -68,18 +68,16 @@ export default function ShippingLabelModal({
         }
       `}</style>
 
-      <div className={`max-w-xl w-full rounded-[32px] p-6 sm:p-8 border space-y-6 shadow-2xl animate-in zoom-in-95 duration-200 ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"}`}>
-        <div className="flex items-center justify-between border-b pb-4 border-slate-200/40 no-print">
+      <div className={`max-w-xl w-full rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 border space-y-5 sm:space-y-6 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden flex flex-col ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"}`}>
+        <div className="flex items-center justify-between border-b pb-4 border-slate-200/40 no-print shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-red-100 text-[#E60000] font-black text-sm flex items-center justify-center shadow-xs">
-              <Printer className="w-5 h-5 text-[#E60000]" />
-            </div>
+            <Printer className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
             <div>
-              <h3 className="text-base font-black tracking-tight">Print Courier Shipping Label</h3>
-              <p className="text-xs text-slate-400 font-medium">Standard Dispatch Slip for TCS / M&P Courier</p>
+              <h3 className="text-base sm:text-lg font-black tracking-tight">Print Courier Shipping Label</h3>
+              <p className="text-[11px] sm:text-xs text-slate-400 font-medium">Standard Dispatch Slip for TCS / M&amp;P Courier</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-2 rounded-xl cursor-pointer">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-2 rounded-xl cursor-pointer shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>

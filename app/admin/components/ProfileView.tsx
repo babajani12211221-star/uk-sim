@@ -451,8 +451,9 @@ export default function ProfileView({
                         isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                       }`}
                     />
-                    <label className="px-3 py-2.5 bg-slate-900 dark:bg-slate-700 text-white rounded-2xl text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5" />
+                    <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-4 py-2.5 rounded-full cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                      {uploadingAvatar ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                      <span>{uploadingAvatar ? "Uploading..." : "Upload Image"}</span>
                       <input type="file" accept="image/*" onChange={handleAvatarFileUpload} className="hidden" />
                     </label>
                   </div>
@@ -472,8 +473,9 @@ export default function ProfileView({
                         isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                       }`}
                     />
-                    <label className="px-3 py-2.5 bg-[#E60000] text-white rounded-2xl text-xs font-bold cursor-pointer shrink-0 flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5" />
+                    <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-4 py-2.5 rounded-full cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                      {uploadingCover ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                      <span>{uploadingCover ? "Uploading..." : "Upload Image"}</span>
                       <input type="file" accept="image/*" onChange={handleCoverFileUpload} className="hidden" />
                     </label>
                   </div>
