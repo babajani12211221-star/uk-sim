@@ -7,11 +7,6 @@ import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 
 const photoReviews = [
   {
-    src: "/reviews/WhatsApp Image 2026-08-01 at 10.00.15 AM (1).jpeg",
-    title: "Vodafone UK SIM Delivered",
-    location: "Karachi, Sindh",
-  },
-  {
     src: "/reviews/WhatsApp Image 2026-08-01 at 10.00.15 AM.jpeg",
     title: "Customer Unboxing Proof",
     location: "Lahore, Punjab",
