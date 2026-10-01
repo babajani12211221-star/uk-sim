@@ -2,17 +2,15 @@ import { PrismaClient } from "@prisma/client";
 
 let dbUrl = process.env.DATABASE_URL || "";
 
-// Auto-sanitize to force Port 5432 direct session pooler for Supabase (Prisma needs direct connection, not pgbouncer)
-if (dbUrl.includes("6543") || dbUrl.includes("pgbouncer")) {
-  dbUrl = dbUrl
-    .replace(":6543", ":5432")
-    .replace("?pgbouncer=true", "")
-    .replace("&pgbouncer=true", "");
+// If using Supabase connection pooler (port 6543), ensure pgbouncer=true is set
+if (dbUrl.includes("6543") && !dbUrl.includes("pgbouncer=true")) {
+  dbUrl += dbUrl.includes("?") ? "&pgbouncer=true" : "?pgbouncer=true";
 }
 
 if (dbUrl) {
+  // Use connection_limit=3 for serverless environments (Vercel) to avoid exhausting pool
   if (!dbUrl.includes("connection_limit")) {
-    dbUrl += dbUrl.includes("?") ? "&connection_limit=20" : "?connection_limit=20";
+    dbUrl += dbUrl.includes("?") ? "&connection_limit=3" : "?connection_limit=3";
   }
   if (!dbUrl.includes("connect_timeout")) {
     dbUrl += "&connect_timeout=15";
@@ -22,8 +20,7 @@ if (dbUrl) {
   }
 }
 
-
-const globalForPrisma = global as unknown as { prisma?: PrismaClient };
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 export const prisma =
   globalForPrisma.prisma ||
@@ -36,8 +33,4 @@ export const prisma =
     log: ["error"],
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
-
-
-
-
+globalForPrisma.prisma = prisma;
