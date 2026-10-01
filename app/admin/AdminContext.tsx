@@ -122,6 +122,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   // Authentication & Layout State
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCityFilter, setSelectedCityFilter] = useState("all");
   const [selectedDateFilter, setSelectedDateFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -652,37 +653,80 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   return (
     <AdminContext.Provider value={contextValue}>
       <div
-        className={`h-screen w-screen overflow-hidden p-2 sm:p-3 lg:p-4 font-sans flex items-stretch transition-colors duration-300 ${
+        className={`h-screen w-screen overflow-hidden p-1.5 sm:p-3 lg:p-4 font-sans flex items-stretch transition-colors duration-300 ${
           isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-[#EEF2F6] text-slate-900"
         }`}
       >
-        <AdminSidebar
-          activeTab={pathname.replace("/admin/", "").replace("/admin", "dashboard")}
-          setActiveTab={(tab) => {
-            if (tab === "dashboard") router.push("/admin/dashboard");
-            else if (tab === "orders" || tab === "pending" || tab === "dispatched" || tab === "delivered") {
-              if (tab === "orders") router.push("/admin/orders");
-              else router.push(`/admin/orders?status=${tab}`);
-            } else {
-              router.push(`/admin/${tab}`);
-            }
-          }}
-          sidebarCollapsed={sidebarCollapsed}
-          setSidebarCollapsed={setSidebarCollapsed}
-          isDarkMode={isDarkMode}
-          ordersCount={orders.length}
-          pendingCount={pendingCount}
-          dispatchedCount={dispatchedCount}
-          deliveredCount={deliveredCount}
-          productsCount={products.length}
-          blogsCount={blogs.length}
-          profileName={profileName}
-          profileTitle={profileTitle}
-          profileAvatarUrl={profileAvatarUrl}
-          onLogout={handleAdminLogout}
-        />
+        {/* Desktop Fixed Sidebar */}
+        <div className="hidden lg:flex shrink-0 h-full">
+          <AdminSidebar
+            activeTab={pathname.replace("/admin/", "").replace("/admin", "dashboard")}
+            setActiveTab={(tab) => {
+              if (tab === "dashboard") router.push("/admin/dashboard");
+              else if (tab === "orders" || tab === "pending" || tab === "dispatched" || tab === "delivered") {
+                if (tab === "orders") router.push("/admin/orders");
+                else router.push(`/admin/orders?status=${tab}`);
+              } else {
+                router.push(`/admin/${tab}`);
+              }
+            }}
+            sidebarCollapsed={sidebarCollapsed}
+            setSidebarCollapsed={setSidebarCollapsed}
+            isDarkMode={isDarkMode}
+            ordersCount={orders.length}
+            pendingCount={pendingCount}
+            dispatchedCount={dispatchedCount}
+            deliveredCount={deliveredCount}
+            productsCount={products.length}
+            blogsCount={blogs.length}
+            profileName={profileName}
+            profileTitle={profileTitle}
+            profileAvatarUrl={profileAvatarUrl}
+            onLogout={handleAdminLogout}
+          />
+        </div>
 
-        <div className="flex-1 min-w-0 h-full ml-0 lg:ml-4 flex flex-col space-y-3.5 overflow-hidden">
+        {/* Mobile Slide-over Drawer with Backdrop */}
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden font-sans">
+            <div
+              className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <div className="fixed inset-y-0 left-0 w-[280px] max-w-[85vw] p-2.5 z-50 animate-in slide-in-from-left duration-250 flex">
+              <AdminSidebar
+                activeTab={pathname.replace("/admin/", "").replace("/admin", "dashboard")}
+                setActiveTab={(tab) => {
+                  setMobileMenuOpen(false);
+                  if (tab === "dashboard") router.push("/admin/dashboard");
+                  else if (tab === "orders" || tab === "pending" || tab === "dispatched" || tab === "delivered") {
+                    if (tab === "orders") router.push("/admin/orders");
+                    else router.push(`/admin/orders?status=${tab}`);
+                  } else {
+                    router.push(`/admin/${tab}`);
+                  }
+                }}
+                sidebarCollapsed={false}
+                setSidebarCollapsed={setSidebarCollapsed}
+                isDarkMode={isDarkMode}
+                ordersCount={orders.length}
+                pendingCount={pendingCount}
+                dispatchedCount={dispatchedCount}
+                deliveredCount={deliveredCount}
+                productsCount={products.length}
+                blogsCount={blogs.length}
+                profileName={profileName}
+                profileTitle={profileTitle}
+                profileAvatarUrl={profileAvatarUrl}
+                onLogout={handleAdminLogout}
+                isMobile={true}
+                onCloseMobile={() => setMobileMenuOpen(false)}
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="flex-1 min-w-0 h-full ml-0 lg:ml-4 flex flex-col space-y-2 sm:space-y-3.5 overflow-hidden">
           <AdminHeader
             isDarkMode={isDarkMode}
             onToggleTheme={() => setIsDarkMode((prev) => !prev)}
@@ -714,10 +758,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             onLogout={handleAdminLogout}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
           />
 
           <main
-            className={`flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border p-6 sm:p-8 rounded-[36px] shadow-xs space-y-6 transition-colors duration-300 ${
+            className={`flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border p-3 sm:p-5 lg:p-8 rounded-2xl sm:rounded-[32px] lg:rounded-[36px] shadow-xs space-y-4 sm:space-y-6 transition-colors duration-300 ${
               isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
 import CartProvider from "./components/CartProvider";
@@ -21,6 +21,13 @@ const outfit = Outfit({
 
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
 const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+
+export const viewport: Viewport = {
+  themeColor: "#E60000",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

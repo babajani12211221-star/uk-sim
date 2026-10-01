@@ -13,6 +13,7 @@ import {
   VolumeX,
   CheckCheck,
   Trash2,
+  Menu,
 } from "lucide-react";
 import { AdminNotif } from "../AdminContext";
 
@@ -43,6 +44,7 @@ interface AdminHeaderProps {
   searchQuery: string;
   setSearchQuery: (val: string) => void;
   onLogout: () => void;
+  onOpenMobileMenu?: () => void;
 }
 
 function groupNotificationsByTime(notifs: AdminNotif[]) {
@@ -102,6 +104,7 @@ export default function AdminHeader({
   searchQuery,
   setSearchQuery,
   onLogout,
+  onOpenMobileMenu,
 }: AdminHeaderProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -117,44 +120,58 @@ export default function AdminHeader({
     <header className="w-full font-sans">
       {/* 1. OUTER CONTAINER CARD (Floating Navbar Frame) */}
       <div
-        className={`w-full rounded-[28px] border p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xs transition-all duration-300 ${
+        className={`w-full rounded-2xl sm:rounded-[28px] border p-2.5 sm:p-4 lg:p-5 flex items-center justify-between gap-2 sm:gap-4 shadow-xs transition-all duration-300 ${
           isDarkMode
             ? "bg-[#111827] border-slate-800 text-white"
             : "bg-white border-slate-200/80 text-slate-900"
         }`}
       >
+        {/* Mobile Hamburger Button */}
+        <button
+          type="button"
+          onClick={onOpenMobileMenu}
+          aria-label="Open Mobile Menu"
+          className={`lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 border shadow-2xs transition-all cursor-pointer ${
+            isDarkMode
+              ? "bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700"
+              : "bg-white border-slate-200/80 text-slate-700 hover:bg-slate-100"
+          }`}
+        >
+          <Menu className="w-4.5 h-4.5" />
+        </button>
+
         {/* 2. SEARCH PILL INPUT (Left / Center) */}
-        <div className="relative flex-1 max-w-xs sm:max-w-md flex items-center">
-          <Search className="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none z-10" />
+        <div className="relative flex-1 min-w-0 max-w-full sm:max-w-md flex items-center">
+          <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-3 sm:left-4 pointer-events-none z-10" />
           <input
             type="text"
-            placeholder="Search SIM orders (#VOD-1082, Phone, City)..."
+            placeholder="Search orders..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full rounded-full pl-11 pr-12 py-2.5 text-xs font-semibold shadow-2xs border focus:outline-none focus:ring-2 focus:ring-red-500 transition-all ${
+            className={`w-full rounded-full pl-9 sm:pl-11 pr-3 sm:pr-12 py-2 sm:py-2.5 text-xs font-semibold shadow-2xs border focus:outline-none focus:ring-2 focus:ring-red-500 transition-all ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400 focus:bg-slate-800"
                 : "bg-white border-slate-200/80 text-slate-900 placeholder-slate-400 focus:bg-white"
             }`}
           />
-          <kbd className="absolute right-4 text-[10px] font-mono font-black text-slate-400 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-2 py-0.5 rounded-md pointer-events-none">
+          <kbd className="hidden sm:inline-block absolute right-4 text-[10px] font-mono font-black text-slate-400 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-2 py-0.5 rounded-md pointer-events-none">
             ⌘F
           </kbd>
         </div>
 
         {/* 3. RIGHT ACTION CONTROLS & PROFILE STACK */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Data Refresh Sync Button */}
           <button
             onClick={onRefreshData}
             title="Refresh Orders Data"
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ${
+            className={`w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
                 : "bg-white border-slate-200/80 text-slate-600 hover:bg-slate-100"
             }`}
           >
-            <RefreshCw className={`w-4 h-4 ${loading || productLoading ? "animate-spin text-[#E60000]" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loading || productLoading ? "animate-spin text-[#E60000]" : ""}`} />
           </button>
 
           {/* Notifications Bell Button */}
@@ -162,13 +179,13 @@ export default function AdminHeader({
             <button
               onClick={() => setShowNotificationsModal(!showNotificationsModal)}
               title="Live Order Notifications"
-              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer relative border shadow-2xs ${
+              className={`w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer relative border shadow-2xs ${
                 isDarkMode
                   ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
                   : "bg-white border-slate-200/80 text-slate-600 hover:bg-slate-100"
               }`}
             >
-              <Bell className="w-4.5 h-4.5" />
+              <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               {mounted && unreadNotifCount > 0 && (
                 <span className="w-2.5 h-2.5 rounded-full bg-red-600 absolute -top-0.5 -right-0.5 border border-white dark:border-slate-800 animate-pulse" />
               )}
@@ -176,7 +193,7 @@ export default function AdminHeader({
 
             {/* Notifications Popover Drawer - Pure White Theme with Perfect Alignment */}
             {showNotificationsModal && (
-              <div className="absolute -right-16 sm:-right-28 top-14 w-80 sm:w-96 bg-white border border-slate-200/90 rounded-3xl shadow-2xl z-50 overflow-hidden font-sans animate-in fade-in slide-in-from-top-2">
+              <div className="fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:-right-16 sm:top-14 w-auto sm:w-96 bg-white border border-slate-200/90 rounded-3xl shadow-2xl z-50 overflow-hidden font-sans animate-in fade-in slide-in-from-top-2 max-h-[80vh] flex flex-col">
                 <div className="p-4 bg-[#E60000] text-white flex items-center justify-between shadow-xs">
                   <div className="flex items-center gap-2">
                     <Bell className="w-4 h-4 text-white" />
@@ -304,23 +321,23 @@ export default function AdminHeader({
           <button
             onClick={onToggleTheme}
             title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ${
+            className={`w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-amber-400 hover:bg-slate-700"
                 : "bg-white border-slate-200/80 text-slate-600 hover:bg-slate-100"
             }`}
           >
-            {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+            {isDarkMode ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600" />}
           </button>
 
           {/* User Profile Section with subtle left border line */}
-          <div className="pl-3 border-l border-slate-200 dark:border-slate-800 flex items-center gap-3">
+          <div className="pl-1.5 sm:pl-3 border-l border-slate-200 dark:border-slate-800 flex items-center gap-1.5 sm:gap-3">
             <button
               onClick={onOpenProfileTab}
-              className="flex items-center gap-3 text-left cursor-pointer hover:opacity-90 transition-all group"
+              className="flex items-center gap-2 sm:gap-3 text-left cursor-pointer hover:opacity-90 transition-all group"
             >
               {/* Circular Avatar */}
-              <div className="w-10 h-10 rounded-full bg-[#E60000] text-white font-black text-xs flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+              <div className="w-8.5 h-8.5 sm:w-10 sm:h-10 rounded-full bg-[#E60000] text-white font-black text-xs flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
                 {profileAvatarUrl ? (
                   <img src={profileAvatarUrl} alt={displayName} className="w-full h-full object-cover" />
                 ) : (
@@ -328,7 +345,7 @@ export default function AdminHeader({
                 )}
               </div>
 
-              <div className="hidden sm:block text-left">
+              <div className="hidden md:block text-left">
                 <div className={`text-xs font-black leading-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                   {displayName}
                 </div>
@@ -342,13 +359,13 @@ export default function AdminHeader({
             <button
               onClick={onLogout}
               title="Sign Out of Admin Console"
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ml-1 ${
+              className={`w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border shadow-2xs ${
                 isDarkMode
                   ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
                   : "bg-white border-slate-200/80 text-slate-600 hover:bg-slate-100"
               }`}
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </div>
         </div>

@@ -7,6 +7,56 @@ import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 
 const photoReviews = [
   {
+    src: "/reviews/new1.jpeg",
+    title: "Official UK SIM Card Unboxing",
+    location: "Lahore, Punjab",
+  },
+  {
+    src: "/reviews/new 2.jpeg",
+    title: "Customer Parcel Received Proof",
+    location: "Karachi, Sindh",
+  },
+  {
+    src: "/reviews/new 3.jpeg",
+    title: "Verified Cash on Delivery Pack",
+    location: "Islamabad, ICT",
+  },
+  {
+    src: "/reviews/new 4.jpeg",
+    title: "TikTok LIVE & RPM Setup Done",
+    location: "Rawalpindi, Punjab",
+  },
+  {
+    src: "/reviews/new 5.jpeg",
+    title: "Original Sealed SIM Delivery",
+    location: "Faisalabad, Punjab",
+  },
+  {
+    src: "/reviews/new 6.jpeg",
+    title: "Vodafone UK Package Received",
+    location: "Peshawar, KPK",
+  },
+  {
+    src: "/reviews/new 7.jpeg",
+    title: "WhatsApp & Online Banking Verified",
+    location: "Multan, Punjab",
+  },
+  {
+    src: "/reviews/new 8.jpeg",
+    title: "Direct Doorstep Parcel Handover",
+    location: "Sialkot, Punjab",
+  },
+  {
+    src: "/reviews/new 9.jpeg",
+    title: "High RPM TikTok Creator SIM",
+    location: "Gujranwala, Punjab",
+  },
+  {
+    src: "/reviews/new 10.jpeg",
+    title: "UK Physical SIM Unboxed Successfully",
+    location: "Quetta, Balochistan",
+  },
+  {
     src: "/reviews/WhatsApp Image 2026-08-01 at 10.00.15 AM.jpeg",
     title: "Customer Unboxing Proof",
     location: "Lahore, Punjab",

@@ -21,34 +21,64 @@ interface Message {
 
 const KNOWLEDGE_BASE: { keywords: string[]; answer: string; quickReplies?: string[] }[] = [
   {
-    keywords: ["price", "cost", "pkg", "package", "kitnay", "rate", "kitne", "keemat", "paisa"],
-    answer: "Hamari latest SIM prices Cash on Delivery ke sath pooray Pakistan mein yeh hain:\n\n• Vodafone UK SIM: Rs. 3,700\n• T-Mobile USA SIM: Rs. 10,500\n• USA TikTok RPM SIM: Rs. 2,000",
-    quickReplies: ["Abhi Order Karein", "TikTok RPM SIM"],
+    keywords: ["legal", "illegal", "jaiz", "qanooni", "legitimate", "fraud", "ban", "allowed", "registered"],
+    answer: "Ji, ye SIM legal aur legitimate purposes ke liye use ki ja sakti hai, jaise business, company aur online platforms. SIM aapke apne ID/document par required verification ke baad register hogi. Fraud ya illegal use strictly prohibited hai.",
+    quickReplies: ["Business SIM", "TikTok Live Setup", "SIM Packages & Prices"],
   },
   {
-    keywords: ["tiktok", "live", "stream", "monetization"],
-    answer: "Jee bilkul! Hamari SIM cards bina VPN ke TikTok LIVE aur monetization unlock karti hain!\n\nTikTok creators ke liye khas offer:\n\n🇺🇸 USA TikTok RPM SIM — Sirf Rs. 2,000 mein!\nUS audience ko target karein, apni RPM/CPM earnings barhayein aur real US number (+1) se LIVE aayein.",
-    quickReplies: ["TikTok RPM SIM", "SIM Packages"],
+    keywords: ["tiktok live", "live option", "live kaise", "stream", "live stream", "tiktok setup"],
+    answer: "📱 TikTok LIVE Setup:\nPakistani SIM remove karke mobile switch off karein, UK SIM insert karke mobile on karein aur TikTok refresh karein. LIVE option account eligibility aur TikTok policy ke mutabiq show hoga.",
+    quickReplies: ["TikTok LIVE SIM", "SIM Number Check", "WhatsApp Verification"],
   },
   {
-    keywords: ["rpm", "cpm", "earnings", "usa audience", "tiktok rpm", "target", "audience"],
-    answer: "🇺🇸 USA SIM Card — TikTok Audience Target & RPM Earnings Barhayein\n\nKeemat: Sirf Rs. 2,000!\n\n✅ TikTok par sirf USA audience target karein\n✅ RPM & CPM earnings barhayein\n✅ Real US number (+1) se LIVE aayein\n✅ Koi VPN zaroori nahi — bas SIM dalein aur earning shuru karein\n✅ Cash on Delivery pooray Pakistan mein",
-    quickReplies: ["Abhi Order Karein", "SIM Packages"],
+    keywords: ["whatsapp", "wa code", "whatsapp verification", "timer", "missed call"],
+    answer: "💬 WhatsApp Verification:\nWhatsApp banate waqt SMS verification select karein. Call/missed-call verification se timer lag sakta hai.",
+    quickReplies: ["OTP SIM Info", "SIM Number Check"],
   },
   {
-    keywords: ["activate", "activation", "chalayein", "chale gi", "setup", "kaise"],
-    answer: "SIM cards pehle se pre-activated hoti hain! Bas SIM card apne phone mein dalein, phone restart karein aur settings mein Roaming enable kar dein. Network khud-ba-khud connect ho jaye ga.",
-    quickReplies: ["Delivery Time", "OTP Verification"],
+    keywords: ["number", "sim number", "code", "*99#", "*#100#", "number kaise", "mera number", "check number"],
+    answer: "🔢 SIM Number Check:\nSIM receive hone ke baad 1 hour wait karein, phir *99# ya *#100# dial karke number check karein. Code network ke mutabiq different ho sakta hai.",
+    quickReplies: ["Vodafone Package", "WhatsApp Verification"],
   },
   {
-    keywords: ["delivery", "cod", "pakistan", "shipping", "days", "dino", "kab"],
-    answer: "Hum pooray Pakistan mein Cash on Delivery (COD) provide karte hain! Major cities (Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Multan waghaira) mein 2 se 3 working days mein delivery ho jati hai.",
-    quickReplies: ["Abhi Order Karein", "SIM Packages"],
+    keywords: ["vodafone", "package", "vodafone.co.uk", "activation", "pkg", "setup"],
+    answer: "🌐 Vodafone Package Setup:\nSIM receive hone ke baad Vodafone.co.uk par jaakar registration aur package activation karein. Setup mein zaroorat ho to hum guide kar denge.",
+    quickReplies: ["Important Expiry Info", "SIM Number Check"],
   },
   {
-    keywords: ["otp", "bank", "paypal", "wise", "stripe", "verification", "sms"],
-    answer: "Hamari SIMs par UK Banking apps, PayPal, Wise, Stripe, Telegram aur WhatsApp verification ke liye 100% free incoming SMS OTPs aate hain.",
-    quickReplies: ["SIM Packages"],
+    keywords: ["otp sim", "otp", "amazon", "telegram", "sms receive", "verification sms"],
+    answer: "📩 OTP SIM Details:\nOTP SIM par WhatsApp, Amazon, TikTok, Telegram aur supported apps ke verification SMS receive kiye ja sakte hain.",
+    quickReplies: ["TikTok LIVE SIM", "Abhi Order Karein"],
+  },
+  {
+    keywords: ["tiktok live sim", "live sim", "otp nahi", "live wali sim"],
+    answer: "🔴 TikTok LIVE SIM:\nTikTok LIVE SIM TikTok LIVE/related use ke liye hoti hai. Is par OTP services available nahi hoti.",
+    quickReplies: ["OTP SIM Info", "TikTok Live Setup"],
+  },
+  {
+    keywords: ["business", "company", "business sim", "ecommerce", "stripe", "wise", "requirement"],
+    answer: "💼 Business SIM:\nAapke business model aur requirement ke mutabiq suitable UK/USA SIM provide ki jayegi.",
+    quickReplies: ["Kya SIM Legal Hai?", "Abhi Order Karein"],
+  },
+  {
+    keywords: ["suspend", "block", "band", "expire", "expiry", "2-3 months", "policy", "important", "validity", "inactivity"],
+    answer: "⚠️ Important Policy:\n2–3 months tak required package/usage na hone par network policy ke mutabiq SIM suspend ya block ho sakti hai.",
+    quickReplies: ["Vodafone Package", "SIM Packages & Prices"],
+  },
+  {
+    keywords: ["delivery", "days", "tracking", "track", "parcel", "kab milegi", "kab pohnchega", "shipping", "3-4", "cod"],
+    answer: "📦 Delivery Time & Tracking:\nOrder place karne ke baad parcel aam tor par 3–4 din mein deliver ho jata hai.\n\n🔎 Aap apna parcel hamari website par ja kar (/track) khud bhi easily track kar sakte hain.",
+    quickReplies: ["Abhi Order Karein", "SIM Packages & Prices"],
+  },
+  {
+    keywords: ["price", "cost", "rate", "kitne", "kitnay", "keemat", "paisa", "packages", "sim packages"],
+    answer: "Hamari latest SIMs Cash on Delivery ke sath pooray Pakistan mein available hain:\n\n• Vodafone UK SIM\n• T-Mobile USA SIM\n• USA TikTok RPM SIM\n\nAbhi order karne ke liye 'Abhi Order Karein' par click karein ya apna pasandida package select karein.",
+    quickReplies: ["Abhi Order Karein", "Kya SIM Legal Hai?"],
+  },
+  {
+    keywords: ["rpm", "cpm", "earnings", "usa audience", "tiktok rpm", "target"],
+    answer: "🇺🇸 USA SIM Card — TikTok Audience Target & RPM Earnings Barhayein:\n\n✅ TikTok par US audience target karein\n✅ RPM & CPM earnings barhayein\n✅ Real US number (+1) se LIVE aayein\n✅ Cash on Delivery pooray Pakistan mein",
+    quickReplies: ["Abhi Order Karein", "TikTok Live Setup"],
   },
 ];
 
@@ -56,19 +86,21 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome-1",
     sender: "bot",
-    text: "Assalam-o-Alaikum! 👋 UK SIMs Pakistan mein khush-amdeed. Main UK aur USA SIM cards ke liye aapka 24/7 Virtual Assistant hoon.",
+    text: "Assalam-o-Alaikum! 👋 UK SIMs Pakistan mein khush-amdeed. Main aapki madad ke liye 24/7 Customer Support par hazir hoon.",
     timestamp: "Abhi",
   },
   {
     id: "welcome-2",
     sender: "bot",
-    text: "Aaj main aapki kya madad kar sakta hoon? Neeche diye gaye sawalat par click karein ya apna sawal type karein:",
+    text: "Aaj main aapki kya madad kar sakta hoon? Neeche diye gaye options par click karein ya apna sawal Roman Urdu mein type karein:",
     timestamp: "Abhi",
     quickReplies: [
-      "SIM Packages & Prices",
+      "Kya SIM Legal Hai?",
       "TikTok Live Setup",
-      "SIM Kaise Activate Karein",
-      "Delivery & COD Info",
+      "WhatsApp Verification",
+      "SIM Number Check",
+      "Delivery & Tracking",
+      "SIM Packages & Prices",
     ],
   },
 ];
@@ -204,10 +236,7 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
                   <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#CC0000] rounded-full shadow-xs" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-extrabold text-sm text-white tracking-tight">Vodafone Virtual Assistant</h3>
-                  </div>
-                  <p className="text-[11px] font-medium text-red-100/90">Vodafone UK • 24/7 Assistant (Roman Urdu)</p>
+                  <h3 className="font-extrabold text-base text-white tracking-tight">Customer Support</h3>
                 </div>
               </div>
 

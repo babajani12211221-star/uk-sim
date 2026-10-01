@@ -16,8 +16,8 @@ import {
   LogOut,
   TrendingUp,
   FileText,
-  PanelLeftClose,
   PanelLeftOpen,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -37,6 +37,8 @@ interface AdminSidebarProps {
   profileTitle: string;
   profileAvatarUrl: string;
   onLogout: () => void;
+  isMobile?: boolean;
+  onCloseMobile?: () => void;
 }
 
 export default function AdminSidebar({
@@ -52,6 +54,8 @@ export default function AdminSidebar({
   productsCount,
   blogsCount = 0,
   onLogout,
+  isMobile = false,
+  onCloseMobile,
 }: AdminSidebarProps) {
   // Helper to render navigation item: INACTIVE items use simple clean icons, ACTIVE items get red circle icon + indicator line + pink pill background
   const renderNavItem = (
@@ -64,7 +68,10 @@ export default function AdminSidebar({
     return (
       <div key={tabKey} className="relative group">
         <button
-          onClick={() => setActiveTab(tabKey)}
+          onClick={() => {
+            setActiveTab(tabKey);
+            if (onCloseMobile) onCloseMobile();
+          }}
           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer relative outline-none focus:outline-none select-none ${isActive
               ? isDarkMode
                 ? "bg-slate-800 text-white shadow-xs font-black"
@@ -112,11 +119,13 @@ export default function AdminSidebar({
 
   return (
     <aside
-      className={`h-full overflow-y-auto transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-[36px] p-4 border shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${sidebarCollapsed ? "w-20" : "w-[270px]"
-        } ${isDarkMode
+      className={`h-full overflow-y-auto transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-[28px] sm:rounded-[36px] p-4 border shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+        isMobile ? "w-full" : sidebarCollapsed ? "w-20" : "w-[270px]"
+      } ${
+        isDarkMode
           ? "bg-[#111827] border-slate-800 text-white"
           : "bg-white border-slate-200/80 text-slate-900"
-        }`}
+      }`}
     >
       <div className="space-y-6">
         {/* Logo & Sidebar Toggle Header (Gemini Style with Hover Pill) */}
@@ -148,7 +157,7 @@ export default function AdminSidebar({
               </div>
             </div>
           ) : (
-            /* Expanded Header: Logo + "Close sidebar" icon button with hover pill */
+            /* Expanded Header: Logo + Optional mobile close button */
             <>
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-2xl bg-[#E60000] text-white flex items-center justify-center font-black shadow-md shadow-red-600/30 shrink-0">
@@ -164,30 +173,20 @@ export default function AdminSidebar({
                 </div>
               </div>
 
-              <div className="relative group">
+              {isMobile && onCloseMobile && (
                 <button
-                  onClick={() => setSidebarCollapsed(true)}
-                  aria-label="Close sidebar"
+                  type="button"
+                  onClick={onCloseMobile}
+                  aria-label="Close menu"
                   className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer border ${
                     isDarkMode
-                      ? "bg-slate-800/80 border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-700"
-                      : "bg-slate-100 border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-200"
+                      ? "bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
+                      : "bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <PanelLeftClose className="w-4 h-4" />
+                  <X className="w-4 h-4" />
                 </button>
-
-                {/* Hover Tooltip Pill "Close sidebar" */}
-                <div className="pointer-events-none absolute right-0 top-full mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 whitespace-nowrap">
-                  <div className={`px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-lg border ${
-                    isDarkMode
-                      ? "bg-slate-900 text-slate-100 border-slate-700"
-                      : "bg-slate-900 text-white border-slate-800"
-                  }`}>
-                    Close sidebar
-                  </div>
-                </div>
-              </div>
+              )}
             </>
           )}
         </div>

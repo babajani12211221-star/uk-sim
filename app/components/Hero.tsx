@@ -103,12 +103,20 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
             <span>SIM Card in Pakistan</span>
           </h1>
 
-          {/* Subheading */}
-          <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Enjoy hassle-free UK &amp; USA mobile access for banking, OTP verification,
-            TikTok Live streaming, and global connectivity. Fast express delivery
-            across Pakistan.
-          </p>
+          {/* Subheading & Verification Policy */}
+          <div className="max-w-2xl mx-auto mb-8 space-y-2.5">
+            <p className="text-sm md:text-base text-white/85 font-medium leading-relaxed">
+              UK &amp; USA SIMs sirf legal aur legitimate use ke liye provide ki jati hain. SIM aapke apne valid ID card/identification document par required verification ke baad register hogi.
+            </p>
+            <p className="text-xs md:text-sm text-white/70">
+              Aapke business model aur requirements ke mutabiq suitable SIM provide ki jayegi.
+            </p>
+            <div className="pt-1">
+              <span className="inline-block bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs md:text-xs px-3.5 py-1.5 rounded-lg font-medium shadow-xs">
+                ⚠️ 2–3 months tak package ya usage na hone par network policy ke mutabiq SIM suspend/block ho sakti hai.
+              </span>
+            </div>
+          </div>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
