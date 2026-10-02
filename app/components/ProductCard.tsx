@@ -211,7 +211,7 @@ export default function ProductCard({
             }`}
           >
             {/* Main Image Display */}
-            <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gray-100 shadow-lg border border-gray-100 flex items-center justify-center">
+            <div className="relative w-full aspect-square rounded-3xl overflow-hidden bg-white shadow-lg border border-gray-100 flex items-center justify-center p-2 sm:p-3">
               {product.badge || discountPercent > 0 ? (
                 <div className="absolute top-4 left-4 z-10 flex gap-2">
                   {product.badge && (
@@ -227,14 +227,14 @@ export default function ProductCard({
                 </div>
               ) : null}
 
-              <div className="relative w-full h-full min-h-[260px]">
+              <div className="relative w-full h-full">
                 <Image
                   src={thumbnails[activeThumb] || thumbnails[0]}
                   alt={productTitle}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
-                  className="object-cover transition-all duration-300"
+                  className="object-contain transition-all duration-300"
                 />
               </div>
             </div>

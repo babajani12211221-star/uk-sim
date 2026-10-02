@@ -318,12 +318,12 @@ export default function ProductDetailPage({
               {/* Left Column (6 Cols) - 3D Tilt Gallery */}
               <div className="lg:col-span-6 flex flex-col items-center">
                 <TiltContainer intensity={8} className="w-full">
-                  <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-xl group flex items-center justify-center">
+                  <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-xl group flex items-center justify-center p-2 sm:p-3">
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
                       priority
                     />
                   </div>

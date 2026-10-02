@@ -105,10 +105,10 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
 
           {/* Subheading & Verification Policy */}
           <div className="max-w-2xl mx-auto mb-8 space-y-2.5">
-            <p className="text-sm md:text-base text-white/85 font-medium leading-relaxed">
+            <p className="text-sm md:text-base text-white font-bold leading-relaxed drop-shadow-sm">
               UK &amp; USA SIMs sirf legal aur legitimate use ke liye provide ki jati hain. SIM aapke apne valid ID card/identification document par required verification ke baad register hogi.
             </p>
-            <p className="text-xs md:text-sm text-white/70">
+            <p className="text-xs md:text-sm text-white font-bold drop-shadow-sm">
               Aapke business model aur requirements ke mutabiq suitable SIM provide ki jayegi.
             </p>
             <div className="pt-1">
