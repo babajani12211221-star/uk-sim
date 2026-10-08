@@ -40,8 +40,8 @@ const homeProducts: Product[] = [
       "No OTP / SMS Verification Support",
     ],
     images: [
-      "/product pictures/tikotk 2 .jpeg",
-      "/product pictures/tiktok.jpeg",
+      "/1st card landing page/1.mp4",
+      "/1st card landing page/2.jpeg",
       "/product pictures/uk 1799.jpeg",
     ],
     isStock: true,
@@ -57,12 +57,9 @@ const homeProducts: Product[] = [
     description:
       "Works perfectly for TikTok Live in Pakistan, UK number verification for PayPal/Stripe, and international roaming without monthly contracts.",
     images: [
+      "/2nd card landin page/1.mp4",
       "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
       "/vodafone/WhatsApp Image 2026-08-04 at 3.18.07 AM.jpeg",
-      "/vodafone/WhatsApp Image 2026-08-04 at 3.19.15 AM.jpeg",
-      "/vodafone/WhatsApp Image 2026-08-04 at 3.20.28 AM.jpeg",
-      "/product pictures/Vodafone_img1_202304.jpg",
-      "/vodafone/WhatsApp Image 2026-08-01 at 10.00.16 AM (2).jpeg",
     ],
     isStock: true,
   },
@@ -278,8 +275,10 @@ export default function Home() {
       originalPrice: matched.originalPrice || matched.price * 1.5,
       rating: matched.rating || p.rating,
       reviewsCount: matched.reviewsCount || p.reviewsCount,
-      images: matched.image
-        ? [matched.image, ...(p.images ? p.images.filter((img) => img !== matched.image) : [])]
+      images: p.images && p.images.length > 0
+        ? p.images
+        : matched.image
+        ? [matched.image]
         : p.images,
     };
   });

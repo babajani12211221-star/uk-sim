@@ -10,6 +10,7 @@ import {
   ChevronRight,
   RefreshCw,
 } from "lucide-react";
+import { useRouter, usePathname } from "next/navigation";
 
 interface Message {
   id: string;
@@ -105,7 +106,9 @@ const INITIAL_MESSAGES: Message[] = [
   },
 ];
 
-export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void }) {
+export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?: () => void } = {}) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
@@ -146,11 +149,8 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
       const lower = queryText.toLowerCase();
 
       if (lower.includes("order") || lower.includes("buy") || lower.includes("kharid")) {
-        if (onOrderClick) {
-          onOrderClick();
-          botResponse = "Aapke liye Checkout modal open kar diya hai! Cash on Delivery ke liye apna delivery address fill karein.";
-          matchedReplies = undefined;
-        }
+        botResponse = "Tamam SIM packages dekhne aur apna order place karne ke liye hamare Products page par jayein ya neeche diye gaye button par click karein:";
+        matchedReplies = ["Abhi Order Karein", "SIM Packages & Prices"];
       } else {
         const match = KNOWLEDGE_BASE.find((kb) =>
           kb.keywords.some((kw) => lower.includes(kw))
@@ -176,8 +176,10 @@ export default function Chatbot({ onOrderClick }: { onOrderClick?: () => void })
 
   const handleQuickReply = (reply: string) => {
     if (reply === "Abhi Order Karein" || reply === "Order SIM Now") {
-      if (onOrderClick) onOrderClick();
       setIsOpen(false);
+      if (pathname !== "/products") {
+        router.push("/products");
+      }
       return;
     }
     handleSend(reply);

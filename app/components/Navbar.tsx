@@ -6,7 +6,6 @@ import {
   Menu,
   X,
   ShoppingCart,
-  Wifi,
   Heart,
   Search,
   ArrowRight,
@@ -172,28 +171,25 @@ export default function Navbar({
             <div className="flex items-center justify-between">
 
               {/* Left Brand Logo */}
-              <Link href="/" className="flex items-center gap-2.5 group">
+              <Link
+                href="/"
+                className="flex items-center group focus:outline-none"
+                aria-label="UK SIMs Pakistan"
+              >
                 <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-105 transition-all shadow-xs ${isTransparentTheme
-                    ? "bg-white/20 backdrop-blur-md text-white"
-                    : "bg-[#E60000] text-white"
+                  className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden transition-all duration-300 group-hover:scale-105 shadow-md flex items-center justify-center ${isTransparentTheme
+                    ? "ring-2 ring-white/90 shadow-black/20"
+                    : "ring-2 ring-slate-200/80 shadow-slate-300/40"
                     }`}
                 >
-                  <Wifi className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col">
-                  <span
-                    className={`text-lg font-black leading-tight tracking-tight transition-colors ${isTransparentTheme ? "text-white" : "text-slate-900"
-                      }`}
-                  >
-                    UK SIMs
-                  </span>
-                  <span
-                    className={`text-[10px] font-bold leading-none -mt-0.5 transition-colors ${isTransparentTheme ? "text-white/80" : "text-slate-500"
-                      }`}
-                  >
-                    Pakistan Store
-                  </span>
+                  <Image
+                    src="/android-chrome-512x512.png"
+                    alt="UK SIMs Pakistan"
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-contain"
+                    priority
+                  />
                 </div>
               </Link>
 

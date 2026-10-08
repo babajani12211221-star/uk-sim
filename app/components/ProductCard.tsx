@@ -2,8 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Star, Plus, Minus, Lock, ShoppingCart, Check } from "lucide-react";
+import { Star, Plus, Minus, Lock, ShoppingCart, Check, Play } from "lucide-react";
 import Image from "next/image";
+
+function isVideo(src?: string): boolean {
+  if (!src) return false;
+  const clean = src.split("?")[0].toLowerCase();
+  return clean.endsWith(".mp4") || clean.endsWith(".webm") || clean.endsWith(".ogg");
+}
 
 // ============================================================================
 // TypeScript Interface for Product
@@ -161,18 +167,23 @@ export default function ProductCard({
       ? [product.image]
       : ["/product pictures/Vodafone_img1_202304.jpg"];
 
-  // Auto-rotate thumbnails if multiple exist
+  // Auto-rotate thumbnails if multiple exist (skip auto-rotate when viewing video)
   useEffect(() => {
     if (thumbnails.length <= 1) return;
     const interval = setInterval(() => {
-      setActiveThumb((prev) => (prev + 1) % thumbnails.length);
-    }, 5000);
+      setActiveThumb((prev) => {
+        if (isVideo(thumbnails[prev])) return prev;
+        return (prev + 1) % thumbnails.length;
+      });
+    }, 6000);
     return () => clearInterval(interval);
-  }, [thumbnails.length]);
+  }, [thumbnails]);
+
+  const defaultCartImage = thumbnails.find((t) => !isVideo(t)) || thumbnails[0];
 
   const handleOrder = () => {
     const pkgLabel = `${productTitle} (Qty: ${quantity})`;
-    onOrderClick(pkgLabel, currentSalePrice, thumbnails[0], product.id, product.carrier);
+    onOrderClick(pkgLabel, currentSalePrice, defaultCartImage, product.id, product.carrier);
   };
 
   const handleCartClick = () => {
@@ -182,7 +193,7 @@ export default function ProductCard({
         name: productTitle,
         price: unitSalePrice,
         quantity,
-        image: thumbnails[0],
+        image: defaultCartImage,
         carrier: product.carrier,
       });
     } else {
@@ -195,6 +206,9 @@ export default function ProductCard({
   const whatsappMessage = encodeURIComponent(
     `Hi, I want to order ${productTitle} (Qty: ${quantity}) for Rs. ${currentSalePrice.toLocaleString()}. Please assist me.`
   );
+
+  const currentMedia = thumbnails[activeThumb] || thumbnails[0];
+  const activeIsVideo = isVideo(currentMedia);
 
   return (
     <section id={sectionId} className="py-12 sm:py-16 md:py-20 bg-white">
@@ -210,10 +224,10 @@ export default function ProductCard({
               layoutReverse ? "order-1 lg:order-2" : "order-1"
             }`}
           >
-            {/* Main Image Display */}
+            {/* Main Media Display (Image or Video) */}
             <div className="relative w-full aspect-square rounded-3xl overflow-hidden bg-white shadow-lg border border-gray-100 flex items-center justify-center p-2 sm:p-3">
               {product.badge || discountPercent > 0 ? (
-                <div className="absolute top-4 left-4 z-10 flex gap-2">
+                <div className="absolute top-4 left-4 z-10 flex gap-2 pointer-events-none">
                   {product.badge && (
                     <span className="bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
                       {product.badge}
@@ -227,39 +241,72 @@ export default function ProductCard({
                 </div>
               ) : null}
 
-              <div className="relative w-full h-full">
-                <Image
-                  src={thumbnails[activeThumb] || thumbnails[0]}
-                  alt={productTitle}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  loading="lazy"
-                  className="object-contain transition-all duration-300"
-                />
+              <div className="relative w-full h-full flex items-center justify-center">
+                {activeIsVideo ? (
+                  <video
+                    key={currentMedia}
+                    src={currentMedia}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    className="w-full h-full object-contain rounded-2xl bg-black/5"
+                  />
+                ) : (
+                  <Image
+                    src={currentMedia}
+                    alt={productTitle}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    loading="lazy"
+                    className="object-contain transition-all duration-300"
+                  />
+                )}
               </div>
             </div>
 
             {/* Thumbnail Navigation Row */}
             {thumbnails.length > 1 && (
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 w-full mt-4">
-                {thumbnails.map((imgSrc, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveThumb(idx)}
-                    className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      activeThumb === idx
-                        ? `${theme.accentBorder} scale-105 shadow-md`
-                        : "border-transparent opacity-80 hover:opacity-100 hover:border-gray-200"
-                    }`}
-                  >
-                    <Image
-                      src={imgSrc}
-                      alt={`${productTitle} thumbnail ${idx + 1}`}
-                      fill
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
+                {thumbnails.map((mediaSrc, idx) => {
+                  const isVid = isVideo(mediaSrc);
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveThumb(idx)}
+                      aria-label={`${productTitle} media ${idx + 1}`}
+                      className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                        activeThumb === idx
+                          ? `${theme.accentBorder} scale-105 shadow-md`
+                          : "border-transparent opacity-80 hover:opacity-100 hover:border-gray-200"
+                      }`}
+                    >
+                      {isVid ? (
+                        <div className="relative w-full h-full bg-slate-900 flex items-center justify-center">
+                          <video
+                            src={mediaSrc}
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover pointer-events-none"
+                          />
+                          <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+                            <div className="w-6 h-6 rounded-full bg-white/95 text-[#E60000] flex items-center justify-center shadow-md">
+                              <Play className="w-3 h-3 fill-current ml-0.5" />
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <Image
+                          src={mediaSrc}
+                          alt={`${productTitle} thumbnail ${idx + 1}`}
+                          fill
+                          className="object-cover"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </motion.div>

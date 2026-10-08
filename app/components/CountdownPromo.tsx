@@ -22,10 +22,10 @@ function pad(n: number) {
 }
 
 export default function CountdownPromo({
-  onOrderClick,
+  onOrderClick: _onOrderClick,
 }: {
-  onOrderClick: () => void;
-}) {
+  onOrderClick?: () => void;
+} = {}) {
   const [time, setTime] = useState(getTimeLeft);
 
   useEffect(() => {
@@ -102,9 +102,8 @@ export default function CountdownPromo({
 
           {/* Solid White CTA Button */}
           <motion.button
+            type="button"
             whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={onOrderClick}
             className="btn-ripple bg-white hover:bg-gray-100 text-[#0F172A] font-extrabold text-sm md:text-base px-10 py-4 rounded-xl shadow-2xl transition-all inline-flex items-center gap-2"
           >
             CLAIM YOUR SIM NOW
