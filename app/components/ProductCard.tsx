@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Star, Plus, Minus, Lock, ShoppingCart, Check, Play } from "lucide-react";
+import { Star, Plus, Minus, Lock, ShoppingCart, Check, Play, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 
 function isVideo(src?: string): boolean {
@@ -210,8 +210,60 @@ export default function ProductCard({
   const currentMedia = thumbnails[activeThumb] || thumbnails[0];
   const activeIsVideo = isVideo(currentMedia);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const cardSectionRef = useRef<HTMLElement>(null);
+  const [isCardMuted, setIsCardMuted] = useState(false);
+
+  // IntersectionObserver: when user scrolls to this card section, play WITH SOUND!
+  // When scrolled away, MUTE sound immediately so it stops!
+  useEffect(() => {
+    const sectionEl = cardSectionRef.current;
+    if (!sectionEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+
+        const video = videoRef.current;
+        if (!video) return;
+
+        if (isVisible) {
+          video.volume = 1;
+          video.muted = false;
+          setIsCardMuted(false);
+          video.play().catch(() => {
+            // Fallback if browser requires interaction first
+            video.muted = true;
+            setIsCardMuted(true);
+            video.play().catch(() => {});
+          });
+        } else {
+          // Scrolled out of view: mute sound immediately
+          video.muted = true;
+          setIsCardMuted(true);
+        }
+      },
+      { threshold: [0, 0.2, 0.35, 0.6, 1.0] }
+    );
+
+    observer.observe(sectionEl);
+    return () => observer.disconnect();
+  }, [activeThumb, currentMedia]);
+
+  const toggleCardSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsCardMuted(nextMuted);
+    if (!nextMuted) {
+      video.play().catch(() => {});
+    }
+  };
+
   return (
-    <section id={sectionId} className="py-12 sm:py-16 md:py-20 bg-white">
+    <section ref={cardSectionRef} id={sectionId} className="py-12 sm:py-16 md:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Product Image Showcase Column */}
@@ -243,16 +295,39 @@ export default function ProductCard({
 
               <div className="relative w-full h-full flex items-center justify-center">
                 {activeIsVideo ? (
-                  <video
-                    key={currentMedia}
-                    src={currentMedia}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    className="w-full h-full object-contain rounded-2xl bg-black/5"
-                  />
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    <video
+                      ref={videoRef}
+                      key={currentMedia}
+                      src={currentMedia}
+                      autoPlay
+                      loop
+                      playsInline
+                      className="w-full h-full object-contain rounded-2xl bg-black/5"
+                    />
+                    {/* Sound Control Button */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleCardSound();
+                      }}
+                      className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 shadow-md cursor-pointer transition-all"
+                      aria-label={isCardMuted ? "Unmute video" : "Mute video"}
+                    >
+                      {isCardMuted ? (
+                        <>
+                          <VolumeX className="w-3.5 h-3.5 text-red-400" />
+                          <span>Muted</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="w-3.5 h-3.5 text-green-400 animate-pulse" />
+                          <span>Sound On</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 ) : (
                   <Image
                     src={currentMedia}

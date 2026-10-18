@@ -1,16 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
-
-const slides = [
-  "/hero/1st.jpg",
-  "/hero/2nd.jpg",
-  "/hero/3rd.jpg",
-];
 
 const productTitles = [
   {
@@ -28,17 +21,11 @@ const productTitles = [
 ];
 
 export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
-  const [current, setCurrent] = useState(0);
   const [productIndex, setProductIndex] = useState(0);
-
-  const nextSlide = useCallback(() => {
-    setCurrent((prev) => (prev + 1) % slides.length);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(nextSlide, 3000);
-    return () => clearInterval(timer);
-  }, [nextSlide]);
+  const [isMuted, setIsMuted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const inViewRef = useRef(true);
 
   useEffect(() => {
     const productTimer = setInterval(() => {
@@ -47,33 +34,140 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
     return () => clearInterval(productTimer);
   }, []);
 
+  // Autoplay with sound on load + user gesture fallback
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.volume = 1;
+
+    // Try starting unmuted
+    const attemptUnmutedPlay = async () => {
+      try {
+        video.muted = false;
+        await video.play();
+        setIsMuted(false);
+      } catch {
+        // Browser blocked audio autoplay -> start muted and wait for first user gesture
+        video.muted = true;
+        setIsMuted(true);
+        video.play().catch(() => {});
+      }
+    };
+
+    attemptUnmutedPlay();
+
+    // Enable sound on first user gesture anywhere (click, touch, scroll)
+    const handleFirstGesture = () => {
+      if (inViewRef.current && videoRef.current) {
+        videoRef.current.muted = false;
+        videoRef.current.play().catch(() => {});
+        setIsMuted(false);
+      }
+      window.removeEventListener("click", handleFirstGesture);
+      window.removeEventListener("touchstart", handleFirstGesture);
+      window.removeEventListener("scroll", handleFirstGesture);
+      window.removeEventListener("keydown", handleFirstGesture);
+    };
+
+    window.addEventListener("click", handleFirstGesture, { passive: true });
+    window.addEventListener("touchstart", handleFirstGesture, { passive: true });
+    window.addEventListener("scroll", handleFirstGesture, { passive: true });
+    window.addEventListener("keydown", handleFirstGesture, { passive: true });
+
+    return () => {
+      window.removeEventListener("click", handleFirstGesture);
+      window.removeEventListener("touchstart", handleFirstGesture);
+      window.removeEventListener("scroll", handleFirstGesture);
+      window.removeEventListener("keydown", handleFirstGesture);
+    };
+  }, []);
+
+  // Scroll detection: when hero leaves viewport, mute sound immediately!
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const isInView = entry.isIntersecting && entry.intersectionRatio > 0.2;
+        inViewRef.current = isInView;
+
+        if (videoRef.current) {
+          if (isInView) {
+            // Re-entering Hero section: resume sound
+            videoRef.current.muted = false;
+            setIsMuted(false);
+            videoRef.current.play().catch(() => {});
+          } else {
+            // Leaving Hero section: mute sound so lower videos can play clean
+            videoRef.current.muted = true;
+            setIsMuted(true);
+          }
+        }
+      },
+      { threshold: [0, 0.2, 0.5, 0.8] }
+    );
+
+    observer.observe(heroEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleSound = () => {
+    if (!videoRef.current) return;
+    const nextMuted = !videoRef.current.muted;
+    videoRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative min-h-[650px] md:min-h-[720px] pt-32 md:pt-40 pb-20 flex items-center justify-center overflow-hidden"
     >
-      {/* Background Slideshow */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={current}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
-          className="absolute inset-0 z-0"
+      {/* Background Video */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          playsInline
+          className="w-full h-full object-cover"
         >
-          <Image
-            src={slides[current]}
-            alt="SIM Card Hero Background"
-            fill
-            className="object-cover"
-            priority
-          />
-        </motion.div>
-      </AnimatePresence>
+          <source src="/hero%20section%20video/hero%20section%20video.mp4" type="video/mp4" />
+          <source src="/hero section video/hero section video.mp4" type="video/mp4" />
+        </video>
+      </div>
 
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80 z-10" />
+
+      {/* Floating Sound Toggle Button */}
+      <motion.button
+        type="button"
+        onClick={toggleSound}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="absolute bottom-6 right-6 z-30 flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
+        aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
+      >
+        {isMuted ? (
+          <>
+            <VolumeX className="w-4 h-4 text-red-400" />
+            <span>Sound Off</span>
+          </>
+        ) : (
+          <>
+            <Volume2 className="w-4 h-4 text-green-400 animate-pulse" />
+            <span>Sound On</span>
+          </>
+        )}
+      </motion.button>
 
       {/* Content */}
       <div className="relative z-20 max-w-4xl mx-auto px-4 text-center">
@@ -132,21 +226,6 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
             </Link>
           </div>
         </motion.div>
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-6 z-20 flex items-center gap-2 left-1/2 -translate-x-1/2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${i === current
-                ? "w-8 bg-brand-red"
-                : "w-3 bg-white/40 hover:bg-white/60"
-              }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
       </div>
     </section>
   );
