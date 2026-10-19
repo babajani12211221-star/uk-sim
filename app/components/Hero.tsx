@@ -128,7 +128,7 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-[650px] md:min-h-[720px] pt-32 md:pt-40 pb-20 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[620px] md:min-h-[720px] pt-28 pb-14 md:pb-20 flex items-end justify-center overflow-hidden"
     >
       {/* Background Video */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -170,14 +170,14 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
       </motion.button>
 
       {/* Content */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 text-center">
+      <div className="relative z-20 max-w-4xl mx-auto px-4 text-center w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           {/* Original Font Style Animated Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 md:mb-10">
             <span>Get Your </span>
             <span className="inline-block relative overflow-hidden align-bottom h-[1.2em] min-w-[210px] sm:min-w-[300px] md:min-w-[360px]">
               <AnimatePresence mode="wait">
@@ -196,21 +196,6 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
             <br />
             <span>SIM Card in Pakistan</span>
           </h1>
-
-          {/* Subheading & Verification Policy */}
-          <div className="max-w-2xl mx-auto mb-8 space-y-2.5">
-            <p className="text-sm md:text-base text-white font-bold leading-relaxed drop-shadow-sm">
-              UK &amp; USA SIMs sirf legal aur legitimate use ke liye provide ki jati hain. SIM aapke apne valid ID card/identification document par required verification ke baad register hogi.
-            </p>
-            <p className="text-xs md:text-sm text-white font-bold drop-shadow-sm">
-              Aapke business model aur requirements ke mutabiq suitable SIM provide ki jayegi.
-            </p>
-            <div className="pt-1">
-              <span className="inline-block bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs md:text-xs px-3.5 py-1.5 rounded-lg font-medium shadow-xs">
-                ⚠️ 2–3 months tak package ya usage na hone par network policy ke mutabiq SIM suspend/block ho sakti hai.
-              </span>
-            </div>
-          </div>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
