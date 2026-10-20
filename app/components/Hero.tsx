@@ -1,37 +1,36 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Volume2, VolumeX } from "lucide-react";
-import Link from "next/link";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion } from "framer-motion";
+import { Volume2, VolumeX } from "lucide-react";
 
-const productTitles = [
-  {
-    name: "Vodafone UK",
-    colorClass: "gradient-text",
-  },
-  {
-    name: "T-Mobile USA",
-    colorClass: "gradient-text-magenta",
-  },
-  {
-    name: "USA TikTok RPM",
-    colorClass: "bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent",
-  },
-];
-
-export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
-  const [productIndex, setProductIndex] = useState(0);
+export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const inViewRef = useRef(true);
 
-  useEffect(() => {
-    const productTimer = setInterval(() => {
-      setProductIndex((prev) => (prev + 1) % productTitles.length);
-    }, 2800);
-    return () => clearInterval(productTimer);
+  // Helper to attempt unmuted playback
+  const tryPlayWithSound = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || !inViewRef.current) return;
+
+    video.volume = 1;
+    video.muted = false;
+
+    const promise = video.play();
+    if (promise !== undefined) {
+      promise
+        .then(() => {
+          setIsMuted(false);
+        })
+        .catch(() => {
+          // Browser blocked unmuted autoplay -> keep video playing muted until user interacts
+          video.muted = true;
+          setIsMuted(true);
+          video.play().catch(() => {});
+        });
+    }
   }, []);
 
   // Autoplay with sound on load + user gesture fallback
@@ -39,88 +38,123 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
     const video = videoRef.current;
     if (!video) return;
 
-    video.volume = 1;
+    // 1. Try starting unmuted immediately
+    tryPlayWithSound();
 
-    // Try starting unmuted
-    const attemptUnmutedPlay = async () => {
-      try {
-        video.muted = false;
-        await video.play();
-        setIsMuted(false);
-      } catch {
-        // Browser blocked audio autoplay -> start muted and wait for first user gesture
-        video.muted = true;
-        setIsMuted(true);
-        video.play().catch(() => {});
+    // 2. Unlock sound on FIRST user interaction anywhere on the screen
+    const handleFirstInteraction = () => {
+      const v = videoRef.current;
+      if (inViewRef.current && v) {
+        v.muted = false;
+        v.volume = 1;
+        v.play().then(() => {
+          setIsMuted(false);
+        }).catch(() => {});
       }
+      removeInteractionListeners();
     };
 
-    attemptUnmutedPlay();
-
-    // Enable sound on first user gesture anywhere (click, touch, scroll)
-    const handleFirstGesture = () => {
-      if (inViewRef.current && videoRef.current) {
-        videoRef.current.muted = false;
-        videoRef.current.play().catch(() => {});
-        setIsMuted(false);
-      }
-      window.removeEventListener("click", handleFirstGesture);
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("scroll", handleFirstGesture);
-      window.removeEventListener("keydown", handleFirstGesture);
+    const removeInteractionListeners = () => {
+      window.removeEventListener("pointerdown", handleFirstInteraction, true);
+      window.removeEventListener("click", handleFirstInteraction, true);
+      window.removeEventListener("touchstart", handleFirstInteraction, true);
+      window.removeEventListener("keydown", handleFirstInteraction, true);
+      window.removeEventListener("wheel", handleFirstInteraction, true);
+      window.removeEventListener("scroll", handleFirstInteraction, true);
     };
 
-    window.addEventListener("click", handleFirstGesture, { passive: true });
-    window.addEventListener("touchstart", handleFirstGesture, { passive: true });
-    window.addEventListener("scroll", handleFirstGesture, { passive: true });
-    window.addEventListener("keydown", handleFirstGesture, { passive: true });
+    window.addEventListener("pointerdown", handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener("click", handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener("touchstart", handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener("keydown", handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener("wheel", handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener("scroll", handleFirstInteraction, { capture: true, passive: true });
 
     return () => {
-      window.removeEventListener("click", handleFirstGesture);
-      window.removeEventListener("touchstart", handleFirstGesture);
-      window.removeEventListener("scroll", handleFirstGesture);
-      window.removeEventListener("keydown", handleFirstGesture);
+      removeInteractionListeners();
     };
-  }, []);
+  }, [tryPlayWithSound]);
 
   // Scroll detection: when hero leaves viewport, mute sound immediately!
+  // When hero returns to viewport, resume sound automatically!
   useEffect(() => {
     const heroEl = heroRef.current;
     if (!heroEl) return;
 
+    const handleVisibilityChange = (visible: boolean) => {
+      if (inViewRef.current === visible) return;
+      inViewRef.current = visible;
+
+      const video = videoRef.current;
+      if (!video) return;
+
+      if (visible) {
+        // User returned to Hero section: resume sound automatically!
+        video.muted = false;
+        video.volume = 1;
+        video.play().then(() => {
+          setIsMuted(false);
+        }).catch(() => {
+          // If browser policy blocks unmuted, stay muted
+          video.muted = true;
+          setIsMuted(true);
+        });
+      } else {
+        // User left Hero section (scrolled down): stop sound immediately!
+        video.muted = true;
+        setIsMuted(true);
+      }
+    };
+
+    // IntersectionObserver for viewport tracking
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const isInView = entry.isIntersecting && entry.intersectionRatio > 0.2;
-        inViewRef.current = isInView;
-
-        if (videoRef.current) {
-          if (isInView) {
-            // Re-entering Hero section: resume sound
-            videoRef.current.muted = false;
-            setIsMuted(false);
-            videoRef.current.play().catch(() => {});
-          } else {
-            // Leaving Hero section: mute sound so lower videos can play clean
-            videoRef.current.muted = true;
-            setIsMuted(true);
-          }
-        }
+        const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        handleVisibilityChange(isVisible);
       },
-      { threshold: [0, 0.2, 0.5, 0.8] }
+      { threshold: [0, 0.1, 0.2, 0.4, 0.7] }
     );
 
     observer.observe(heroEl);
-    return () => observer.disconnect();
+
+    // Fast scroll check: ensures instant mute/unmute even during fast scrolling
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (heroRef.current) {
+            const rect = heroRef.current.getBoundingClientRect();
+            // Hero is considered visible if bottom is at least 80px into view and top is above bottom of screen
+            const isVisible = rect.bottom > 80 && rect.top < window.innerHeight - 80;
+            handleVisibilityChange(isVisible);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
-  const toggleSound = () => {
-    if (!videoRef.current) return;
-    const nextMuted = !videoRef.current.muted;
-    videoRef.current.muted = nextMuted;
+  const toggleSound = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
     setIsMuted(nextMuted);
+
     if (!nextMuted) {
-      videoRef.current.play().catch(() => {});
+      video.volume = 1;
+      video.play().catch(() => {});
     }
   };
 
@@ -128,10 +162,16 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-[620px] md:min-h-[720px] pt-28 pb-14 md:pb-20 flex items-end justify-center overflow-hidden"
+      onClick={() => {
+        // Tapping anywhere on the hero unmutes video if muted
+        if (videoRef.current?.muted) {
+          toggleSound();
+        }
+      }}
+      className="relative min-h-[520px] md:min-h-[680px] lg:min-h-[760px] flex items-center justify-center overflow-hidden cursor-pointer"
     >
       {/* Background Video */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
           ref={videoRef}
           autoPlay
@@ -144,8 +184,13 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
         </video>
       </div>
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80 z-10" />
+      {/* Subtle Overlay to blend with dark navbar and section transitions */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60 pointer-events-none z-10" />
+
+      {/* Visually hidden heading for SEO and accessibility */}
+      <h1 className="sr-only">
+        Vodafone UK, T-Mobile USA &amp; USA TikTok RPM SIM Cards in Pakistan
+      </h1>
 
       {/* Floating Sound Toggle Button */}
       <motion.button
@@ -168,50 +213,6 @@ export default function Hero({ onOrderClick }: { onOrderClick: () => void }) {
           </>
         )}
       </motion.button>
-
-      {/* Content */}
-      <div className="relative z-20 max-w-4xl mx-auto px-4 text-center w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          {/* Original Font Style Animated Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-8 md:mb-10">
-            <span>Get Your </span>
-            <span className="inline-block relative overflow-hidden align-bottom h-[1.2em] min-w-[210px] sm:min-w-[300px] md:min-w-[360px]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={productTitles[productIndex].name}
-                  initial={{ y: 35, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -35, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                  className={`inline-block font-bold ${productTitles[productIndex].colorClass}`}
-                >
-                  {productTitles[productIndex].name}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <br />
-            <span>SIM Card in Pakistan</span>
-          </h1>
-
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/products">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="btn-ripple bg-brand-red hover:bg-brand-red-dark text-white px-8 py-3.5 rounded-xl text-sm font-bold transition-all duration-200 shadow-lg shadow-red-500/25 flex items-center gap-2 cursor-pointer"
-              >
-                View Products &amp; Order
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </Link>
-          </div>
-        </motion.div>
-      </div>
     </section>
   );
 }
