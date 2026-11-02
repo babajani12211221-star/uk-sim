@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Order } from "../../../lib/ordersStore";
+import { getWhatsAppConfirmationUrl } from "../../../lib/whatsapp";
 import { ProductItem, INITIAL_MOCK_PRODUCTS } from "../../../lib/productsStore";
 import {
   Plus,
@@ -756,7 +757,7 @@ export default function DashboardView({
                     </span>
 
                     <a
-                      href={`https://wa.me/92${order.phone.replace(/\D/g, "").replace(/^0/, "")}`}
+                      href={getWhatsAppConfirmationUrl(order)}
                       target="_blank"
                       rel="noreferrer"
                       className="w-7 h-7 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xs"

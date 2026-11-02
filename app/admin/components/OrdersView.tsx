@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Order } from "../../../lib/ordersStore";
+import { getWhatsAppConfirmationUrl } from "../../../lib/whatsapp";
 import {
   ShoppingBag,
   Download,
@@ -340,11 +341,11 @@ export default function OrdersView({
 
                     <div className="flex items-center gap-1.5">
                       <a
-                        href={`https://wa.me/92${order.phone.replace(/^0/, "")}?text=Hi%20${encodeURIComponent(order.customerName)},%20your%20Vodafone%20SIM%20order%20%23${order.id}%20status%20is%3A%20${order.status}.`}
+                        href={getWhatsAppConfirmationUrl(order)}
                         target="_blank"
                         rel="noreferrer"
                         className="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors"
-                        title="WhatsApp"
+                        title="Verify on WhatsApp"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                       </a>
@@ -524,7 +525,7 @@ export default function OrdersView({
                       <td className="py-4 px-4 align-middle text-right" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-end gap-1.5">
                           <a
-                            href={`https://wa.me/92${order.phone.replace(/^0/, "")}?text=Hi%20${encodeURIComponent(order.customerName)},%20your%20Vodafone%20SIM%20order%20%23${order.id}%20status%20is%3A%20${order.status}.`}
+                            href={getWhatsAppConfirmationUrl(order)}
                             target="_blank"
                             rel="noreferrer"
                             className="p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"

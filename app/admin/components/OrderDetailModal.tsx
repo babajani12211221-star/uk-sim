@@ -1,6 +1,7 @@
 "use client";
 
 import { Order } from "../../../lib/ordersStore";
+import { getWhatsAppConfirmationUrl } from "../../../lib/whatsapp";
 import {
   X,
   Printer,
@@ -220,7 +221,7 @@ export default function OrderDetailModal({
           }`}
         >
           <a
-            href={`https://wa.me/92${order.phone.replace(/^0/, "")}?text=Hi%20${encodeURIComponent(order.customerName)},%20your%20Vodafone%20SIM%20order%20%23${order.id}%20details.`}
+            href={getWhatsAppConfirmationUrl(order)}
             target="_blank"
             rel="noreferrer"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all flex items-center gap-2 shadow-md shadow-emerald-600/20 uppercase tracking-wider cursor-pointer"

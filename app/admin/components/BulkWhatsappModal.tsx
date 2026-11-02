@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Order } from "../../../lib/ordersStore";
+import { getWhatsAppConfirmationMessage } from "../../../lib/whatsapp";
 import { X, MessageCircle, Send } from "lucide-react";
 
 interface BulkWhatsappModalProps {
@@ -18,7 +19,7 @@ export default function BulkWhatsappModal({
   isDarkMode,
 }: BulkWhatsappModalProps) {
   const [broadcastMessage, setBroadcastMessage] = useState(
-    "Hi {{Name}}! Your Vodafone SIM order status is being processed. Thank you for choosing Vodafone Pakistan!"
+    getWhatsAppConfirmationMessage("{{Name}}")
   );
 
   if (!isOpen) return null;
