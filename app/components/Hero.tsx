@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Volume2, VolumeX, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
   const [isMuted, setIsMuted] = useState(false);
@@ -193,12 +194,12 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
         Vodafone UK, T-Mobile USA &amp; USA TikTok RPM SIM Cards in Pakistan
       </h1>
 
-      {/* View Products & Order CTA Button */}
+      {/* View Products & Order CTA Button with 3D Animated Pointer */}
       <div className="absolute bottom-12 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20">
         <Link
           href="/products"
           onClick={(e) => e.stopPropagation()}
-          className="inline-block group"
+          className="relative inline-block group"
         >
           <motion.div
             whileHover={{ scale: 1.04 }}
@@ -207,6 +208,44 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           >
             <span>View Products &amp; Order</span>
             <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
+          </motion.div>
+
+          {/* 3D Animated Finger Pointing / Tapping CTA Indicator */}
+          <motion.div
+            className="absolute -bottom-6 -right-5 sm:-bottom-7 sm:-right-7 md:-bottom-8 md:-right-8 pointer-events-none select-none z-30 w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22"
+            animate={{
+              x: [0, -10, -2, -10, 0],
+              y: [0, -10, -2, -10, 0],
+              scale: [1, 0.91, 0.97, 0.91, 1],
+              rotate: [0, -4, -1, -4, 0],
+            }}
+            transition={{
+              duration: 1.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            {/* Pulsing tap ripple at the index fingertip */}
+            <motion.span
+              className="absolute top-[12%] left-[22%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/75 pointer-events-none"
+              animate={{
+                scale: [0.3, 1.8, 0.3],
+                opacity: [0.85, 0, 0.85],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeOut",
+              }}
+            />
+            <Image
+              src="/3d finger for hover.png"
+              alt="Click to View Products & Order"
+              width={88}
+              height={88}
+              priority
+              className="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]"
+            />
           </motion.div>
         </Link>
       </div>
@@ -217,7 +256,7 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
         onClick={toggleSound}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
+        className="absolute bottom-2 right-3 sm:bottom-3.5 sm:right-4 z-30 flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
         aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
       >
         {isMuted ? (
