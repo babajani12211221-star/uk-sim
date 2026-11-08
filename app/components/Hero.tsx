@@ -181,8 +181,8 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           playsInline
           className="w-full h-full object-cover"
         >
-          <source src="/hero%20section%20video/hero%20section%20video.mp4" type="video/mp4" />
-          <source src="/hero section video/hero section video.mp4" type="video/mp4" />
+          <source src="/hero/hero%20new.mp4" type="video/mp4" />
+          <source src="/hero/hero new.mp4" type="video/mp4" />
         </video>
       </div>
 

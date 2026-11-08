@@ -435,7 +435,7 @@ export default function ProductCard({
             </h2>
 
             {/* Description */}
-            <p className="text-sm md:text-base text-slate-700 font-medium leading-relaxed mb-4">
+            <p className="text-sm md:text-base text-slate-700 font-medium leading-relaxed mb-4 whitespace-pre-line">
               {product.description ||
                 "Genuine physical SIM card pre-activated for OTP verification, PayPal, Wise, TikTok Live streaming, and international roaming without monthly contracts."}
             </p>

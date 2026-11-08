@@ -17,18 +17,32 @@ export interface ProductItem {
 export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
   {
     id: "vodafone-uk-official",
-    name: "Official Vodafone UK Pay-As-You-Go SIM Card",
-    category: "Vodafone UK",
-    price: 3700,
-    originalPrice: 6000,
+    name: "🇬🇧 UK TIKTOK LIVE SIM – اب LIVE آنے کا وقت ہے! 🔴",
+    category: "UK SIM",
+    price: 2000,
+    originalPrice: 4000,
     rating: 5.0,
     reviewsCount: 8500,
-    image: "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
-    description: "Factory sealed physical Vodafone UK SIM. Zero monthly contract. Guaranteed UK OTPs, Wise, Monzo, and PayPal UK accounts.",
+    image: "/home 2nd product/3.jpeg",
+    description: `کیا آپ بھی TikTok پر LIVE آنا چاہتے ہیں؟ 🎥
+
+اب اپنی TikTok LIVE journey کے لیے حاصل کریں Limited-Purpose UK SIM، جو خاص طور پر TikTok LIVE کے مقصد کے لیے ہے۔
+
+✨ TikTok LIVE کے لیے مخصوص SIM
+📱 آسان آرڈر کی سہولت
+🇬🇧 UK SIM
+🚚 پاکستان بھر میں ڈیلیوری
+
+🌐 Website: www.uksims.pk
+
+🔥 آج ہی آرڈر کریں!
+
+⚠️ Important Note: یہ SIM صرف بیان کردہ TikTok LIVE مقصد کے لیے ہے۔ اس پر عام کال، SMS یا OTP سروس دستیاب نہیں۔ TikTok LIVE کا آپشن اکاؤنٹ کی eligibility اور TikTok کی پالیسیز کے مطابق ہوتا ہے۔ LIVE یا monetization کی ضمانت نہیں دی جاتی۔`,
     features: [
-      "Pre-activated physical SIM card — ready for immediate use.",
-      "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
-      "No monthly contracts or hidden subscription fees.",
+      "✨ TikTok LIVE کے لیے مخصوص SIM",
+      "📱 آسان آرڈر کی سہولت",
+      "🇬🇧 UK SIM (Limited-Purpose)",
+      "🚚 پاکستان بھر میں ڈیلیوری",
     ],
     isBestSeller: true,
   },

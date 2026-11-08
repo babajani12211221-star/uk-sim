@@ -48,18 +48,36 @@ const homeProducts: Product[] = [
   },
   {
     id: "vodafone-uk-official",
-    title: "Official Vodafone UK Pay-As-You-Go SIM",
-    carrier: "Vodafone UK",
-    salePrice: 3700,
-    originalPrice: 6000,
+    title: "🇬🇧 UK TIKTOK LIVE SIM – اب LIVE آنے کا وقت ہے! 🔴",
+    carrier: "UK SIM",
+    salePrice: 2000,
+    originalPrice: 4000,
     rating: 5.0,
     reviewsCount: 8500,
-    description:
-      "Works perfectly for TikTok Live in Pakistan, UK number verification for PayPal/Stripe, and international roaming without monthly contracts.",
+    description: `کیا آپ بھی TikTok پر LIVE آنا چاہتے ہیں؟ 🎥
+
+اب اپنی TikTok LIVE journey کے لیے حاصل کریں Limited-Purpose UK SIM، جو خاص طور پر TikTok LIVE کے مقصد کے لیے ہے۔
+
+✨ TikTok LIVE کے لیے مخصوص SIM
+📱 آسان آرڈر کی سہولت
+🇬🇧 UK SIM
+🚚 پاکستان بھر میں ڈیلیوری
+
+🌐 Website: www.uksims.pk
+
+🔥 آج ہی آرڈر کریں!
+
+⚠️ Important Note: یہ SIM صرف بیان کردہ TikTok LIVE مقصد کے لیے ہے۔ اس پر عام کال، SMS یا OTP سروس دستیاب نہیں۔ TikTok LIVE کا آپشن اکاؤنٹ کی eligibility اور TikTok کی پالیسیز کے مطابق ہوتا ہے۔ LIVE یا monetization کی ضمانت نہیں دی جاتی۔`,
+    features: [
+      "✨ TikTok LIVE کے لیے مخصوص SIM",
+      "📱 آسان آرڈر کی سہولت",
+      "🇬🇧 UK SIM (Limited-Purpose)",
+      "🚚 پاکستان بھر میں ڈیلیوری",
+    ],
     images: [
-      "/2nd card landin page/1.mp4",
-      "/vodafone/WhatsApp Image 2026-08-04 at 3.18.06 AM.jpeg",
-      "/vodafone/WhatsApp Image 2026-08-04 at 3.18.07 AM.jpeg",
+      "/home 2nd product/1.mp4",
+      "/home 2nd product/2.mp4",
+      "/home 2nd product/3.jpeg",
     ],
     isStock: true,
   },
@@ -106,15 +124,15 @@ const shippingDetails = {
 const productSchemaVodafone = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Vodafone UK Pay-As-You-Go SIM Card",
+  name: "UK TikTok LIVE SIM Card",
   description:
-    "Genuine Vodafone UK SIM card for banking OTP, PayPal, TikTok Live. Pre-activated, delivered in Pakistan.",
+    "Genuine UK TikTok LIVE SIM card. Pre-activated, delivered in Pakistan.",
   sku: "vodafone-uk-official",
-  brand: { "@type": "Brand", name: "Vodafone UK" },
+  brand: { "@type": "Brand", name: "UK SIM" },
   offers: {
     "@type": "Offer",
     url: "https://uksims.pk/products/vodafone-uk-official",
-    price: "3700",
+    price: "2000",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
     validFrom: "2024-01-01",
@@ -261,18 +279,18 @@ export default function Home() {
   const { addToCart } = useCart();
   const { products: liveProducts } = useProducts();
 
-  // Merge live updates (name, description, features, category, image, prices) from DB store into homepage products
+  // Merge live updates (prices, stock) from DB store while preserving tailored homepage product content
   const dynamicHomeProducts = homeProducts.map((p) => {
     const matched = liveProducts.find((lp) => lp.id === p.id);
     if (!matched) return p;
     return {
       ...p,
-      title: matched.name || p.title,
-      description: matched.description || p.description,
-      features: matched.features && matched.features.length > 0 ? matched.features : p.features,
-      carrier: matched.category || p.carrier,
-      salePrice: matched.price,
-      originalPrice: matched.originalPrice || matched.price * 1.5,
+      title: p.title || matched.name,
+      description: p.description || matched.description,
+      features: p.features && p.features.length > 0 ? p.features : matched.features,
+      carrier: p.carrier || matched.category,
+      salePrice: p.salePrice || matched.price,
+      originalPrice: p.originalPrice || matched.originalPrice || (matched.price ? matched.price * 1.5 : 4000),
       rating: matched.rating || p.rating,
       reviewsCount: matched.reviewsCount || p.reviewsCount,
       images: p.images && p.images.length > 0
