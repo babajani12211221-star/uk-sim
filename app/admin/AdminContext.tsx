@@ -653,8 +653,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   return (
     <AdminContext.Provider value={contextValue}>
       <div
-        className={`h-screen w-screen overflow-hidden p-1.5 sm:p-3 lg:p-4 font-sans flex items-stretch transition-colors duration-300 ${
-          isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-[#EEF2F6] text-slate-900"
+        className={`h-screen w-screen overflow-hidden font-sans flex items-stretch transition-colors duration-300 ${
+          isDarkMode ? "bg-[#0B0F17] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
         }`}
       >
         {/* Desktop Fixed Sidebar */}
@@ -693,7 +693,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
               className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <div className="fixed inset-y-0 left-0 w-[280px] max-w-[85vw] p-2.5 z-50 animate-in slide-in-from-left duration-250 flex">
+            <div className="fixed inset-y-0 left-0 w-[280px] max-w-[85vw] z-50 animate-in slide-in-from-left duration-250 flex">
               <AdminSidebar
                 activeTab={pathname.replace("/admin/", "").replace("/admin", "dashboard")}
                 setActiveTab={(tab) => {
@@ -726,7 +726,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           </div>
         )}
 
-        <div className="flex-1 min-w-0 h-full ml-0 lg:ml-4 flex flex-col space-y-2 sm:space-y-3.5 overflow-hidden">
+        <div className="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
           <AdminHeader
             isDarkMode={isDarkMode}
             onToggleTheme={() => setIsDarkMode((prev) => !prev)}
@@ -762,8 +762,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           />
 
           <main
-            className={`flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border p-3 sm:p-5 lg:p-8 rounded-2xl sm:rounded-[32px] lg:rounded-[36px] shadow-xs space-y-4 sm:space-y-6 transition-colors duration-300 ${
-              isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+            className={`flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden p-3 sm:p-5 lg:p-7 rounded-none space-y-4 sm:space-y-6 transition-colors duration-300 ${
+              isDarkMode ? "bg-[#0B0F17] text-white" : "bg-[#F8FAFC] text-slate-900"
             }`}
           >
             {children}

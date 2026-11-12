@@ -170,6 +170,20 @@ export default function CheckoutModal({
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
+  const POPULAR_CITIES = [
+    "Karachi",
+    "Lahore",
+    "Islamabad",
+    "Rawalpindi",
+    "Faisalabad",
+    "Multan",
+    "Peshawar",
+    "Gujranwala",
+    "Sialkot",
+    "Hyderabad",
+    "Quetta",
+  ];
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -178,35 +192,38 @@ export default function CheckoutModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={handleClose}
         >
           {/* Backdrop */}
           <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" />
 
-          {/* Modal */}
+          {/* Modal / Mobile Bottom Sheet */}
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.96 }}
+            exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="relative bg-white rounded-[24px] sm:rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200"
+            className="relative bg-white rounded-t-[28px] sm:rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border-t sm:border border-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Mobile Sheet Pull Bar */}
+            <div className="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mt-2.5 mb-1 sm:hidden shrink-0" />
+
             {/* Header */}
-            <div className="sticky top-0 bg-white border-b border-slate-100 px-5 sm:px-6 py-4 flex items-center justify-between rounded-t-3xl z-10">
-              <div className="flex items-center gap-3">
-                <Wifi className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
+            <div className="sticky top-0 bg-white border-b border-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between z-10">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <Wifi className="w-6 h-6 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
                 <div>
-                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">
                     SIM Card Checkout
                   </h3>
-                  <p className="text-[11px] sm:text-xs text-slate-400 font-semibold">Express Pakistan Delivery</p>
+                  <p className="text-[10px] sm:text-xs text-slate-400 font-semibold">Express Cash on Delivery (COD) All Over Pakistan</p>
                 </div>
               </div>
               <button
                 onClick={handleClose}
-                className="p-2 hover:bg-slate-100 rounded-full transition-colors cursor-pointer text-slate-400 hover:text-slate-900"
+                className="p-2 hover:bg-slate-100 rounded-full transition-colors cursor-pointer text-slate-400 hover:text-slate-900 shrink-0"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -214,10 +231,10 @@ export default function CheckoutModal({
             </div>
 
             {!success ? (
-              <form onSubmit={handleSubmit} className="px-6 sm:px-8 py-7 space-y-5 font-sans">
+              <form onSubmit={handleSubmit} className="px-4 sm:px-8 py-5 sm:py-7 space-y-4 sm:space-y-5 font-sans">
 
                 {/* Dynamic Order Summary Box */}
-                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-3">
+                <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider block">
                     SELECTED SIM PACKAGE SUMMARY
                   </span>
@@ -246,79 +263,168 @@ export default function CheckoutModal({
                       <span className="text-base font-black text-slate-900 block">
                         Rs. {selectedPrice.toLocaleString()}
                       </span>
-                      <span className="text-[9px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full inline-block border border-slate-200">
-                        Express Delivery
+                      <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200">
+                        Free COD
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Form Fields */}
-                {[
-                  {
-                    key: "fullName",
-                    label: "Full Name",
-                    icon: User,
-                    placeholder: "Enter your full name",
-                    type: "text",
-                  },
-                  {
-                    key: "phone",
-                    label: "Phone Number",
-                    icon: Phone,
-                    placeholder: "03XX-XXXXXXX",
-                    type: "tel",
-                  },
-                  {
-                    key: "whatsapp",
-                    label: "WhatsApp Number",
-                    icon: MessageCircle,
-                    placeholder: "03XX-XXXXXXX",
-                    type: "tel",
-                  },
-                  {
-                    key: "address",
-                    label: "Delivery Address",
-                    icon: MapPin,
-                    placeholder: "House / Flat / Street address",
-                    type: "text",
-                  },
-                  {
-                    key: "city",
-                    label: "City",
-                    icon: Building2,
-                    placeholder: "e.g. Karachi, Lahore, Islamabad",
-                    type: "text",
-                  },
-                ].map((field) => (
-                  <div key={field.key} className="space-y-1">
+                {/* Full Name */}
+                <div className="space-y-1">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={form.fullName}
+                      onChange={(e) => handleChange("fullName", e.target.value)}
+                      className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
+                        errors.fullName ? "border-red-400 focus:border-red-500" : "border-slate-200 focus:border-[#E60000]"
+                      }`}
+                    />
+                  </div>
+                  {errors.fullName && <p className="text-[11px] text-red-500 font-semibold">{errors.fullName}</p>}
+                </div>
+
+                {/* Phone Number */}
+                <div className="space-y-1">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Phone Number (Calling) <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={11}
+                      placeholder="03001234567"
+                      value={form.phone}
+                      onChange={(e) => handleChange("phone", e.target.value)}
+                      className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
+                        errors.phone ? "border-red-400 focus:border-red-500" : "border-slate-200 focus:border-[#E60000]"
+                      }`}
+                    />
+                  </div>
+                  {errors.phone && <p className="text-[11px] text-red-500 font-semibold">{errors.phone}</p>}
+                </div>
+
+                {/* WhatsApp Number with Quick 'Same as Phone' helper */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold text-slate-700">
-                      {field.label} <span className="text-red-500">*</span>
+                      WhatsApp Number <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative">
-                      <field.icon className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type={field.type}
-                        maxLength={field.key === "phone" || field.key === "whatsapp" ? 11 : undefined}
-                        placeholder={field.placeholder}
-                        value={form[field.key as keyof typeof form]}
-                        onChange={(e) => handleChange(field.key, e.target.value)}
-                        className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${errors[field.key]
-                          ? "border-red-400 focus:border-red-500"
-                          : "border-slate-200 focus:border-[#E60000]"
-                          }`}
-                      />
-                    </div>
-                    {errors[field.key] && (
-                      <p className="text-[11px] text-red-500 font-semibold">{errors[field.key]}</p>
+                    {form.phone && form.phone.length >= 10 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setForm((prev) => ({ ...prev, whatsapp: prev.phone }));
+                          if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: "" }));
+                        }}
+                        className="text-[10px] font-extrabold text-[#E60000] hover:text-red-700 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200 cursor-pointer flex items-center gap-1 active:scale-95 transition-all"
+                      >
+                        <span>✓ Same as Phone</span>
+                      </button>
                     )}
                   </div>
-                ))}
+                  <div className="relative">
+                    <MessageCircle className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={11}
+                      placeholder="03001234567"
+                      value={form.whatsapp}
+                      onChange={(e) => handleChange("whatsapp", e.target.value)}
+                      className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
+                        errors.whatsapp ? "border-red-400 focus:border-red-500" : "border-slate-200 focus:border-[#E60000]"
+                      }`}
+                    />
+                  </div>
+                  {errors.whatsapp && <p className="text-[11px] text-red-500 font-semibold">{errors.whatsapp}</p>}
+                </div>
 
+                {/* Complete Address */}
+                <div className="space-y-1">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Complete Delivery Address <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="House / Flat / Street address, Area"
+                      value={form.address}
+                      onChange={(e) => handleChange("address", e.target.value)}
+                      className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
+                        errors.address ? "border-red-400 focus:border-red-500" : "border-slate-200 focus:border-[#E60000]"
+                      }`}
+                    />
+                  </div>
+                  {errors.address && <p className="text-[11px] text-red-500 font-semibold">{errors.address}</p>}
+                </div>
+
+                {/* City with Quick Select Pills */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-slate-700">
+                    City Name <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="e.g. Karachi, Lahore, Islamabad..."
+                      value={form.city}
+                      onChange={(e) => handleChange("city", e.target.value)}
+                      className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
+                        errors.city ? "border-red-400 focus:border-red-500" : "border-slate-200 focus:border-[#E60000]"
+                      }`}
+                    />
+                  </div>
+
+                  {/* Fast Tap Popular Cities for Pakistani Customers */}
+                  <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pt-1 pb-0.5">
+                    {POPULAR_CITIES.map((cityName) => (
+                      <button
+                        key={cityName}
+                        type="button"
+                        onClick={() => {
+                          setForm((prev) => ({ ...prev, city: cityName }));
+                          if (errors.city) setErrors((prev) => ({ ...prev, city: "" }));
+                        }}
+                        className={`text-[10.5px] font-bold px-2.5 py-1 rounded-full border shrink-0 transition-all cursor-pointer ${
+                          form.city.toLowerCase() === cityName.toLowerCase()
+                            ? "bg-[#E60000] text-white border-[#E60000] shadow-xs"
+                            : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
+                        }`}
+                      >
+                        {cityName}
+                      </button>
+                    ))}
+                  </div>
+                  {errors.city && <p className="text-[11px] text-red-500 font-semibold">{errors.city}</p>}
+                </div>
+
+                {/* Payment Badge & Guarantee */}
+                <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 flex items-center justify-between text-xs text-emerald-800">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="font-bold">Cash on Delivery (COD)</span>
+                  </div>
+                  <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                    Pay When Parcel Arrives
+                  </span>
+                </div>
+
+                {/* Submit Order Button */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs py-4 rounded-2xl transition-all shadow-lg shadow-red-600/20 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-4 disabled:opacity-50"
+                  className="w-full bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-4 rounded-xl sm:rounded-2xl transition-all shadow-xl shadow-red-600/25 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
                 >
                   {loading ? (
                     <>
@@ -326,13 +432,13 @@ export default function CheckoutModal({
                       <span>Placing Order...</span>
                     </>
                   ) : (
-                    <span>CONFIRM &amp; PLACE SIM ORDER</span>
+                    <span>CONFIRM &amp; ORDER SIM NOW</span>
                   )}
                 </button>
               </form>
             ) : (
               /* Success View */
-              <div className="px-6 py-8 text-center space-y-6 font-sans">
+              <div className="px-5 sm:px-8 py-8 text-center space-y-6 font-sans">
                 <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200 shadow-md">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>

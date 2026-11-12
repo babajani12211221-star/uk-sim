@@ -55,7 +55,7 @@ export default function ProductsView({
 
         <button
           onClick={onOpenAddProduct}
-          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New SIM Package</span>
@@ -76,7 +76,7 @@ export default function ProductsView({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer border shadow-2xs ${
+                className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold transition-all cursor-pointer border shadow-2xs ${
                   isSelected
                     ? "bg-[#E60000] text-white border-[#E60000] shadow-sm"
                     : isDarkMode
@@ -98,7 +98,7 @@ export default function ProductsView({
             placeholder="Search catalog..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full text-xs font-medium pl-9 pr-8 py-2 rounded-2xl border transition-all focus:outline-none focus:border-[#E60000] ${
+            className={`w-full text-xs font-medium pl-9 pr-8 py-2 rounded-none border transition-all focus:outline-none focus:border-[#E60000] ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
                 : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
@@ -117,7 +117,7 @@ export default function ProductsView({
 
       {/* Empty State */}
       {filteredProducts.length === 0 ? (
-        <div className={`p-12 text-center rounded-3xl border ${isDarkMode ? "bg-slate-900/50 border-slate-800" : "bg-slate-50 border-slate-200"}`}>
+        <div className={`p-12 text-center rounded-none border ${isDarkMode ? "bg-slate-900/50 border-slate-800" : "bg-slate-50 border-slate-200"}`}>
           <PackageCheck className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="text-sm font-black text-slate-700 dark:text-slate-200 mb-1">No SIM Products Found</h3>
           <p className="text-xs text-slate-400 mb-4">No catalog packages match your current filter or search criteria.</p>
@@ -139,12 +139,12 @@ export default function ProductsView({
           {filteredProducts.map((prod) => (
             <div
               key={prod.id}
-              className={`border rounded-3xl p-5 shadow-2xs space-y-4 transition-all duration-300 hover:shadow-md flex flex-col justify-between ${
+              className={`border rounded-none p-5 shadow-2xs space-y-4 transition-all duration-300 hover:shadow-md flex flex-col justify-between ${
                 isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
               }`}
             >
               <div className="space-y-3">
-                <div className={`w-20 h-20 rounded-2xl relative overflow-hidden border shrink-0 ${
+                <div className={`w-20 h-20 rounded-none relative overflow-hidden border shrink-0 ${
                   isDarkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200"
                 }`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -159,7 +159,7 @@ export default function ProductsView({
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E60000] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200 inline-block">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E60000] bg-red-50 px-2.5 py-0.5 rounded-none border border-red-200 inline-block">
                     {prod.category}
                   </span>
                   <h3 className={`text-base font-black mt-1.5 leading-snug ${isDarkMode ? "text-white" : "text-slate-900"}`}>
@@ -186,7 +186,7 @@ export default function ProductsView({
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <button
                     onClick={() => onOpenEditProduct(prod)}
-                    className={`flex-1 font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 font-bold text-xs py-2.5 rounded-none transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       isDarkMode ? "bg-slate-800 hover:bg-slate-700 text-slate-200" : "bg-slate-100 hover:bg-slate-200 text-slate-800"
                     }`}
                   >
@@ -196,7 +196,7 @@ export default function ProductsView({
 
                   <button
                     onClick={() => onDeleteProduct(prod.id, prod.name)}
-                    className="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-xl transition-all cursor-pointer"
+                    className="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-none transition-all cursor-pointer"
                     title="Delete SIM Package"
                   >
                     <Trash2 className="w-4 h-4" />

@@ -62,7 +62,7 @@ export default function WhatsAppView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Customer Select Column */}
-        <div className={`lg:col-span-5 p-5 rounded-3xl border shadow-2xs space-y-4 ${
+        <div className={`lg:col-span-5 p-5 rounded-none border shadow-2xs space-y-4 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -81,7 +81,7 @@ export default function WhatsAppView({
               placeholder="Search customer by name, phone, or order ID..."
               value={waSearchQuery}
               onChange={(e) => setWaSearchQuery(e.target.value)}
-              className={`w-full border rounded-xl pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200/80 text-slate-900"
               }`}
             />
@@ -105,7 +105,7 @@ export default function WhatsAppView({
                       setWaPhoneNumber(order.phone);
                       setWaCustomerName(order.customerName);
                     }}
-                    className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`p-3 rounded-none border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
                         ? "bg-red-50/70 border-red-200 ring-2 ring-red-500/20 shadow-2xs"
                         : isDarkMode
@@ -114,7 +114,7 @@ export default function WhatsAppView({
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-9 h-9 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${
+                      <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 ${
                         isSelected ? "bg-[#E60000] text-white shadow-xs" : "bg-red-100/80 text-[#E60000]"
                       }`}>
                         {order.customerName.charAt(0)}
@@ -136,7 +136,7 @@ export default function WhatsAppView({
         </div>
 
         {/* Message Configuration Column */}
-        <div className={`lg:col-span-7 p-6 rounded-3xl border shadow-2xs space-y-4 ${
+        <div className={`lg:col-span-7 p-6 rounded-none border shadow-2xs space-y-4 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <h3 className={`text-sm font-black flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
@@ -154,7 +154,7 @@ export default function WhatsAppView({
                 <button
                   key={t.id}
                   onClick={() => setWaMessageType(t.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                     waMessageType === t.id
                       ? "bg-[#E60000] text-white border-[#E60000]"
                       : isDarkMode
@@ -174,7 +174,7 @@ export default function WhatsAppView({
                 setWaMessageType("custom");
                 setWaCustomText(e.target.value);
               }}
-              className={`w-full border rounded-2xl p-3.5 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3.5 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -190,8 +190,8 @@ export default function WhatsAppView({
                 </span>
               </div>
 
-              <div className="bg-[#E5DDD5] dark:bg-[#0b141a] p-4 rounded-3xl border border-slate-300 dark:border-slate-700/80 relative overflow-hidden min-h-[150px] flex flex-col justify-end shadow-inner">
-                <div className="relative self-end max-w-[90%] bg-[#d9fdd3] dark:bg-[#005c4b] text-slate-900 dark:text-slate-100 p-4 rounded-2xl rounded-tr-xs shadow-md text-xs leading-relaxed whitespace-pre-wrap font-sans border border-emerald-200/80 dark:border-emerald-700/50">
+              <div className="bg-[#E5DDD5] dark:bg-[#0b141a] p-4 rounded-none border border-slate-300 dark:border-slate-700/80 relative overflow-hidden min-h-[150px] flex flex-col justify-end shadow-inner">
+                <div className="relative self-end max-w-[90%] bg-[#d9fdd3] dark:bg-[#005c4b] text-slate-900 dark:text-slate-100 p-4 rounded-none shadow-md text-xs leading-relaxed whitespace-pre-wrap font-sans border border-emerald-200/80 dark:border-emerald-700/50">
                   <p className="font-semibold text-slate-900 dark:text-slate-100">{waMessageType === "custom" ? waCustomText : waGeneratedMessage}</p>
                   <div className="flex items-center justify-end gap-1 mt-1.5 text-[9.5px] text-emerald-800 dark:text-emerald-300 font-bold">
                     <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -204,7 +204,7 @@ export default function WhatsAppView({
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 onClick={onLaunchWhatsApp}
-                className="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-black py-3.5 px-6 rounded-full transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-emerald-600/30 uppercase tracking-wider border border-emerald-500/50"
+                className="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-black py-3.5 px-6 rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-emerald-600/30 uppercase tracking-wider border border-emerald-500/50"
               >
                 <MessageCircle className="w-4 h-4 text-white fill-current" />
                 <span>LAUNCH WHATSAPP CHAT</span>
@@ -216,7 +216,7 @@ export default function WhatsAppView({
                   setWaCopied(true);
                   setTimeout(() => setWaCopied(false), 2000);
                 }}
-                className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 text-xs font-bold rounded-full border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 text-xs font-bold rounded-none border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center gap-1.5"
               >
                 {waCopied ? <Check className="w-4 h-4 text-[#E60000]" /> : <Copy className="w-4 h-4 text-slate-500" />}
                 <span>{waCopied ? "Copied!" : "Copy Text"}</span>

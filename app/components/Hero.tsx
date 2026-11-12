@@ -179,10 +179,11 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           autoPlay
           loop
           playsInline
+          preload="metadata"
+          poster="/hero/2nd.jpg"
           className="w-full h-full object-cover"
         >
           <source src="/hero/hero%20new.mp4" type="video/mp4" />
-          <source src="/hero/hero new.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -195,7 +196,7 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
       </h1>
 
       {/* View Products & Order CTA Button with 3D Animated Pointer */}
-      <div className="absolute bottom-12 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20">
+      <div className="absolute bottom-11 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20 max-w-[90vw]">
         <Link
           href="/products"
           onClick={(e) => e.stopPropagation()}
@@ -204,19 +205,19 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           <motion.div
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="flex items-center gap-2.5 sm:gap-3 bg-[#E60000] hover:bg-[#CC0000] active:bg-[#B30000] text-white font-bold text-base sm:text-lg md:text-xl px-7 py-3 sm:px-9 sm:py-3.5 md:px-10 md:py-4 rounded-full shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all duration-200 cursor-pointer select-none whitespace-nowrap"
+            className="flex items-center gap-2 sm:gap-3 bg-[#E60000] hover:bg-[#CC0000] active:bg-[#B30000] text-white font-black text-sm sm:text-lg md:text-xl px-5 sm:px-9 py-2.5 sm:py-3.5 md:px-10 md:py-4 rounded-full shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all duration-200 cursor-pointer select-none whitespace-nowrap"
           >
             <span>View Products &amp; Order</span>
-            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
           </motion.div>
 
           {/* 3D Animated Finger Pointing / Tapping CTA Indicator */}
           <motion.div
-            className="absolute -bottom-6 -right-5 sm:-bottom-7 sm:-right-7 md:-bottom-8 md:-right-8 pointer-events-none select-none z-30 w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22"
+            className="absolute -bottom-5 -right-3 sm:-bottom-7 sm:-right-7 md:-bottom-8 md:-right-8 pointer-events-none select-none z-30 w-13 h-13 sm:w-20 sm:h-20 md:w-22 md:h-22"
             animate={{
-              x: [0, -10, -2, -10, 0],
-              y: [0, -10, -2, -10, 0],
-              scale: [1, 0.91, 0.97, 0.91, 1],
+              x: [0, -8, -2, -8, 0],
+              y: [0, -8, -2, -8, 0],
+              scale: [1, 0.92, 0.98, 0.92, 1],
               rotate: [0, -4, -1, -4, 0],
             }}
             transition={{
@@ -227,7 +228,7 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           >
             {/* Pulsing tap ripple at the index fingertip */}
             <motion.span
-              className="absolute top-[12%] left-[22%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/75 pointer-events-none"
+              className="absolute top-[12%] left-[22%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-white/75 pointer-events-none"
               animate={{
                 scale: [0.3, 1.8, 0.3],
                 opacity: [0.85, 0, 0.85],
@@ -256,7 +257,7 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
         onClick={toggleSound}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="absolute bottom-2 right-3 sm:bottom-3.5 sm:right-4 z-30 flex items-center gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-1.5 sm:py-2 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
+        className="absolute bottom-2 right-2.5 sm:bottom-3.5 sm:right-4 z-30 flex items-center gap-1.5 sm:gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
         aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
       >
         {isMuted ? (

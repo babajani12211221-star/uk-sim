@@ -17,6 +17,9 @@ import {
   Trash2,
   Copy,
   Check,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -67,17 +70,33 @@ export default function OrdersView({
 }: OrdersViewProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 10;
+  const [itemsPerPage, setItemsPerPage] = useState(15);
+
+  // Helper for desktop smart truncated pagination (windowing with ellipsis)
+  const getPaginationRange = (current: number, total: number) => {
+    if (total <= 7) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const pages: (number | string)[] = [];
+    if (current <= 4) {
+      pages.push(1, 2, 3, 4, 5, "...", total);
+    } else if (current >= total - 3) {
+      pages.push(1, "...", total - 4, total - 3, total - 2, total - 1, total);
+    } else {
+      pages.push(1, "...", current - 1, current, current + 1, "...", total);
+    }
+    return pages;
+  };
 
   // Reset to page 1 whenever filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeTab, selectedCityFilter, selectedDateFilter, filteredOrders.length]);
+  }, [activeTab, selectedCityFilter, selectedDateFilter, filteredOrders.length, itemsPerPage]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / ITEMS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / itemsPerPage));
   const validPage = Math.min(currentPage, totalPages);
-  const startIndex = (validPage - 1) * ITEMS_PER_PAGE;
-  const endIndex = Math.min(filteredOrders.length, startIndex + ITEMS_PER_PAGE);
+  const startIndex = (validPage - 1) * itemsPerPage;
+  const endIndex = Math.min(filteredOrders.length, startIndex + itemsPerPage);
   const paginatedOrders = filteredOrders.slice(startIndex, endIndex);
 
   const handleCopyId = (id: string) => {
@@ -103,7 +122,7 @@ export default function OrdersView({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={onExportCSV}
-            className={`border text-xs font-extrabold px-5 py-2.5 rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-xs ${isDarkMode ? "border-slate-700 hover:bg-slate-800 text-slate-200" : "border-slate-700 hover:bg-slate-100 text-slate-800"
+            className={`border text-xs font-extrabold px-5 py-2.5 rounded-none transition-all flex items-center gap-2 cursor-pointer shadow-xs ${isDarkMode ? "border-slate-700 hover:bg-slate-800 text-slate-200" : "border-slate-700 hover:bg-slate-100 text-slate-800"
               }`}
           >
             <Download className="w-4 h-4 text-slate-400" />
@@ -112,7 +131,7 @@ export default function OrdersView({
 
           <button
             onClick={() => alert("Redirecting to create manual SIM order...")}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>Manual Order</span>
@@ -133,7 +152,7 @@ export default function OrdersView({
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${activeTab === tab.id
+              className={`px-4 py-2 rounded-none text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${activeTab === tab.id
                   ? "bg-[#E60000] text-white border-[#E60000] shadow-md shadow-red-600/20"
                   : isDarkMode
                     ? "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
@@ -141,7 +160,7 @@ export default function OrdersView({
                 }`}
             >
               <span>{tab.label}</span>
-              <span className={`text-[10px] font-black px-2 py-0.5 rounded-md ${activeTab === tab.id ? "bg-white text-[#E60000]" : tab.color}`}>
+              <span className={`text-[10px] font-black px-2 py-0.5 rounded-none ${activeTab === tab.id ? "bg-white text-[#E60000]" : tab.color}`}>
                 {tab.count}
               </span>
             </button>
@@ -154,7 +173,7 @@ export default function OrdersView({
             <select
               value={selectedCityFilter}
               onChange={(e) => setSelectedCityFilter(e.target.value)}
-              className={`border rounded-full px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
             >
               <option value="all">All Pakistani Cities</option>
@@ -186,7 +205,7 @@ export default function OrdersView({
             <select
               value={selectedDateFilter}
               onChange={(e) => setSelectedDateFilter(e.target.value)}
-              className={`border rounded-full px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
             >
               <option value="all">All Time Range</option>
@@ -201,10 +220,10 @@ export default function OrdersView({
 
       {/* Bulk Selection Actions Floating Bar */}
       {selectedOrderIds.length > 0 && (
-        <div className={`p-4 rounded-3xl border shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/90 text-slate-900"
+        <div className={`p-4 rounded-none border shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/90 text-slate-900"
           }`}>
           <div className="flex items-center gap-3">
-            <span className="bg-[#E60000] text-white font-extrabold text-xs px-3.5 py-1 rounded-full shadow-2xs">
+            <span className="bg-[#E60000] text-white font-extrabold text-xs px-3.5 py-1 rounded-none shadow-2xs">
               {selectedOrderIds.length} Orders Selected
             </span>
             <span className={`text-xs font-semibold hidden sm:inline ${isDarkMode ? "text-slate-300" : "text-slate-600"}`}>
@@ -215,7 +234,7 @@ export default function OrdersView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenBulkWhatsappModal}
-              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Send Bulk WhatsApp Broadcast ({selectedOrderIds.length})</span>
@@ -223,7 +242,7 @@ export default function OrdersView({
 
             <button
               onClick={() => setSelectedOrderIds([])}
-              className={`text-xs font-bold px-4 py-2.5 rounded-full transition-all cursor-pointer border ${isDarkMode ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700" : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200"
+              className={`text-xs font-bold px-4 py-2.5 rounded-none transition-all cursor-pointer border ${isDarkMode ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700" : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200"
                 }`}
             >
               Deselect All
@@ -233,7 +252,7 @@ export default function OrdersView({
       )}
 
       {/* Master Orders Table Card */}
-      <div className={`border rounded-3xl overflow-hidden shadow-2xs ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
+      <div className={`border rounded-none overflow-hidden shadow-2xs ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
         {filteredOrders.length === 0 ? (
           <div className="text-center py-12 px-4 space-y-3">
@@ -244,136 +263,247 @@ export default function OrdersView({
         ) : (
           <>
             {/* Mobile Cards List (Visible on < md) */}
-            <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
-              {paginatedOrders.map((order) => (
-                <div
-                  key={order.id}
-                  onClick={() => onSelectOrderDetails(order)}
-                  className={`p-3.5 space-y-2.5 cursor-pointer transition-colors ${
-                    selectedOrderIds.includes(order.id)
-                      ? isDarkMode ? "bg-slate-800/80" : "bg-red-50/40"
-                      : "hover:bg-slate-50/60"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedOrderIds.includes(order.id)}
-                        onChange={(e) => {
-                          e.stopPropagation();
-                          setSelectedOrderIds((prev) =>
-                            prev.includes(order.id) ? prev.filter((id) => id !== order.id) : [...prev, order.id]
-                          );
-                        }}
-                        style={{ accentColor: "#E60000" }}
-                        className="rounded border-slate-300 text-[#E60000] accent-[#E60000] w-4 h-4"
-                      />
-                      <span className="font-mono font-black text-xs text-slate-900 dark:text-white">#{order.id}</span>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleCopyId(order.id);
-                        }}
-                        className="p-1 text-slate-400 hover:text-slate-700"
-                        title="Copy Order ID"
-                      >
-                        {copiedId === order.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3 text-slate-400" />}
-                      </button>
-                    </div>
-                    <span className="text-[10px] font-semibold text-slate-400">
-                      {new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                    </span>
-                  </div>
+            <div className="md:hidden p-3 sm:p-4 space-y-3">
+              {paginatedOrders.map((order) => {
+                const orderDate = new Date(order.createdAt);
+                const dateStr = orderDate.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+                const timeStr = orderDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
 
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-xs text-slate-900 dark:text-white">{order.customerName}</div>
-                      <div className="text-[11px] text-slate-500 flex items-center gap-1.5 mt-0.5">
-                        <Phone className="w-3 h-3 text-slate-400" />
-                        <span>{order.phone}</span>
-                        <span>•</span>
-                        <MapPin className="w-3 h-3 text-slate-400" />
-                        <span>{order.city}</span>
+                return (
+                  <div
+                    key={order.id}
+                    onClick={() => onSelectOrderDetails(order)}
+                    className={`p-4 rounded-none border shadow-2xs space-y-3 cursor-pointer transition-all ${
+                      selectedOrderIds.includes(order.id)
+                        ? isDarkMode
+                          ? "bg-slate-800/95 border-red-500/70 ring-1 ring-red-500/50"
+                          : "bg-red-50/70 border-red-300 ring-1 ring-red-400/40"
+                        : isDarkMode
+                        ? "bg-[#1F2937] border-slate-800 hover:border-slate-700 text-white"
+                        : "bg-white border-slate-200/90 hover:border-slate-300 text-slate-900"
+                    }`}
+                  >
+                    {/* 1. Header: Checkbox + Order ID + Exact Date & Time (Notification Style) */}
+                    <div className={`flex items-center justify-between gap-2 pb-2.5 border-b ${
+                      isDarkMode ? "border-slate-800" : "border-slate-100"
+                    }`}>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={selectedOrderIds.includes(order.id)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            setSelectedOrderIds((prev) =>
+                              prev.includes(order.id) ? prev.filter((id) => id !== order.id) : [...prev, order.id]
+                            );
+                          }}
+                          style={{ accentColor: "#E60000" }}
+                          className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] w-4 h-4 cursor-pointer shrink-0"
+                        />
+                        <span className={`font-mono font-black text-xs truncate ${
+                          isDarkMode ? "text-white" : "text-slate-900"
+                        }`}>
+                          #{order.id}
+                        </span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyId(order.id);
+                          }}
+                          className="p-1 text-slate-400 hover:text-slate-700 shrink-0 cursor-pointer"
+                          title="Copy Order ID"
+                        >
+                          {copiedId === order.id ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5 text-slate-400" />
+                          )}
+                        </button>
+                      </div>
+
+                      {/* Notification-style Date & Time badge */}
+                      <div className={`flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-none border ${
+                        isDarkMode
+                          ? "bg-slate-800 text-slate-200 border-slate-700"
+                          : "bg-slate-100 text-slate-700 border-slate-200"
+                      }`}>
+                        <Clock className="w-3.5 h-3.5 text-[#E60000]" />
+                        <span className="text-[10.5px] font-bold font-mono tracking-tight">
+                          {dateStr} • {timeStr}
+                        </span>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="font-black text-sm text-[#E60000]">Rs. {order.totalAmount.toLocaleString()}</div>
-                      <span className="text-[9px] font-extrabold uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200">
-                        {order.paymentMethod}
-                      </span>
-                    </div>
-                  </div>
 
-                  {order.items && order.items.length > 0 && (
-                    <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs">
-                      <div className="w-7 h-7 rounded-lg bg-slate-100 relative overflow-hidden border border-slate-200/60 shrink-0">
-                        <Image src={order.items[0].image} alt={order.items[0].name} fill className="object-cover" />
+                    {/* 2. Customer Avatar + Name & Contact + Price & COD Badge (Matching Desktop Theme) */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        {/* Red Letter Initial Avatar (like reference image) */}
+                        <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 shadow-2xs ${
+                          isDarkMode
+                            ? "bg-red-950/60 text-red-400 border border-red-800"
+                            : "bg-red-100 text-[#E60000]"
+                        }`}>
+                          {(order.customerName || "C").charAt(0).toUpperCase()}
+                        </div>
+
+                        <div className="min-w-0 space-y-0.5">
+                          <div className={`font-bold text-xs sm:text-sm leading-tight truncate ${
+                            isDarkMode ? "text-white" : "text-slate-900"
+                          }`}>
+                            {order.customerName || "Customer (No Name)"}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                            <a
+                              href={`tel:${order.phone}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className={`inline-flex items-center gap-1 font-bold font-mono hover:text-[#E60000] ${
+                                isDarkMode ? "text-slate-300" : "text-slate-700"
+                              }`}
+                            >
+                              <Phone className="w-3 h-3 text-slate-400 shrink-0" />
+                              <span>{order.phone}</span>
+                            </a>
+                            <span className="text-slate-300">•</span>
+                            <span className="inline-flex items-center gap-1 font-semibold text-slate-500 truncate max-w-[160px]">
+                              <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                              <span className="truncate">{order.city}</span>
+                            </span>
+                          </div>
+                          {order.address && (
+                            <p className={`text-[11px] line-clamp-1 leading-snug ${
+                              isDarkMode ? "text-slate-400" : "text-slate-500"
+                            }`}>
+                              {order.address}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                      <span className="font-semibold text-slate-700 dark:text-slate-300 truncate text-[11px]">
-                        {order.items[0].name} (x{order.items[0].qty})
-                      </span>
+
+                      {/* Price & Cash on Delivery (Matching Desktop Reference) */}
+                      <div className="text-right shrink-0">
+                        <div className={`font-black text-base font-mono leading-none ${
+                          isDarkMode ? "text-white" : "text-slate-900"
+                        }`}>
+                          Rs. {order.totalAmount.toLocaleString()}
+                        </div>
+                        <span className={`text-[9.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-none inline-block border mt-1 ${
+                          isDarkMode
+                            ? "text-emerald-400 bg-emerald-950/50 border-emerald-800"
+                            : "text-emerald-700 bg-emerald-50 border-emerald-200"
+                        }`}>
+                          {order.paymentMethod || "CASH ON DELIVERY"}
+                        </span>
+                      </div>
                     </div>
-                  )}
 
-                  <div className="flex items-center justify-between pt-1 gap-2" onClick={(e) => e.stopPropagation()}>
-                    <select
-                      value={order.status}
-                      onChange={(e) => onStatusChange(order.id, e.target.value as Order["status"])}
-                      className={`text-[11px] font-extrabold px-2.5 py-1 rounded-full border cursor-pointer ${
-                        order.status === "Pending"
-                          ? "bg-amber-50 text-amber-800 border-amber-300"
-                          : order.status === "Confirmed"
-                          ? "bg-purple-50 text-purple-800 border-purple-300"
-                          : order.status === "Dispatched"
-                          ? "bg-blue-50 text-blue-800 border-blue-300"
-                          : order.status === "Delivered"
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                          : "bg-rose-50 text-rose-800 border-rose-300"
-                      }`}
-                    >
-                      <option value="Pending">Pending COD</option>
-                      <option value="Confirmed">Address Verified</option>
-                      <option value="Dispatched">Courier In-Transit</option>
-                      <option value="Delivered">Delivered</option>
-                      <option value="Cancelled">Cancelled</option>
-                    </select>
+                    {/* 3. SIM Package Ordered (Matching Desktop Table) */}
+                    {order.items && order.items.length > 0 && (
+                      <div className={`flex items-center gap-2.5 p-2 rounded-none border text-xs ${
+                        isDarkMode
+                          ? "bg-slate-800/60 border-slate-700"
+                          : "bg-slate-50/80 border-slate-200/80"
+                      }`}>
+                        <div className="w-8 h-8 rounded-none bg-slate-100 relative overflow-hidden border border-slate-200/60 shrink-0">
+                          <Image src={order.items[0].image} alt={order.items[0].name} fill className="object-cover" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h5 className={`font-bold truncate text-xs leading-snug ${
+                            isDarkMode ? "text-white" : "text-slate-900"
+                          }`}>
+                            {order.items[0].name}
+                          </h5>
+                          <div className="text-[10px] text-slate-400 font-semibold flex items-center gap-2 mt-0.5">
+                            <span>Qty: {order.items[0].qty}</span>
+                            <span>•</span>
+                            <span className={isDarkMode ? "text-slate-300" : "text-slate-500"}>
+                              {order.items[0].carrier || "Vodafone UK"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
-                    <div className="flex items-center gap-1.5">
-                      <a
-                        href={getWhatsAppConfirmationUrl(order)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors"
-                        title="Verify on WhatsApp"
+                    {/* 4. Footer: Status Select Dropdown + Quick Actions Toolbar (Matching Desktop Colors) */}
+                    <div className="flex items-center justify-between pt-1 gap-2" onClick={(e) => e.stopPropagation()}>
+                      <select
+                        value={order.status}
+                        onChange={(e) => onStatusChange(order.id, e.target.value as Order["status"])}
+                        className={`text-xs font-extrabold px-3 py-1.5 rounded-none border cursor-pointer focus:outline-none shadow-2xs ${
+                          order.status === "Pending"
+                            ? isDarkMode ? "bg-amber-950/60 text-amber-300 border-amber-800" : "bg-amber-50 text-amber-800 border-amber-300"
+                            : order.status === "Confirmed"
+                            ? isDarkMode ? "bg-purple-950/60 text-purple-300 border-purple-800" : "bg-purple-50 text-purple-800 border-purple-300"
+                            : order.status === "Dispatched"
+                            ? isDarkMode ? "bg-blue-950/60 text-blue-300 border-blue-800" : "bg-blue-50 text-blue-800 border-blue-300"
+                            : order.status === "Delivered"
+                            ? isDarkMode ? "bg-emerald-950/60 text-emerald-300 border-emerald-800" : "bg-emerald-50 text-emerald-800 border-emerald-300"
+                            : isDarkMode ? "bg-rose-950/60 text-rose-300 border-rose-800" : "bg-rose-50 text-rose-800 border-rose-300"
+                        }`}
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                      </a>
-                      <button
-                        onClick={() => onSelectOrderDetails(order)}
-                        className="p-1.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-900 hover:text-white transition-colors"
-                        title="Details"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => onPrintLabel(order)}
-                        className="p-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
-                        title="Print"
-                      >
-                        <Printer className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => onDeleteOrder(order.id)}
-                        className="p-1.5 bg-rose-50 text-rose-600 rounded-lg hover:bg-rose-600 hover:text-white transition-colors"
-                        title="Delete"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                        <option value="Pending">Pending COD</option>
+                        <option value="Confirmed">Address Verified</option>
+                        <option value="Dispatched">Courier In-Transit</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        {/* WhatsApp */}
+                        <a
+                          href={getWhatsAppConfirmationUrl(order)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-1.5 sm:p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-none border border-emerald-200/80 transition-all cursor-pointer shadow-2xs"
+                          title="Verify on WhatsApp"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </a>
+
+                        {/* Courier Tracking */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const trackMsg = `Hi ${order.customerName}! Track your Vodafone SIM Order #${order.id} live courier status: https://ukusasims.pk/track?orderId=${order.id}`;
+                            const cleanPhone = order.phone.replace(/\D/g, "").replace(/^0/, "92");
+                            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(trackMsg)}`, "_blank");
+                          }}
+                          className="p-1.5 sm:p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-none border border-blue-200/80 transition-all cursor-pointer shadow-2xs"
+                          title="Share Express Courier Tracking Link via WhatsApp"
+                        >
+                          <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </button>
+
+                        {/* View Details */}
+                        <button
+                          onClick={() => onSelectOrderDetails(order)}
+                          className="p-1.5 sm:p-2 bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white rounded-none border border-slate-200/80 transition-all cursor-pointer shadow-2xs"
+                          title="View Details"
+                        >
+                          <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </button>
+
+                        {/* Print Label */}
+                        <button
+                          onClick={() => onPrintLabel(order)}
+                          className="p-1.5 sm:p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-none border border-blue-200/80 transition-all cursor-pointer shadow-2xs"
+                          title="Print Shipping Slip"
+                        >
+                          <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </button>
+
+                        {/* Delete */}
+                        <button
+                          onClick={() => onDeleteOrder(order.id)}
+                          className="p-1.5 sm:p-2 bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white rounded-none border border-rose-200/80 transition-all cursor-pointer shadow-2xs"
+                          title="Delete Order"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Desktop Master Orders Table (Visible on md+) */}
@@ -393,7 +523,7 @@ export default function OrdersView({
                           }
                         }}
                         style={{ accentColor: "#E60000" }}
-                        className="rounded border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                        className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
                         title="Select / Deselect All Orders"
                       />
                     </th>
@@ -427,7 +557,7 @@ export default function OrdersView({
                             );
                           }}
                           style={{ accentColor: "#E60000" }}
-                          className="rounded border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                          className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
                         />
                       </td>
 
@@ -441,7 +571,7 @@ export default function OrdersView({
                               e.stopPropagation();
                               handleCopyId(order.id);
                             }}
-                            className="p-1 text-slate-400 hover:text-slate-700 rounded-md transition-all cursor-pointer"
+                            className="p-1 text-slate-400 hover:text-slate-700 rounded-none transition-all cursor-pointer"
                             title="Copy Order ID"
                           >
                             {copiedId === order.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -454,7 +584,7 @@ export default function OrdersView({
 
                       <td className="py-4 px-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-red-100 text-[#E60000] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-9 h-9 rounded-none bg-red-100 text-[#E60000] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
                             {order.customerName.charAt(0)}
                           </div>
                           <div className="min-w-0">
@@ -473,7 +603,7 @@ export default function OrdersView({
                       <td className="py-4 px-4 align-middle">
                         {order.items && order.items.length > 0 ? (
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-lg bg-slate-100 relative overflow-hidden border border-slate-200/60 shrink-0">
+                            <div className="w-8 h-8 rounded-none bg-slate-100 relative overflow-hidden border border-slate-200/60 shrink-0">
                               <Image src={order.items[0].image} alt={order.items[0].name} fill className="object-cover" />
                             </div>
                             <div className="min-w-0">
@@ -494,7 +624,7 @@ export default function OrdersView({
                         <div className="font-black text-slate-900 text-sm">
                           Rs. {order.totalAmount.toLocaleString()}
                         </div>
-                        <span className="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-block border border-emerald-200 mt-0.5">
+                        <span className="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none inline-block border border-emerald-200 mt-0.5">
                           {order.paymentMethod}
                         </span>
                       </td>
@@ -503,7 +633,7 @@ export default function OrdersView({
                         <select
                           value={order.status}
                           onChange={(e) => onStatusChange(order.id, e.target.value as Order["status"])}
-                          className={`text-xs font-extrabold px-3 py-1.5 rounded-full border cursor-pointer transition-all shadow-2xs ${order.status === "Pending"
+                          className={`text-xs font-extrabold px-3 py-1.5 rounded-none border cursor-pointer transition-all shadow-2xs ${order.status === "Pending"
                               ? "bg-amber-50 text-amber-800 border-amber-300"
                               : order.status === "Confirmed"
                                 ? "bg-purple-50 text-purple-800 border-purple-300"
@@ -528,7 +658,7 @@ export default function OrdersView({
                             href={getWhatsAppConfirmationUrl(order)}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="p-2 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-none transition-all cursor-pointer shadow-2xs"
                             title="Verify on WhatsApp"
                           >
                             <MessageCircle className="w-4 h-4" />
@@ -541,7 +671,7 @@ export default function OrdersView({
                               const cleanPhone = order.phone.replace(/\D/g, "").replace(/^0/, "92");
                               window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(trackMsg)}`, "_blank");
                             }}
-                            className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-none transition-all cursor-pointer shadow-2xs"
                             title="Share Express Courier Tracking Link via WhatsApp"
                           >
                             <Truck className="w-4 h-4" />
@@ -549,7 +679,7 @@ export default function OrdersView({
 
                           <button
                             onClick={() => onSelectOrderDetails(order)}
-                            className="p-2 bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="p-2 bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white rounded-none transition-all cursor-pointer shadow-2xs"
                             title="View Order Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -557,7 +687,7 @@ export default function OrdersView({
 
                           <button
                             onClick={() => onPrintLabel(order)}
-                            className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-none transition-all cursor-pointer shadow-2xs"
                             title="Print Courier Shipping Label & Slip"
                           >
                             <Printer className="w-4 h-4" />
@@ -565,7 +695,7 @@ export default function OrdersView({
 
                           <button
                             onClick={() => onDeleteOrder(order.id)}
-                            className="p-2 bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white rounded-xl transition-all cursor-pointer shadow-2xs"
+                            className="p-2 bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white rounded-none transition-all cursor-pointer shadow-2xs"
                             title="Delete Order"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -583,22 +713,102 @@ export default function OrdersView({
         {/* Pagination Controls Bar */}
         {filteredOrders.length > 0 && (
           <div
-            className={`px-6 py-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs ${
+            className={`px-4 sm:px-6 py-3.5 sm:py-4 border-t flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 font-sans text-xs ${
               isDarkMode ? "bg-slate-800/60 border-slate-800 text-slate-300" : "bg-slate-50/80 border-slate-200/80 text-slate-600"
             }`}
           >
-            <div className="font-semibold text-slate-500">
-              Showing <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{startIndex + 1}</span> to{" "}
-              <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{endIndex}</span> of{" "}
-              <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{filteredOrders.length}</span> orders
+            {/* Showing count & Rows per page */}
+            <div className="flex flex-wrap items-center justify-between w-full sm:w-auto gap-2 font-semibold text-slate-500">
+              <div>
+                Showing <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{startIndex + 1}</span> to{" "}
+                <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{endIndex}</span> of{" "}
+                <span className={`font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>{filteredOrders.length}</span> orders
+              </div>
+
+              <div className="flex items-center gap-1.5 ml-auto sm:ml-3">
+                <span className="text-[11px] text-slate-400">Rows:</span>
+                <select
+                  value={itemsPerPage}
+                  onChange={(e) => {
+                    setItemsPerPage(Number(e.target.value));
+                    setCurrentPage(1);
+                  }}
+                  className={`border rounded-none px-2 py-1 text-[11px] font-bold cursor-pointer focus:outline-none focus:border-[#E60000] ${
+                    isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-700 shadow-2xs"
+                  }`}
+                >
+                  <option value={10}>10</option>
+                  <option value={15}>15</option>
+                  <option value={25}>25</option>
+                  <option value={50}>50</option>
+                  <option value={100}>100</option>
+                </select>
+              </div>
             </div>
 
+            {/* Mobile Pagination (Compact, Direct Jump Selector, No Horizontal Overflow) */}
             {totalPages > 1 && (
-              <div className="flex items-center gap-1.5">
+              <div className="flex sm:hidden items-center justify-between w-full gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
                 <button
                   disabled={validPage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`px-3 py-2 rounded-none border text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
+                    validPage === 1
+                      ? "opacity-30 cursor-not-allowed border-slate-200 text-slate-400"
+                      : isDarkMode
+                      ? "border-slate-700 bg-slate-800 text-white hover:bg-slate-700"
+                      : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 shadow-2xs"
+                  }`}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Prev</span>
+                </button>
+
+                {/* Direct Jump Selector on Mobile */}
+                <div className="flex items-center gap-1.5 text-xs font-bold">
+                  <span className="text-slate-400">Page</span>
+                  <select
+                    value={validPage}
+                    onChange={(e) => setCurrentPage(Number(e.target.value))}
+                    className={`border rounded-none px-2.5 py-1 text-xs font-black cursor-pointer focus:outline-none focus:border-[#E60000] ${
+                      isDarkMode
+                        ? "bg-slate-800 border-slate-700 text-white"
+                        : "bg-white border-slate-300 text-slate-900 shadow-2xs"
+                    }`}
+                  >
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                      <option key={num} value={num}>
+                        {num}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-slate-400">/ {totalPages}</span>
+                </div>
+
+                <button
+                  disabled={validPage === totalPages}
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  className={`px-3 py-2 rounded-none border text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
+                    validPage === totalPages
+                      ? "opacity-30 cursor-not-allowed border-slate-200 text-slate-400"
+                      : isDarkMode
+                      ? "border-slate-700 bg-slate-800 text-white hover:bg-slate-700"
+                      : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 shadow-2xs"
+                  }`}
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Desktop Smart Truncated Pagination (Windowing with Ellipsis) */}
+            {totalPages > 1 && (
+              <div className="hidden sm:flex items-center gap-1.5">
+                <button
+                  disabled={validPage === 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className={`px-3 py-1.5 rounded-none border text-xs font-black transition-all cursor-pointer ${
                     validPage === 1
                       ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400"
                       : isDarkMode
@@ -609,26 +819,39 @@ export default function OrdersView({
                   Previous
                 </button>
 
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
-                  <button
-                    key={pageNum}
-                    onClick={() => setCurrentPage(pageNum)}
-                    className={`w-8 h-8 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center ${
-                      validPage === pageNum
-                        ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
-                        : isDarkMode
-                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
-                        : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                ))}
+                {getPaginationRange(validPage, totalPages).map((pItem, idx) => {
+                  if (pItem === "...") {
+                    return (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        className="w-8 h-8 flex items-center justify-center text-xs font-bold text-slate-400"
+                      >
+                        ...
+                      </span>
+                    );
+                  }
+                  const pageNum = Number(pItem);
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => setCurrentPage(pageNum)}
+                      className={`w-8 h-8 rounded-none text-xs font-black transition-all cursor-pointer flex items-center justify-center ${
+                        validPage === pageNum
+                          ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
+                          : isDarkMode
+                          ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                          : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
 
                 <button
                   disabled={validPage === totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-none border text-xs font-black transition-all cursor-pointer ${
                     validPage === totalPages
                       ? "opacity-40 cursor-not-allowed border-slate-200 text-slate-400"
                       : isDarkMode

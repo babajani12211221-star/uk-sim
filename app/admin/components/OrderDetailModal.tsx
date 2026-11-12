@@ -37,7 +37,7 @@ export default function OrderDetailModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-2xl rounded-[24px] sm:rounded-[32px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
+        className={`w-full max-w-2xl rounded-none border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
           }`}
       >
         {/* Header */}
@@ -54,14 +54,14 @@ export default function OrderDetailModal({
           <div className="flex items-center gap-2">
             <button
               onClick={() => onPrintLabel(order)}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0"
+              className="p-2 bg-white/20 hover:bg-white/30 rounded-none text-white transition-colors cursor-pointer shrink-0"
               title="Print Courier Shipping Slip"
             >
               <Printer className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0"
+              className="p-2 bg-white/20 hover:bg-white/30 rounded-none text-white transition-colors cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -72,7 +72,7 @@ export default function OrderDetailModal({
         <div className="p-4 sm:p-6 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-y-6 flex-1">
           {/* Status Bar */}
           <div
-            className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${isDarkMode ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80"
+            className={`p-4 rounded-none border flex items-center justify-between gap-4 ${isDarkMode ? "bg-slate-800/60 border-slate-700" : "bg-slate-50 border-slate-200/80"
               }`}
           >
             <div className="flex items-center gap-2.5">
@@ -80,7 +80,7 @@ export default function OrderDetailModal({
               <div>
                 <div className="text-xs font-black uppercase tracking-wider text-slate-400">Order Status</div>
                 <span
-                  className={`text-xs font-black px-2.5 py-0.5 rounded-full inline-block mt-0.5 ${order.status === "Pending"
+                  className={`text-xs font-black px-2.5 py-0.5 rounded-none inline-block mt-0.5 ${order.status === "Pending"
                       ? "bg-amber-100 text-amber-800"
                       : order.status === "Dispatched"
                         ? "bg-blue-100 text-blue-800"
@@ -98,7 +98,7 @@ export default function OrderDetailModal({
               <select
                 value={order.status}
                 onChange={(e) => onStatusChange(order.id, e.target.value as Order["status"])}
-                className={`text-xs font-bold px-4 py-2 rounded-full border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 cursor-pointer transition-all ${
+                className={`text-xs font-bold px-4 py-2 rounded-none border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 cursor-pointer transition-all ${
                   isDarkMode
                     ? "bg-slate-800 border-slate-700 text-white"
                     : order.status === "Delivered"
@@ -127,7 +127,7 @@ export default function OrderDetailModal({
               Customer Contact &amp; Shipping
             </h3>
             <div
-              className={`grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl border ${isDarkMode ? "bg-slate-800/40 border-slate-700/60" : "bg-slate-50/60 border-slate-200/60"
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-none border ${isDarkMode ? "bg-slate-800/40 border-slate-700/60" : "bg-slate-50/60 border-slate-200/60"
                 }`}
             >
               <div className="flex items-center gap-3">
@@ -183,11 +183,11 @@ export default function OrderDetailModal({
               order.items.map((item, idx) => (
                 <div
                   key={idx}
-                  className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${isDarkMode ? "bg-slate-800/40 border-slate-700/60" : "bg-slate-50/60 border-slate-200/60"
+                  className={`p-4 rounded-none border flex items-center justify-between gap-4 ${isDarkMode ? "bg-slate-800/40 border-slate-700/60" : "bg-slate-50/60 border-slate-200/60"
                     }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl relative overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                    <div className="w-12 h-12 rounded-none relative overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
                       <Image src={item.image} alt={item.name} fill className="object-cover" />
                     </div>
                     <div>
@@ -202,7 +202,7 @@ export default function OrderDetailModal({
                     <div className="text-sm font-black text-[#E60000]">
                       Rs. {item.price.toLocaleString()}
                     </div>
-                    <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full inline-block">
+                    <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-none inline-block">
                       COD
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export default function OrderDetailModal({
             href={getWhatsAppConfirmationUrl(order)}
             target="_blank"
             rel="noreferrer"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-full transition-all flex items-center gap-2 shadow-md shadow-emerald-600/20 uppercase tracking-wider cursor-pointer"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all flex items-center gap-2 shadow-md shadow-emerald-600/20 uppercase tracking-wider cursor-pointer"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp Customer</span>
@@ -232,7 +232,7 @@ export default function OrderDetailModal({
 
           <button
             onClick={onClose}
-            className="px-7 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-black rounded-full transition-all cursor-pointer shadow-md uppercase tracking-wider border border-slate-800"
+            className="px-7 py-2.5 bg-slate-900 hover:bg-black text-white text-xs font-black rounded-none transition-all cursor-pointer shadow-md uppercase tracking-wider border border-slate-800"
           >
             Close Window
           </button>

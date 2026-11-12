@@ -67,7 +67,7 @@ export default function BlogView({
 
         <button
           onClick={() => onOpenBlogModal(null)}
-          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Upload New Article</span>
@@ -85,7 +85,7 @@ export default function BlogView({
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   isActive
                     ? "bg-[#E60000] text-white shadow-xs"
                     : isDarkMode
@@ -95,7 +95,7 @@ export default function BlogView({
               >
                 <span>{cat}</span>
                 <span
-                  className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                  className={`px-1.5 py-0.2 rounded-none text-[10px] font-black ${
                     isActive
                       ? "bg-white/20 text-white"
                       : isDarkMode
@@ -118,7 +118,7 @@ export default function BlogView({
             placeholder="Search articles..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full pl-9 pr-4 py-2 rounded-full border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 ${
+            className={`w-full pl-9 pr-4 py-2 rounded-none border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
                 : "bg-white border-slate-200/80 text-slate-900 placeholder-slate-400"
@@ -129,7 +129,7 @@ export default function BlogView({
 
       {/* Grid of Articles */}
       {filteredBlogs.length === 0 ? (
-        <div className={`p-12 text-center rounded-3xl border ${isDarkMode ? "bg-slate-800/40 border-slate-800 text-slate-400" : "bg-slate-50 border-slate-200/80 text-slate-500"}`}>
+        <div className={`p-12 text-center rounded-none border ${isDarkMode ? "bg-slate-800/40 border-slate-800 text-slate-400" : "bg-slate-50 border-slate-200/80 text-slate-500"}`}>
           <FileText className="w-10 h-10 mx-auto text-slate-300 mb-2" />
           <h3 className="text-sm font-bold">No articles found</h3>
           <p className="text-xs text-slate-400 mt-1">Try changing category filter or search query.</p>
@@ -139,13 +139,13 @@ export default function BlogView({
           {filteredBlogs.map((article) => (
             <div
               key={article.id}
-              className={`border rounded-3xl p-5 shadow-2xs space-y-4 transition-all duration-300 hover:shadow-md flex flex-col justify-between ${
+              className={`border rounded-none p-5 shadow-2xs space-y-4 transition-all duration-300 hover:shadow-md flex flex-col justify-between ${
                 isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
               }`}
             >
               <div className="space-y-3">
-                <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-                  <span className="absolute top-3 left-3 z-10 bg-[#E60000] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+                <div className="relative aspect-[16/9] rounded-none overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                  <span className="absolute top-3 left-3 z-10 bg-[#E60000] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-none shadow-md">
                     {article.category || "SIM Guide"}
                   </span>
                   <Image
@@ -177,7 +177,7 @@ export default function BlogView({
                 <Link
                   href={`/blog/${article.slug || article.id}`}
                   target="_blank"
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-2xs border ${
+                  className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-2xs border ${
                     isDarkMode
                       ? "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
                       : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80"
@@ -191,7 +191,7 @@ export default function BlogView({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => onOpenBlogModal(article)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
+                    className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
                       isDarkMode
                         ? "bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700"
                         : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/80"
@@ -204,7 +204,7 @@ export default function BlogView({
 
                   <button
                     onClick={() => onDeleteBlog(article.id, article.title)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
+                    className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
                       isDarkMode
                         ? "bg-red-950/40 hover:bg-red-900/60 text-red-400 border-red-900/60"
                         : "bg-red-50 hover:bg-red-100 text-[#E60000] border-red-200/80"

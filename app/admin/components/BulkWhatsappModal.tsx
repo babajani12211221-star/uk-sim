@@ -38,7 +38,7 @@ export default function BulkWhatsappModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-lg rounded-[24px] sm:rounded-[32px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
+        className={`w-full max-w-lg rounded-none border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
           isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
         }`}
       >
@@ -47,7 +47,7 @@ export default function BulkWhatsappModal({
             <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[2.2] shrink-0" />
             <h2 className="text-sm sm:text-base font-black">Bulk WhatsApp Broadcast ({selectedOrders.length} Customers)</h2>
           </div>
-          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-colors cursor-pointer shrink-0">
+          <button onClick={onClose} className="p-2 bg-white/20 hover:bg-white/30 rounded-none text-white transition-colors cursor-pointer shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -65,7 +65,7 @@ export default function BulkWhatsappModal({
               rows={5}
               value={broadcastMessage}
               onChange={(e) => setBroadcastMessage(e.target.value)}
-              className={`w-full border rounded-2xl p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -74,13 +74,13 @@ export default function BulkWhatsappModal({
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/50">
             <button
               onClick={onClose}
-              className="px-6 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-none border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-100 transition-all cursor-pointer"
             >
               Cancel
             </button>
             <button
               onClick={handleSendBulk}
-              className="bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold px-6 py-2.5 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
+              className="bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold px-6 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Launch ({selectedOrders.length}) Broadcasts</span>

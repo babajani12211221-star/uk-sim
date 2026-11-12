@@ -93,7 +93,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Left: Global Portal Preferences */}
         <div
-          className={`p-6 rounded-3xl border shadow-2xs space-y-5 ${
+          className={`p-6 rounded-none border shadow-2xs space-y-5 ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -102,7 +102,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
           </h3>
 
           {saved && (
-            <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
+            <div className="p-3 rounded-none bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
               <Check className="w-4 h-4 text-emerald-600" />
               <span>Settings saved successfully!</span>
             </div>
@@ -117,7 +117,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 type="text"
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -131,7 +131,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                  className={`w-full border rounded-none px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
                     isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                   }`}
                 >
@@ -148,7 +148,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 <select
                   value={enableVoice ? "yes" : "no"}
                   onChange={(e) => setEnableVoice(e.target.value === "yes")}
-                  className={`w-full border rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                  className={`w-full border rounded-none px-3 py-2 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
                     isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
             <div className="pt-2">
               <button
                 type="submit"
-                className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-full transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer"
+                className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-8 py-3 rounded-none transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer"
               >
                 Save Configuration Settings
               </button>
@@ -171,7 +171,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
 
         {/* Right: Change Admin Password */}
         <div
-          className={`p-6 rounded-3xl border shadow-2xs space-y-5 ${
+          className={`p-6 rounded-none border shadow-2xs space-y-5 ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -180,7 +180,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
           </h3>
 
           {passMsg && (
-            <div className={`p-3 rounded-xl text-xs font-bold flex items-center gap-2 ${
+            <div className={`p-3 rounded-none text-xs font-bold flex items-center gap-2 ${
               passMsg.includes("successfully")
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                 : "bg-red-50 text-red-700 border border-red-200"
@@ -201,7 +201,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 placeholder=""
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -218,7 +218,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 placeholder=""
                 value={newPass}
                 onChange={(e) => setNewPass(e.target.value)}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -226,10 +226,10 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
               {newPass.length > 0 && (
                 <div className="mt-2.5 space-y-1.5">
                   <div className="flex gap-1">
-                    <div className={`h-1 flex-1 rounded-full transition-all ${hasMinLength ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
-                    <div className={`h-1 flex-1 rounded-full transition-all ${hasLetter ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
-                    <div className={`h-1 flex-1 rounded-full transition-all ${hasNumber ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
-                    <div className={`h-1 flex-1 rounded-full transition-all ${hasSpecial ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
+                    <div className={`h-1 flex-1 rounded-none transition-all ${hasMinLength ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
+                    <div className={`h-1 flex-1 rounded-none transition-all ${hasLetter ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
+                    <div className={`h-1 flex-1 rounded-none transition-all ${hasNumber ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
+                    <div className={`h-1 flex-1 rounded-none transition-all ${hasSpecial ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-700"}`} />
                   </div>
                   <p className={`text-[10px] font-bold ${isPasswordStrong ? "text-emerald-600" : "text-slate-400"}`}>
                     {isPasswordStrong ? "Strong password ✓" : "Requires 8+ chars, letter, number & special character"}
@@ -249,7 +249,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
                 placeholder=""
                 value={confirmPass}
                 onChange={(e) => setConfirmPass(e.target.value)}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -258,7 +258,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
             <button
               type="submit"
               disabled={isSubmittingPass}
-              className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-3.5 rounded-full transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer mt-2 disabled:opacity-50"
+              className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-3.5 rounded-none transition-all shadow-md shadow-red-600/20 uppercase tracking-wider cursor-pointer mt-2 disabled:opacity-50"
             >
               {isSubmittingPass ? "Updating Password..." : "Update Password"}
             </button>

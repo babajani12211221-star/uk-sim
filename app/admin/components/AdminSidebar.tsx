@@ -72,7 +72,7 @@ export default function AdminSidebar({
             setActiveTab(tabKey);
             if (onCloseMobile) onCloseMobile();
           }}
-          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer relative outline-none focus:outline-none select-none ${isActive
+          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-none text-xs font-bold transition-all cursor-pointer relative outline-none focus:outline-none select-none ${isActive
               ? isDarkMode
                 ? "bg-slate-800 text-white shadow-xs font-black"
                 : "bg-red-50/90 text-[#E60000] shadow-2xs border border-red-200/60 font-black"
@@ -82,11 +82,11 @@ export default function AdminSidebar({
             }`}
         >
           {isActive && (
-            <span className="absolute left-0 top-2 bottom-2 w-1.5 rounded-r-full bg-[#E60000]" />
+            <span className="absolute left-0 top-2 bottom-2 w-1.5 rounded-none bg-[#E60000]" />
           )}
           <div className="flex items-center gap-3 min-w-0">
             {isActive ? (
-              <div className="w-7 h-7 rounded-xl bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-7 h-7 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
                 <IconComponent className="w-4 h-4" />
               </div>
             ) : (
@@ -103,7 +103,7 @@ export default function AdminSidebar({
         {/* When collapsed, show tooltip pill on hover */}
         {sidebarCollapsed && (
           <div className="pointer-events-none fixed left-[100px] -mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-[9999] whitespace-nowrap">
-            <div className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold shadow-2xl border flex items-center gap-2 ${
+            <div className={`px-3.5 py-2 rounded-none text-xs font-extrabold shadow-2xl border flex items-center gap-2 ${
               isDarkMode
                 ? "bg-slate-900 text-slate-100 border-slate-700"
                 : "bg-slate-900 text-white border-slate-800"
@@ -119,7 +119,7 @@ export default function AdminSidebar({
 
   return (
     <aside
-      className={`h-full overflow-y-auto transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-[28px] sm:rounded-[36px] p-4 border shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+      className={`h-full overflow-y-auto transition-all duration-300 shrink-0 font-sans flex flex-col justify-between rounded-none p-4 border-r shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
         isMobile ? "w-full" : sidebarCollapsed ? "w-20" : "w-[270px]"
       } ${
         isDarkMode
@@ -136,7 +136,7 @@ export default function AdminSidebar({
               <button
                 onClick={() => setSidebarCollapsed(false)}
                 aria-label="Open sidebar"
-                className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all cursor-pointer border shadow-xs ${
+                className={`w-10 h-10 rounded-none flex items-center justify-center transition-all cursor-pointer border shadow-xs ${
                   isDarkMode
                     ? "bg-slate-800/80 border-slate-700 text-slate-200 hover:bg-slate-700 hover:text-white"
                     : "bg-slate-100 border-slate-200/90 text-slate-700 hover:bg-slate-200 hover:text-slate-900"
@@ -147,7 +147,7 @@ export default function AdminSidebar({
 
               {/* Hover Tooltip Pill "Open sidebar" */}
               <div className="pointer-events-none fixed left-[100px] top-6 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-[9999] whitespace-nowrap">
-                <div className={`px-4 py-2 rounded-2xl text-xs font-extrabold shadow-2xl border flex items-center gap-1.5 ${
+                <div className={`px-4 py-2 rounded-none text-xs font-extrabold shadow-2xl border flex items-center gap-1.5 ${
                   isDarkMode
                     ? "bg-slate-900 text-slate-100 border-slate-700"
                     : "bg-slate-900 text-white border-slate-800"
@@ -160,7 +160,7 @@ export default function AdminSidebar({
             /* Expanded Header: Logo + Optional mobile close button */
             <>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-[#E60000] text-white flex items-center justify-center font-black shadow-md shadow-red-600/30 shrink-0">
+                <div className="w-9 h-9 rounded-none bg-[#E60000] text-white flex items-center justify-center font-black shadow-md shadow-red-600/30 shrink-0">
                   <Wifi className="w-5 h-5" />
                 </div>
                 <div>
@@ -178,7 +178,7 @@ export default function AdminSidebar({
                   type="button"
                   onClick={onCloseMobile}
                   aria-label="Close menu"
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer border ${
+                  className={`w-8 h-8 rounded-none flex items-center justify-center transition-colors cursor-pointer border ${
                     isDarkMode
                       ? "bg-slate-800 border-slate-700 text-slate-300 hover:text-white"
                       : "bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900"
@@ -205,7 +205,7 @@ export default function AdminSidebar({
             "orders",
             "All SIM Orders",
             ShoppingBag,
-            <span className="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+            <span className="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded-none">
               {ordersCount}
             </span>
           )}
@@ -214,7 +214,7 @@ export default function AdminSidebar({
             "pending",
             "Pending COD",
             Clock,
-            <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-200">
+            <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-none border border-amber-200">
               {pendingCount}
             </span>
           )}
@@ -223,7 +223,7 @@ export default function AdminSidebar({
             "dispatched",
             "Courier In-Transit",
             Truck,
-            <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-blue-200">
+            <span className="bg-blue-100 text-blue-800 text-[10px] font-black px-2 py-0.5 rounded-none border border-blue-200">
               {dispatchedCount}
             </span>
           )}
@@ -232,7 +232,7 @@ export default function AdminSidebar({
             "delivered",
             "Completed Deliveries",
             CheckCircle2,
-            <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-200">
+            <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-none border border-emerald-200">
               {deliveredCount}
             </span>
           )}
@@ -250,7 +250,7 @@ export default function AdminSidebar({
             "catalog",
             "Manage SIM Catalog",
             Package,
-            <span className="bg-[#E60000] text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+            <span className="bg-[#E60000] text-white text-[10px] font-black px-2 py-0.5 rounded-none">
               {productsCount}
             </span>
           )}
@@ -261,7 +261,7 @@ export default function AdminSidebar({
             "blog",
             "Blog Articles",
             FileText,
-            <span className="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-purple-200">
+            <span className="bg-purple-100 text-purple-800 text-[10px] font-black px-2 py-0.5 rounded-none border border-purple-200">
               {blogsCount}
             </span>
           )}
@@ -285,7 +285,7 @@ export default function AdminSidebar({
           <Link
             href="/"
             target="_blank"
-            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all group outline-none focus:outline-none select-none ${isDarkMode
+            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-none text-xs font-bold transition-all group outline-none focus:outline-none select-none ${isDarkMode
                 ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
                 : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
               }`}
@@ -300,7 +300,7 @@ export default function AdminSidebar({
           {/* Logout */}
           <button
             onClick={onLogout}
-            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer group outline-none focus:outline-none select-none ${isDarkMode
+            className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-none text-xs font-bold transition-all cursor-pointer group outline-none focus:outline-none select-none ${isDarkMode
                 ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
                 : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
               }`}

@@ -149,7 +149,7 @@ export default function BlogFormModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 font-sans animate-in fade-in overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <div
-        className={`w-full max-w-2xl rounded-[24px] sm:rounded-[28px] border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
+        className={`w-full max-w-2xl rounded-none border shadow-2xl overflow-hidden flex flex-col max-h-[92vh] transition-colors ${
           isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
         }`}
       >
@@ -168,7 +168,7 @@ export default function BlogFormModal({
           </div>
           <button
             onClick={onClose}
-            className={`p-2 rounded-xl transition-colors cursor-pointer shrink-0 ${
+            className={`p-2 rounded-none transition-colors cursor-pointer shrink-0 ${
               isDarkMode ? "text-slate-400 hover:text-slate-200 hover:bg-slate-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
             }`}
             aria-label="Close"
@@ -178,7 +178,7 @@ export default function BlogFormModal({
         </div>
 
         {errorMsg && (
-          <div className="mx-6 mt-4 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-bold flex items-center gap-2 shrink-0">
+          <div className="mx-6 mt-4 p-3.5 rounded-none bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs font-bold flex items-center gap-2 shrink-0">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
@@ -195,7 +195,7 @@ export default function BlogFormModal({
               placeholder="e.g. Official Vodafone UK SIM Card in Pakistan (2026)..."
               value={blogForm.title}
               onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
-              className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -219,7 +219,7 @@ export default function BlogFormModal({
                     setBlogForm((prev) => ({ ...prev, category: val }));
                   }
                 }}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               >
@@ -238,7 +238,7 @@ export default function BlogFormModal({
                     placeholder="Type custom category name..."
                     value={customCategoryText}
                     onChange={(e) => setCustomCategoryText(e.target.value)}
-                    className={`w-full border rounded-2xl px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] animate-in fade-in slide-in-from-top-1 ${
+                    className={`w-full border rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] animate-in fade-in slide-in-from-top-1 ${
                       isDarkMode
                         ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
                         : "bg-white border-red-300 text-slate-900 placeholder-slate-400 shadow-xs"
@@ -258,7 +258,7 @@ export default function BlogFormModal({
                 placeholder="e.g. Vodafone SIM Desk"
                 value={blogForm.author}
                 onChange={(e) => setBlogForm({ ...blogForm, author: e.target.value })}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -273,7 +273,7 @@ export default function BlogFormModal({
                 placeholder="e.g. 8 min read"
                 value={blogForm.readTime}
                 onChange={(e) => setBlogForm({ ...blogForm, readTime: e.target.value })}
-                className={`w-full border rounded-2xl px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -285,11 +285,11 @@ export default function BlogFormModal({
             <label className={`block text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               Article Cover Image &amp; Preview
             </label>
-            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border ${
+            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-none border ${
               isDarkMode ? "bg-slate-800/50 border-slate-700" : "bg-[#F8FAFC] border-slate-200"
             }`}>
               {/* Image Preview Thumbnail */}
-              <div className={`w-20 h-20 rounded-2xl overflow-hidden border shrink-0 flex items-center justify-center relative shadow-xs ${
+              <div className={`w-20 h-20 rounded-none overflow-hidden border shrink-0 flex items-center justify-center relative shadow-xs ${
                 isDarkMode ? "border-slate-700 bg-slate-800" : "border-slate-200 bg-white"
               }`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -312,11 +312,11 @@ export default function BlogFormModal({
                     placeholder="/uploads/... or /vodafone/... or https://..."
                     value={blogForm.coverImage}
                     onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
-                    className={`flex-1 text-xs font-mono font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
                       isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                     }`}
                   />
-                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-full cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
                     {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -324,7 +324,7 @@ export default function BlogFormModal({
                 </div>
 
                 {successMsg && (
-                  <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 px-3 py-1 rounded-lg inline-flex items-center gap-1.5">
+                  <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 px-3 py-1 rounded-none inline-flex items-center gap-1.5">
                     <span>✓</span> {successMsg}
                   </p>
                 )}
@@ -347,7 +347,7 @@ export default function BlogFormModal({
               placeholder="Brief 1-2 sentence overview of the article..."
               value={blogForm.excerpt}
               onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
-              className={`w-full border rounded-2xl p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -363,7 +363,7 @@ export default function BlogFormModal({
               placeholder="Write your article content here..."
               value={blogForm.content}
               onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
-              className={`w-full border rounded-2xl p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -374,7 +374,7 @@ export default function BlogFormModal({
             <button
               type="button"
               onClick={onClose}
-              className={`px-6 py-2.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+              className={`px-6 py-2.5 rounded-none border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
                 isDarkMode ? "bg-slate-800 border-slate-700 hover:bg-slate-700 text-slate-300" : "bg-white border-slate-200 hover:bg-slate-50 text-slate-700"
               }`}
             >
@@ -383,7 +383,7 @@ export default function BlogFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-full transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
               <span>{saving ? "Publishing..." : (blogForm.id ? "Update Article" : "Publish Article")}</span>

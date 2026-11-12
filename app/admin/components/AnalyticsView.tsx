@@ -341,7 +341,7 @@ export default function AnalyticsView({
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
-              className={`text-xs font-extrabold rounded-full pl-9 pr-7 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
+              className={`text-xs font-extrabold rounded-none pl-9 pr-7 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
                 isDarkMode
                   ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
                   : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
@@ -359,7 +359,7 @@ export default function AnalyticsView({
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className={`text-xs font-extrabold rounded-full px-4 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
+            className={`text-xs font-extrabold rounded-none px-4 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
               isDarkMode
                 ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
                 : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
@@ -375,7 +375,7 @@ export default function AnalyticsView({
           {/* Export Monthly CSV Pill */}
           <button
             onClick={handleExportMonthlyCSV}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2 rounded-full transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -385,13 +385,13 @@ export default function AnalyticsView({
 
       {/* 2. COMPACT INLINE METRICS SUMMARY ROW MATCHING RED, BLACK & WHITE BRAND DESIGN */}
       <div
-        className={`p-4 rounded-[28px] border shadow-xs flex flex-wrap items-center justify-between gap-4 transition-colors duration-300 ${
+        className={`p-4 rounded-none border shadow-xs flex flex-wrap items-center justify-between gap-4 transition-colors duration-300 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}
       >
         {/* Metric 1: Monthly Gross Sales */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <DollarSign className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -410,7 +410,7 @@ export default function AnalyticsView({
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <PackageCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -429,7 +429,7 @@ export default function AnalyticsView({
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <ShoppingBag className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -448,7 +448,7 @@ export default function AnalyticsView({
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
             <CheckCircle2 className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -471,7 +471,7 @@ export default function AnalyticsView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Column: Daily Sales Statistics Dual Bar Chart (6 Cols - Spans 50% for Wide Clear Display) */}
         <div
-          className={`lg:col-span-6 p-6 rounded-3xl border shadow-xs flex flex-col justify-between ${
+          className={`lg:col-span-6 p-6 rounded-none border shadow-xs flex flex-col justify-between ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -488,7 +488,7 @@ export default function AnalyticsView({
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-3 text-xs font-extrabold">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-[#E60000] shadow-2xs" />
+                  <span className="w-3 h-3 rounded-none bg-[#E60000] shadow-2xs" />
                   <span>Daily Revenue &amp; Volume</span>
                 </span>
               </div>
@@ -523,7 +523,7 @@ export default function AnalyticsView({
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
                       return (
-                        <div className="bg-slate-900 text-white p-3 rounded-2xl text-xs space-y-1.5 shadow-2xl border border-slate-800 font-sans">
+                        <div className="bg-slate-900 text-white p-3 rounded-none text-xs space-y-1.5 shadow-2xl border border-slate-800 font-sans">
                           <p className="font-extrabold text-[#E60000]">Day {data.day} {MONTH_NAMES[selectedMonth]}</p>
                           <div className="flex items-center justify-between gap-4 font-bold text-white">
                             <span>Revenue:</span>
@@ -553,7 +553,7 @@ export default function AnalyticsView({
         <div className="lg:col-span-3 space-y-5 flex flex-col justify-between">
           {/* Top Card: Analytics Overview FULL GOAL CIRCLE (360 Ring Donut Chart) */}
           <div
-            className={`p-5 rounded-3xl border shadow-xs flex flex-col justify-between ${
+            className={`p-5 rounded-none border shadow-xs flex flex-col justify-between ${
               isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >
@@ -615,7 +615,7 @@ export default function AnalyticsView({
                 <span className="text-[11px] font-black text-[#E60000] mt-1">
                   Rs. {totalGrossRevenue.toLocaleString()}
                 </span>
-                <span className={`text-[9.5px] font-extrabold mt-1 px-2 py-0.5 rounded-full flex items-center gap-0.5 border ${
+                <span className={`text-[9.5px] font-extrabold mt-1 px-2 py-0.5 rounded-none flex items-center gap-0.5 border ${
                   revenueMoM >= 0
                     ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300"
                     : "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/80 dark:text-rose-300"
@@ -634,7 +634,7 @@ export default function AnalyticsView({
 
           {/* Bottom Card: Order Fulfillment Pipeline (Fixed High Contrast Cards) */}
           <div
-            className={`p-5 rounded-3xl border shadow-xs space-y-3 ${
+            className={`p-5 rounded-none border shadow-xs space-y-3 ${
               isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
             }`}
           >
@@ -646,7 +646,7 @@ export default function AnalyticsView({
 
             <div className="grid grid-cols-3 gap-2.5 text-center">
               {/* Delivered */}
-              <div className={`p-2.5 rounded-2xl border transition-all ${
+              <div className={`p-2.5 rounded-none border transition-all ${
                 isDarkMode 
                   ? "bg-[#111827] border-emerald-900/50 hover:border-emerald-500/50" 
                   : "bg-emerald-50/70 border-emerald-200/80 hover:border-emerald-300"
@@ -660,7 +660,7 @@ export default function AnalyticsView({
               </div>
 
               {/* In-Transit */}
-              <div className={`p-2.5 rounded-2xl border transition-all ${
+              <div className={`p-2.5 rounded-none border transition-all ${
                 isDarkMode 
                   ? "bg-[#111827] border-blue-900/50 hover:border-blue-500/50" 
                   : "bg-blue-50/70 border-blue-200/80 hover:border-blue-300"
@@ -674,7 +674,7 @@ export default function AnalyticsView({
               </div>
 
               {/* Pending */}
-              <div className={`p-2.5 rounded-2xl border transition-all ${
+              <div className={`p-2.5 rounded-none border transition-all ${
                 isDarkMode 
                   ? "bg-[#111827] border-rose-900/50 hover:border-rose-500/50" 
                   : "bg-rose-50/70 border-rose-200/80 hover:border-rose-300"
@@ -692,7 +692,7 @@ export default function AnalyticsView({
 
         {/* Right Column: Top 3 Best-Selling SIM Packages (3 Cols) */}
         <div
-          className={`lg:col-span-3 p-6 rounded-3xl border shadow-xs flex flex-col justify-between ${
+          className={`lg:col-span-3 p-6 rounded-none border shadow-xs flex flex-col justify-between ${
             isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
           }`}
         >
@@ -705,7 +705,7 @@ export default function AnalyticsView({
                 {MONTH_NAMES[selectedMonth]} {selectedYear} Volume
               </p>
             </div>
-            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/60 text-[#E60000] flex items-center justify-center border border-red-200/80 dark:border-red-900/40">
+            <div className="w-8 h-8 rounded-none bg-red-50 dark:bg-red-950/60 text-[#E60000] flex items-center justify-center border border-red-200/80 dark:border-red-900/40">
               <Award className="w-5 h-5 text-[#E60000]" />
             </div>
           </div>
@@ -723,7 +723,7 @@ export default function AnalyticsView({
               return (
                 <div
                   key={idx}
-                  className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs transition-all ${
+                  className={`p-3.5 rounded-none border flex items-center justify-between gap-3 text-xs transition-all ${
                     isDarkMode
                       ? "bg-slate-800/60 border-slate-700/80 hover:border-slate-600"
                       : "bg-slate-50/80 border-slate-200/60 hover:border-slate-300"
@@ -731,7 +731,7 @@ export default function AnalyticsView({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-8 h-8 rounded-xl font-black text-xs flex items-center justify-center shrink-0 ${rankColor}`}
+                      className={`w-8 h-8 rounded-none font-black text-xs flex items-center justify-center shrink-0 ${rankColor}`}
                     >
                       #{idx + 1}
                     </div>
@@ -756,7 +756,7 @@ export default function AnalyticsView({
 
       {/* 4. BOTTOM PAKISTANI CITY DISTRIBUTION ACTIVITIES TABLE WITH RED PILL TABS */}
       <div
-        className={`p-6 rounded-3xl border shadow-xs space-y-4 transition-colors duration-300 ${
+        className={`p-6 rounded-none border shadow-xs space-y-4 transition-colors duration-300 ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}
       >
@@ -772,7 +772,7 @@ export default function AnalyticsView({
 
           {/* Red, Black & White Filter Pill Tabs Bar */}
           <div
-            className={`flex flex-wrap items-center p-1 rounded-full text-xs font-extrabold border ${
+            className={`flex flex-wrap items-center p-1 rounded-none text-xs font-extrabold border ${
               isDarkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200/80"
             }`}
           >
@@ -783,7 +783,7 @@ export default function AnalyticsView({
                 <button
                   key={cityKey}
                   onClick={() => setCityTabFilter(cityKey)}
-                  className={`px-3 py-1.5 rounded-full transition-all cursor-pointer uppercase text-[10px] tracking-wider ${
+                  className={`px-3 py-1.5 rounded-none transition-all cursor-pointer uppercase text-[10px] tracking-wider ${
                     isActive
                       ? "bg-[#E60000] text-white shadow-md shadow-red-600/20 font-black"
                       : "text-slate-500 hover:text-slate-900 dark:hover:text-white font-extrabold"
@@ -819,7 +819,7 @@ export default function AnalyticsView({
                     }`}
                   >
                     <td className={`py-3.5 px-3 font-extrabold flex items-center gap-2.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-                      <span className="w-6 h-6 rounded-lg bg-[#E60000] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
+                      <span className="w-6 h-6 rounded-none bg-[#E60000] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
                         #{idx + 1}
                       </span>
                       <span className="capitalize">{c.city}</span>
@@ -829,10 +829,10 @@ export default function AnalyticsView({
                     </td>
                     <td className="py-3.5 px-3 text-center">
                       <div className="flex items-center gap-2 justify-center">
-                        <div className={`w-28 h-2 rounded-full overflow-hidden ${isDarkMode ? "bg-slate-700" : "bg-slate-200"}`}>
+                        <div className={`w-28 h-2 rounded-none overflow-hidden ${isDarkMode ? "bg-slate-700" : "bg-slate-200"}`}>
                           <div
                             style={{ width: `${Math.max(6, c.percentage)}%` }}
-                            className="h-full bg-gradient-to-r from-[#E60000] to-rose-500 rounded-full transition-all duration-500"
+                            className="h-full bg-gradient-to-r from-[#E60000] to-rose-500 rounded-none transition-all duration-500"
                           />
                         </div>
                         <span className="text-[11px] font-black text-[#E60000]">{c.percentage}%</span>
