@@ -46,8 +46,8 @@ function getAdminCreds(): AdminCredentials {
   }
 
   memoryCreds = {
-    email: process.env.ADMIN_EMAIL || "onlineshopepakistan@gmail.com",
-    password: process.env.ADMIN_PASSWORD || "sameerali123",
+    email: process.env.ADMIN_EMAIL || "admin@example.com",
+    password: process.env.ADMIN_PASSWORD || "Admin@2026",
     otp: null,
     otpExpiresAt: null,
   };

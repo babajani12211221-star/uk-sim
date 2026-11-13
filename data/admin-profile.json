@@ -1,11 +1,11 @@
 {
-  "profileName": "Sameer Ali",
-  "profileTitle": "CEO OF Vodafone Pk Hub",
-  "profilePhone": "+92 340 8219725",
-  "loginEmail": "onlineshopepakistan@gmail.com",
-  "profileAvatarUrl": "https://res.cloudinary.com/qnsetaxo/image/upload/v1794459991/uk_sim_website/about-studio-1794459990356.jpg",
-  "coverPhotoUrl": "/uploads/dd8d23d710ec060961212d1639087ce3-1786695222943.jpg",
-  "coverYPos": 72,
+  "profileName": "Admin",
+  "profileTitle": "Store Administrator",
+  "profilePhone": "",
+  "loginEmail": "admin@example.com",
+  "profileAvatarUrl": "",
+  "coverPhotoUrl": "",
+  "coverYPos": 50,
   "coverZoom": 100,
   "avatarYPos": 0,
   "avatarZoom": 100

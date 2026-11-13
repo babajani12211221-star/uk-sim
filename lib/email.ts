@@ -140,9 +140,9 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 // ============================================================================
 
 export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Promise<boolean> {
-  const adminEmail = process.env.ADMIN_EMAIL || "sweetsameer135@gmail.com";
-  const gmailUser = (process.env.GMAIL_USER || "sweetsameer135@gmail.com").split(",")[0].trim();
-  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "vymvgjyrfxuuthpf";
+  const adminEmail = process.env.ADMIN_EMAIL || "";
+  const gmailUser = (process.env.GMAIL_USER || "").split(",")[0].trim();
+  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "";
   const gmailPass = rawPass ? rawPass.replace(/\s+/g, "") : "";
   const resendApiKey = process.env.RESEND_API_KEY;
 
@@ -237,12 +237,12 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
 }
 
 export async function sendOtpEmailResend(email: string, otp: string): Promise<boolean> {
-  const gmailUser = (process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "sweetsameer135@gmail.com").split(",")[0].trim();
-  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "vymvgjyrfxuuthpf";
+  const gmailUser = (process.env.GMAIL_USER || process.env.ADMIN_EMAIL || "").split(",")[0].trim();
+  const rawPass = process.env.GMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "";
   const gmailPass = rawPass ? rawPass.replace(/\s+/g, "") : "";
   const resendApiKey = process.env.RESEND_API_KEY;
 
-  const subject = `🔐 ${otp} is your Vodafone Admin Password Reset Code`;
+  const subject = `🔐 ${otp} is your Admin Password Reset Code`;
   const html = `
 <!DOCTYPE html>
 <html>
@@ -265,7 +265,7 @@ export async function sendOtpEmailResend(email: string, otp: string): Promise<bo
         auth: { user: gmailUser, pass: gmailPass },
       });
       await transporter.sendMail({
-        from: `Vodafone Admin Security <${gmailUser}>`,
+        from: `Admin Security <${gmailUser}>`,
         to: email,
         subject,
         html,
@@ -279,7 +279,7 @@ export async function sendOtpEmailResend(email: string, otp: string): Promise<bo
 
   if (resendApiKey) {
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "Vodafone Admin Security <security@resend.dev>";
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "Admin Security <security@resend.dev>";
       const resend = new Resend(resendApiKey);
       await resend.emails.send({
         from: fromEmail,
