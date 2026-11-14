@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse, after } from "next/server";
-import { prisma } from "../../../lib/prisma";
+import { prisma, isDatabaseConfigured } from "../../../lib/prisma";
 import { addOrderAsync } from "../../../lib/ordersStore";
 import { sendOrderConfirmationEmail } from "../../../lib/email";
 
@@ -174,13 +174,17 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
       attempts++;
       const randCode = Math.floor(1000 + Math.random() * 9000);
       orderId = `VOD-${dateTag}-${randCode}`;
-      try {
-        const existing = await prisma.order.findFirst({ where: { orderNumber: orderId } });
-        if (!existing) {
-          isUnique = true;
+      if (isDatabaseConfigured) {
+        try {
+          const existing = await prisma.order.findFirst({ where: { orderNumber: orderId } });
+          if (!existing) {
+            isUnique = true;
+          }
+        } catch {
+          isUnique = true; // Fallback if DB check is bypassed
         }
-      } catch {
-        isUnique = true; // Fallback if DB check is bypassed
+      } else {
+        isUnique = true;
       }
     }
 

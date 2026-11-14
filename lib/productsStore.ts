@@ -1,4 +1,4 @@
-import { prisma } from "./prisma";
+import { prisma, isDatabaseConfigured } from "./prisma";
 
 export interface ProductItem {
   id: string;
@@ -140,6 +140,10 @@ function mapPrismaProduct(p: Record<string, unknown>): ProductItem {
 }
 
 export async function getStoredProductsAsync(): Promise<ProductItem[]> {
+  if (!isDatabaseConfigured) {
+    return INITIAL_MOCK_PRODUCTS;
+  }
+
   try {
     const dbProducts = await prisma.product.findMany({
       orderBy: { createdAt: "desc" },
@@ -157,6 +161,10 @@ export async function getStoredProductsAsync(): Promise<ProductItem[]> {
 }
 
 export async function getProductBySlug(id: string): Promise<ProductItem | null> {
+  if (!isDatabaseConfigured) {
+    return INITIAL_MOCK_PRODUCTS.find((p) => p.id === id) || null;
+  }
+
   try {
     const dbProduct = await prisma.product.findUnique({
       where: { id },

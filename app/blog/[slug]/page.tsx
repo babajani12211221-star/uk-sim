@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { prisma } from "../../../lib/prisma";
+import { prisma, isDatabaseConfigured } from "../../../lib/prisma";
 import { blogPosts as fallbackBlogPosts, BlogPost } from "../../../lib/blogData";
 import BlogPostDetailClient from "./BlogPostDetailClient";
 
@@ -30,46 +30,48 @@ async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
     );
   }
 
-  try {
-    const dbPosts = await (prisma as any).blogPost.findMany({
-      where: { published: true },
-    });
+  if (isDatabaseConfigured) {
+    try {
+      const dbPosts = await (prisma as any).blogPost.findMany({
+        where: { published: true },
+      });
 
-    const dbPost = dbPosts.find(
-      (p: any) =>
-        p.slug.toLowerCase() === rawSlug ||
-        p.id === rawSlug ||
-        p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalizedSlug ||
-        (rawSlug.includes("vodafone") && p.slug.includes("vodafone"))
-    );
+      const dbPost = dbPosts.find(
+        (p: any) =>
+          p.slug.toLowerCase() === rawSlug ||
+          p.id === rawSlug ||
+          p.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalizedSlug ||
+          (rawSlug.includes("vodafone") && p.slug.includes("vodafone"))
+      );
 
-    if (dbPost) {
-      const finalContent =
-        fallbackMatch && fallbackMatch.content.length > (dbPost.content?.length || 0)
-          ? fallbackMatch.content
-          : dbPost.content;
+      if (dbPost) {
+        const finalContent =
+          fallbackMatch && fallbackMatch.content.length > (dbPost.content?.length || 0)
+            ? fallbackMatch.content
+            : dbPost.content;
 
-      return {
-        id: dbPost.id,
-        slug: dbPost.slug,
-        title: dbPost.title || fallbackMatch?.title || "",
-        excerpt: dbPost.excerpt || fallbackMatch?.excerpt || "",
-        content: finalContent,
-        coverImage: dbPost.coverImage || fallbackMatch?.coverImage || "",
-        category: (dbPost.category || fallbackMatch?.category || "SIM Guide") as any,
-        author: dbPost.author || fallbackMatch?.author || "Vodafone SIM Desk",
-        date: new Date(dbPost.createdAt || Date.now()).toLocaleDateString("en-US", {
-          month: "long",
-          day: "numeric",
-          year: "numeric",
-        }),
-        readTime: dbPost.readTime || fallbackMatch?.readTime || "5 min read",
-        keywords: fallbackMatch?.keywords || [],
-        featured: fallbackMatch?.featured || false,
-      };
+        return {
+          id: dbPost.id,
+          slug: dbPost.slug,
+          title: dbPost.title || fallbackMatch?.title || "",
+          excerpt: dbPost.excerpt || fallbackMatch?.excerpt || "",
+          content: finalContent,
+          coverImage: dbPost.coverImage || fallbackMatch?.coverImage || "",
+          category: (dbPost.category || fallbackMatch?.category || "SIM Guide") as any,
+          author: dbPost.author || fallbackMatch?.author || "Vodafone SIM Desk",
+          date: new Date(dbPost.createdAt || Date.now()).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          }),
+          readTime: dbPost.readTime || fallbackMatch?.readTime || "5 min read",
+          keywords: fallbackMatch?.keywords || [],
+          featured: fallbackMatch?.featured || false,
+        };
+      }
+    } catch (error) {
+      console.warn("Server Component blogPost.findFirst fallback to blogData:", error);
     }
-  } catch (error) {
-    console.warn("Server Component blogPost.findFirst fallback to blogData:", error);
   }
 
   return fallbackMatch || null;

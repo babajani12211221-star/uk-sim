@@ -1,4 +1,4 @@
-import { prisma } from "./prisma";
+import { prisma, isDatabaseConfigured } from "./prisma";
 
 export interface OrderItem {
   id: string;
@@ -70,6 +70,10 @@ function mapPrismaOrder(o: Record<string, unknown>): Order {
 
 // Get all orders (PostgreSQL + In-Memory merge)
 export async function getStoredOrdersAsync(): Promise<Order[]> {
+  if (!isDatabaseConfigured) {
+    return inMemoryOrdersStore;
+  }
+
   try {
     const dbOrders = await prisma.order.findMany({
       include: { items: true },
@@ -112,6 +116,10 @@ export async function addOrderAsync(order: Order): Promise<Order> {
     inMemoryOrdersStore[existingIdx] = order;
   } else {
     inMemoryOrdersStore.unshift(order);
+  }
+
+  if (!isDatabaseConfigured) {
+    return order;
   }
 
   try {
@@ -164,6 +172,10 @@ export async function updateOrderStatus(
     inMemoryOrdersStore[idx].status = status;
   }
 
+  if (!isDatabaseConfigured) {
+    return idx >= 0 ? inMemoryOrdersStore[idx] : null;
+  }
+
   try {
     await prisma.order.updateMany({
       where: { orderNumber },
@@ -178,6 +190,10 @@ export async function updateOrderStatus(
 
 export async function deleteOrder(orderNumber: string): Promise<boolean> {
   inMemoryOrdersStore = inMemoryOrdersStore.filter((o) => o.id !== orderNumber);
+  if (!isDatabaseConfigured) {
+    return true;
+  }
+
   try {
     await prisma.order.deleteMany({
       where: { orderNumber },

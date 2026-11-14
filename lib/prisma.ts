@@ -22,14 +22,20 @@ if (dbUrl) {
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
+export const isDatabaseConfigured = Boolean(
+  process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0
+);
+
 export const prisma =
   globalForPrisma.prisma ||
   new PrismaClient({
-    datasources: {
-      db: {
-        url: dbUrl,
-      },
-    },
+    datasources: isDatabaseConfigured
+      ? {
+          db: {
+            url: dbUrl,
+          },
+        }
+      : undefined,
     log: ["error"],
   });
 

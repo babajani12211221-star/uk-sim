@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { prisma } from "../../lib/prisma";
+import { prisma, isDatabaseConfigured } from "../../lib/prisma";
 import { blogPosts as fallbackBlogPosts, BlogPost } from "../../lib/blogData";
 import BlogListingClient from "./BlogListingClient";
 
@@ -33,6 +33,10 @@ export const metadata: Metadata = {
 };
 
 async function getPublishedBlogPosts(): Promise<BlogPost[]> {
+  if (!isDatabaseConfigured) {
+    return fallbackBlogPosts;
+  }
+
   try {
     const dbPosts = await (prisma as any).blogPost.findMany({
       where: { published: true },
