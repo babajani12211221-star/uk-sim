@@ -48,7 +48,7 @@ const defaultProducts = [
     rating: 4.9,
     reviewsCount: 214,
     image: "/t-mobile/WhatsApp Image 2026-08-04 at 3.28.44 AM.jpeg",
-    description: "USA SIM Card (+1) for TikTok Shop, TikTok Live & Monetization. Earn in USD with USA Audience targeting and High RPM content strategy. Best for USA TikTok account setup, dropshipping stores, affiliate marketing, digital products, and faceless USA content. Limited stock available. Contact: 0340-8219725.",
+    description: "USA SIM Card (+1) for TikTok Shop, TikTok Live & Monetization. Earn in USD with USA Audience targeting and High RPM content strategy. Best for USA TikTok account setup, dropshipping stores, affiliate marketing, digital products, and faceless USA content. Limited stock available.",
     isBestSeller: true,
   },
   {
