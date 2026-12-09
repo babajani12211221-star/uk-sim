@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Script from "next/script";
+import { getSiteUrl } from "../../../lib/siteUrl";
 import {
   Star,
   Plus,
@@ -197,9 +198,10 @@ export default function ProductDetailPage({
     }
   };
 
+  const siteUrl = getSiteUrl();
   const imageUrl = product.image.startsWith("http")
     ? product.image
-    : `https://uksims.pk${product.image}`;
+    : `${siteUrl}${product.image}`;
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -211,7 +213,7 @@ export default function ProductDetailPage({
     image: imageUrl,
     offers: {
       "@type": "Offer",
-      url: `https://uksims.pk/products/${product.id}`,
+      url: `${siteUrl}/products/${product.id}`,
       price: product.price,
       priceCurrency: "PKR",
       priceValidUntil: "2027-12-31",

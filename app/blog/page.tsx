@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import { prisma, isDatabaseConfigured } from "../../lib/prisma";
+import { getSiteUrl } from "../../lib/siteUrl";
 import { blogPosts as fallbackBlogPosts, BlogPost } from "../../lib/blogData";
 import BlogListingClient from "./BlogListingClient";
 
 export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: "Overseas SIM Guides & OTP Verification Tutorials | UK SIMs Pakistan",

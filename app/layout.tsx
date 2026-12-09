@@ -4,6 +4,7 @@ import "./globals.css";
 import CartProvider from "./components/CartProvider";
 import { ProductsProvider } from "./components/ProductsProvider";
 import AnalyticsTracker from "./components/AnalyticsTracker";
+import { getSiteUrl } from "../lib/siteUrl";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -19,8 +20,7 @@ const outfit = Outfit({
   weight: ["500", "600", "700", "800", "900"],
 });
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
-const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+const siteUrl = getSiteUrl();
 
 export const viewport: Viewport = {
   themeColor: "#E60000",
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   verification: {
-    google: ["google35ba1c8da1dca0ba", "80l-kw2lSVt_UJidgkHzqJUdH1bdJICZT_qvglf3"],
+    google: ["google8818da9a874d79a5"],
   },
 };
 
@@ -125,6 +125,11 @@ const jsonLd = {
       "name": "UK SIMs Pakistan",
       "publisher": {
         "@id": `${siteUrl}/#organization`
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${siteUrl}/products?q={search_term_string}`,
+        "query-input": "required name=search_term_string"
       }
     },
     {

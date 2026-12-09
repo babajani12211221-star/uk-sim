@@ -13,6 +13,7 @@ import PhotoReviews from "./components/PhotoReviews";
 import FAQAccordion from "./components/FAQAccordion";
 import { useCart } from "./components/CartProvider";
 import { useProducts } from "./components/ProductsProvider";
+import { getSiteUrl } from "../lib/siteUrl";
 import Footer from "./components/Footer";
 import StatsCounterStrip from "./components/StatsCounterStrip";
 import Script from "next/script";
@@ -131,7 +132,7 @@ const productSchemaVodafone = {
   brand: { "@type": "Brand", name: "UK SIM" },
   offers: {
     "@type": "Offer",
-    url: "https://uksims.pk/products/vodafone-uk-official",
+    url: `${getSiteUrl()}/products/vodafone-uk-official`,
     price: "2000",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
@@ -168,7 +169,7 @@ const productSchemaVodafone = {
       datePublished: "2024-02-15",
     },
   ],
-  image: "https://uksims.pk/vodafone/WhatsApp%20Image%202026-08-04%20at%203.18.06%20AM.jpeg",
+  image: `${getSiteUrl()}/vodafone/WhatsApp%20Image%202026-08-04%20at%203.18.06%20AM.jpeg`,
 };
 
 const productSchemaTikTok = {
@@ -181,7 +182,7 @@ const productSchemaTikTok = {
   brand: { "@type": "Brand", name: "Vodafone UK" },
   offers: {
     "@type": "Offer",
-    url: "https://uksims.pk/products/vodafone-uk-tiktok",
+    url: `${getSiteUrl()}/products/vodafone-uk-tiktok`,
     price: "1799",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
@@ -218,7 +219,7 @@ const productSchemaTikTok = {
       datePublished: "2024-03-10",
     },
   ],
-  image: "https://uksims.pk/product%20pictures/tikotk%202%20.jpeg",
+  image: `${getSiteUrl()}/product%20pictures/tikotk%202%20.jpeg`,
 };
 
 const faqSchema = {

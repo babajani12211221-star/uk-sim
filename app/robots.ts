@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
+import { getSiteUrl } from "../lib/siteUrl";
 
 export default function robots(): MetadataRoute.Robots {
-  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
-  const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+  const siteUrl = getSiteUrl();
   return {
     rules: {
       userAgent: "*",
@@ -10,5 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/admin/", "/api/"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

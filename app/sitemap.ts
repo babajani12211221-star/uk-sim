@@ -1,9 +1,13 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "../lib/blogData";
+import { getStoredProductsAsync } from "../lib/productsStore";
+import { prisma, isDatabaseConfigured } from "../lib/prisma";
+import { getSiteUrl } from "../lib/siteUrl";
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk";
-  const siteUrl = rawUrl.trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+  const siteUrl = getSiteUrl();
 
   const staticRoutes = [
     "",
@@ -20,21 +24,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  const productRoutes = [
-    "vodafone-uk-official",
-    "vodafone-uk-tiktok",
-    "tmobile-usa-official",
-    "usa-tiktok-rpm-sim",
-  ].map((slug) => ({
-    url: `${siteUrl}/products/${slug}`,
+  const products = await getStoredProductsAsync();
+  const productRoutes = products.map((product) => ({
+    url: `${siteUrl}/products/${product.id}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
 
-  const blogRoutes = blogPosts.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
+  let blogEntries: Array<{ slug: string; lastModified: Date }> = blogPosts.map((post) => ({
+    slug: post.slug,
     lastModified: new Date(post.date || Date.now()),
+  }));
+
+  if (isDatabaseConfigured) {
+    try {
+      const dbPosts = await (prisma as any).blogPost.findMany({
+        where: { published: true },
+        select: { slug: true, updatedAt: true, createdAt: true },
+      });
+      if (dbPosts && dbPosts.length > 0) {
+        const seen = new Set(dbPosts.map((p: any) => p.slug));
+        const fallbackExtra = blogEntries.filter((b) => !seen.has(b.slug));
+        blogEntries = [
+          ...dbPosts.map((p: any) => ({
+            slug: p.slug,
+            lastModified: new Date(p.updatedAt || p.createdAt || Date.now()),
+          })),
+          ...fallbackExtra,
+        ];
+      }
+    } catch {
+      // Fallback to static blogEntries
+    }
+  }
+
+  const blogRoutes = blogEntries.map((post) => ({
+    url: `${siteUrl}/blog/${post.slug}`,
+    lastModified: post.lastModified,
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));

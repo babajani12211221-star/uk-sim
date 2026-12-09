@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma, isDatabaseConfigured } from "../../../lib/prisma";
+import { getSiteUrl } from "../../../lib/siteUrl";
 import { blogPosts as fallbackBlogPosts, BlogPost } from "../../../lib/blogData";
 import BlogPostDetailClient from "./BlogPostDetailClient";
 
 export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://uksims.pk").trim().replace(/\/+$/, "").replace("uksim.pk", "uksims.pk");
+const siteUrl = getSiteUrl();
 
 async function getBlogPostBySlug(slugParam: string): Promise<BlogPost | null> {
   const rawSlug = decodeURIComponent(slugParam).toLowerCase().trim();
