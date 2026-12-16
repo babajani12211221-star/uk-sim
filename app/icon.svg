@@ -1,24 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="vodaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E60000" />
-      <stop offset="100%" stop-color="#B30000" />
+    <linearGradient id="ukSimBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F01D1D" />
+      <stop offset="100%" stop-color="#990000" />
     </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/>
+    <linearGradient id="chipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#450A0A" flood-opacity="0.35"/>
     </filter>
   </defs>
-  
-  <!-- Outer Circle Backdrop -->
-  <circle cx="256" cy="256" r="240" fill="url(#vodaGrad)" />
 
-  <!-- Inner Speech Mark Symbol -->
-  <path 
-    d="M256 112c-70.7 0-128 57.3-128 128 0 52.4 31.5 97.4 76.8 116.8v-59.2c-20.8-13.6-34.8-36.8-34.8-63.6 0-41.9 34.1-76 76-76s76 34.1 76 76c0 26.8-14 50-34.8 63.6v59.2c45.3-19.4 76.8-64.4 76.8-116.8 0-70.7-57.3-128-128-128z" 
-    fill="#FFFFFF" 
-    filter="url(#shadow)"
+  <!-- Outer Circle -->
+  <circle cx="256" cy="256" r="244" fill="url(#ukSimBg)" />
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" />
+
+  <!-- Original SIM Card Silhouette -->
+  <path
+    d="M172 112h116l68 68v196c0 17.7-14.3 32-32 32H172c-17.7 0-32-14.3-32-32V144c0-17.7 14.3-32 32-32z"
+    fill="#FFFFFF"
+    filter="url(#cardShadow)"
   />
 
-  <!-- Subtle Accent Dot -->
-  <circle cx="256" cy="240" r="24" fill="#FFFFFF" opacity="0.9" />
+  <!-- SIM Chip Contacts -->
+  <rect x="184" y="216" width="128" height="104" rx="16" fill="url(#chipGrad)" />
+  <path
+    d="M226 216v104M270 216v104M184 252h42M270 252h42M184 284h42M270 284h42"
+    stroke="#B45309"
+    stroke-opacity="0.45"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+
+  <!-- Signal Waves (Top-Right of SIM) -->
+  <path
+    d="M322 146c18 4 32 18 36 36"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="12"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <path
+    d="M332 118c30 6 54 30 60 60"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="12"
+    stroke-linecap="round"
+    opacity="0.6"
+  />
 </svg>
