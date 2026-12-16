@@ -45,7 +45,7 @@ const searchableProducts = [
   },
   {
     id: "vodafone-uk-tiktok",
-    name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    name: "TikTok Live & TikTok Monetization For Earnings Purpose",
     price: 1799,
     image: "/product pictures/tikotk 2 .jpeg",
     carrier: "Vodafone UK",

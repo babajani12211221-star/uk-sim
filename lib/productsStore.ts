@@ -48,7 +48,7 @@ export const INITIAL_MOCK_PRODUCTS: ProductItem[] = [
   },
   {
     id: "vodafone-uk-tiktok",
-    name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    name: "TikTok Live & TikTok Monetization For Earnings Purpose",
     category: "Vodafone UK",
     price: 1799,
     originalPrice: 3500,

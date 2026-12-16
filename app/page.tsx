@@ -26,7 +26,7 @@ const SalesToast = dynamic(() => import("./components/SalesToast"), { ssr: false
 const homeProducts: Product[] = [
   {
     id: "vodafone-uk-tiktok",
-    title: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+    title: "TikTok Live & TikTok Monetization For Earnings Purpose",
     carrier: "Vodafone UK",
     salePrice: 1799,
     originalPrice: 3500,
@@ -175,7 +175,7 @@ const productSchemaVodafone = {
 const productSchemaTikTok = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Pay-As-You-Go SIM — UK sim card TikTok Live & Monetization",
+  name: "TikTok Live & TikTok Monetization For Earnings Purpose",
   description:
     "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization.",
   sku: "vodafone-uk-tiktok",
