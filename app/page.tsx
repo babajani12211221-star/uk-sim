@@ -22,63 +22,45 @@ const CheckoutModal = dynamic(() => import("./components/CheckoutModal"), { ssr:
 const Chatbot = dynamic(() => import("./components/Chatbot"), { ssr: false });
 const SalesToast = dynamic(() => import("./components/SalesToast"), { ssr: false });
 
-// Structured Product Data for Homepage
+// Structured Product Data for Homepage (Vodafone UK & Giffgaff UK — images only, no videos)
 const homeProducts: Product[] = [
   {
-    id: "vodafone-uk-tiktok",
-    title: "TikTok Live & TikTok Monetization For Earnings Purpose",
+    id: "vodafone-uk-official",
+    title: "Official Vodafone UK Pay-As-You-Go SIM Card",
     carrier: "Vodafone UK",
-    salePrice: 1799,
-    originalPrice: 3500,
-    rating: 4.9,
-    reviewsCount: 7000,
+    salePrice: 4000,
+    originalPrice: 5970,
+    rating: 5.0,
+    reviewsCount: 8500,
     description:
-      "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization. Important Note: This SIM card does not receive OTP or SMS verification codes.",
+      "Factory sealed physical Vodafone UK SIM. Zero monthly contract. Guaranteed UK OTPs, Wise, Monzo, and PayPal UK accounts.",
     features: [
-      "TikTok LIVE, YouTube LIVE & BIGO LIVE",
-      "TikTok Monetization & Live Features",
-      "Pay-As-You-Go with Zero Monthly Contract",
-      "No OTP / SMS Verification Support",
+      "Pre-activated physical SIM card — ready for immediate use.",
+      "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+      "No monthly contracts or hidden subscription fees.",
     ],
     images: [
-      "/1st card landing page/1.mp4",
-      "/1st card landing page/2.jpeg",
-      "/product pictures/uk 1799.jpeg",
+      "https://res.cloudinary.com/taapos1s/image/upload/v1796805505/uk_sim_website/1001615779-1796805505051.jpg",
     ],
     isStock: true,
   },
   {
-    id: "vodafone-uk-official",
-    title: "🇬🇧 UK TIKTOK LIVE SIM – اب LIVE آنے کا وقت ہے! 🔴",
-    carrier: "UK SIM",
-    salePrice: 2000,
-    originalPrice: 4000,
-    rating: 5.0,
-    reviewsCount: 8500,
-    description: `کیا آپ بھی TikTok پر LIVE آنا چاہتے ہیں؟ 🎥
-
-اب اپنی TikTok LIVE journey کے لیے حاصل کریں Limited-Purpose UK SIM، جو خاص طور پر TikTok LIVE کے مقصد کے لیے ہے۔
-
-✨ TikTok LIVE کے لیے مخصوص SIM
-📱 آسان آرڈر کی سہولت
-🇬🇧 UK SIM
-🚚 پاکستان بھر میں ڈیلیوری
-
-🌐 Website: www.uksims.pk
-
-🔥 آج ہی آرڈر کریں!
-
-⚠️ Important Note: یہ SIM صرف بیان کردہ TikTok LIVE مقصد کے لیے ہے۔ اس پر عام کال، SMS یا OTP سروس دستیاب نہیں۔ TikTok LIVE کا آپشن اکاؤنٹ کی eligibility اور TikTok کی پالیسیز کے مطابق ہوتا ہے۔ LIVE یا monetization کی ضمانت نہیں دی جاتی۔`,
+    id: "giffgaff-uk-sim",
+    title: "Giffgaff UK SIM Card in Pakistan",
+    carrier: "Giffgaff UK",
+    salePrice: 1700,
+    originalPrice: 3400,
+    rating: 4.8,
+    reviewsCount: 95,
+    description:
+      "Official Giffgaff UK SIM Card delivered across Pakistan. Ideal for TikTok Live, UK banking OTPs, and PayPal verification.",
     features: [
-      "✨ TikTok LIVE کے لیے مخصوص SIM",
-      "📱 آسان آرڈر کی سہولت",
-      "🇬🇧 UK SIM (Limited-Purpose)",
-      "🚚 پاکستان بھر میں ڈیلیوری",
+      "Pre-activated physical SIM card — ready for immediate use.",
+      "100% Free Incoming Verification SMS (Bank OTP, Wise, PayPal, TikTok).",
+      "No monthly contracts or hidden subscription fees.",
     ],
     images: [
-      "/home 2nd product/1.mp4",
-      "/home 2nd product/2.mp4",
-      "/home 2nd product/3.jpeg",
+      "https://res.cloudinary.com/taapos1s/image/upload/v1796805712/uk_sim_website/1001615711-1796805712380.jpg",
     ],
     isStock: true,
   },
@@ -125,15 +107,15 @@ const shippingDetails = {
 const productSchemaVodafone = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "UK TikTok LIVE SIM Card",
+  name: "Official Vodafone UK Pay-As-You-Go SIM Card",
   description:
-    "Genuine UK TikTok LIVE SIM card. Pre-activated, delivered in Pakistan.",
+    "Factory sealed physical Vodafone UK SIM. Zero monthly contract. Guaranteed UK OTPs, Wise, Monzo, and PayPal UK accounts.",
   sku: "vodafone-uk-official",
-  brand: { "@type": "Brand", name: "UK SIM" },
+  brand: { "@type": "Brand", name: "Vodafone UK" },
   offers: {
     "@type": "Offer",
     url: `${getSiteUrl()}/products/vodafone-uk-official`,
-    price: "2000",
+    price: "4000",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
     validFrom: "2024-01-01",
@@ -169,21 +151,21 @@ const productSchemaVodafone = {
       datePublished: "2024-02-15",
     },
   ],
-  image: `${getSiteUrl()}/vodafone/WhatsApp%20Image%202026-08-04%20at%203.18.06%20AM.jpeg`,
+  image: "https://res.cloudinary.com/taapos1s/image/upload/v1796805505/uk_sim_website/1001615779-1796805505051.jpg",
 };
 
 const productSchemaTikTok = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "TikTok Live & TikTok Monetization For Earnings Purpose",
+  name: "Giffgaff UK SIM Card in Pakistan",
   description:
-    "Designed exclusively for LIVE streaming (TikTok LIVE, YouTube LIVE, BIGO LIVE) and TikTok Monetization.",
-  sku: "vodafone-uk-tiktok",
-  brand: { "@type": "Brand", name: "Vodafone UK" },
+    "Official Giffgaff UK SIM Card delivered across Pakistan. Ideal for TikTok Live, UK banking OTPs, and PayPal verification.",
+  sku: "giffgaff-uk-sim",
+  brand: { "@type": "Brand", name: "Giffgaff UK" },
   offers: {
     "@type": "Offer",
-    url: `${getSiteUrl()}/products/vodafone-uk-tiktok`,
-    price: "1799",
+    url: `${getSiteUrl()}/products/giffgaff-uk-sim`,
+    price: "1700",
     priceCurrency: "PKR",
     priceValidUntil: "2027-12-31",
     validFrom: "2024-01-01",
@@ -198,8 +180,8 @@ const productSchemaTikTok = {
   },
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "7000",
+    ratingValue: "4.8",
+    reviewCount: "95",
     bestRating: "5",
     worstRating: "1",
   },
@@ -215,11 +197,11 @@ const productSchemaTikTok = {
         "@type": "Person",
         name: "Usman Khan",
       },
-      reviewBody: "Genuine US (+1) SIM card. Roaming worked right out of the box for US PayPal and TikTok.",
+      reviewBody: "Genuine Giffgaff UK SIM card. Works smoothly for TikTok Live and UK OTP verification.",
       datePublished: "2024-03-10",
     },
   ],
-  image: `${getSiteUrl()}/product%20pictures/tikotk%202%20.jpeg`,
+  image: "https://res.cloudinary.com/taapos1s/image/upload/v1796805712/uk_sim_website/1001615711-1796805712380.jpg",
 };
 
 const faqSchema = {
@@ -280,25 +262,21 @@ export default function Home() {
   const { addToCart } = useCart();
   const { products: liveProducts } = useProducts();
 
-  // Merge live updates (prices, stock) from DB store while preserving tailored homepage product content
+  // Sync live updates (title, prices, images, description) from DB store; keep images only (no videos)
   const dynamicHomeProducts = homeProducts.map((p) => {
     const matched = liveProducts.find((lp) => lp.id === p.id);
     if (!matched) return p;
     return {
       ...p,
-      title: p.title || matched.name,
-      description: p.description || matched.description,
-      features: p.features && p.features.length > 0 ? p.features : matched.features,
-      carrier: p.carrier || matched.category,
-      salePrice: p.salePrice || matched.price,
-      originalPrice: p.originalPrice || matched.originalPrice || (matched.price ? matched.price * 1.5 : 4000),
+      title: matched.name || p.title,
+      description: matched.description || p.description,
+      features: matched.features && matched.features.length > 0 ? matched.features : p.features,
+      carrier: matched.category || p.carrier,
+      salePrice: matched.price || p.salePrice,
+      originalPrice: matched.originalPrice || p.originalPrice || (matched.price ? matched.price * 1.5 : 4000),
       rating: matched.rating || p.rating,
       reviewsCount: matched.reviewsCount || p.reviewsCount,
-      images: p.images && p.images.length > 0
-        ? p.images
-        : matched.image
-        ? [matched.image]
-        : p.images,
+      images: matched.image ? [matched.image] : p.images,
     };
   });
 
