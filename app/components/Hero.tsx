@@ -1,207 +1,87 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { motion } from "framer-motion";
-import { Volume2, VolumeX, ArrowRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
+const HERO_IMAGES = [
+  {
+    src: "https://res.cloudinary.com/taapos1s/image/upload/v1796805505/uk_sim_website/1001615779-1796805505051.jpg",
+    alt: "Official Vodafone UK Pay-As-You-Go SIM Card in Pakistan",
+  },
+  {
+    src: "https://res.cloudinary.com/taapos1s/image/upload/v1796805712/uk_sim_website/1001615711-1796805712380.jpg",
+    alt: "Official Giffgaff UK SIM Card in Pakistan",
+  },
+  {
+    src: "/WhatsApp Image 2026-08-04 at 3.28.43 AM.jpeg",
+    alt: "UK & International SIM Cards Cash on Delivery Pakistan",
+  },
+];
+
 export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
-  const [isMuted, setIsMuted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const inViewRef = useRef(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Helper to attempt unmuted playback
-  const tryPlayWithSound = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || !inViewRef.current) return;
-
-    video.volume = 1;
-    video.muted = false;
-
-    const promise = video.play();
-    if (promise !== undefined) {
-      promise
-        .then(() => {
-          setIsMuted(false);
-        })
-        .catch(() => {
-          // Browser blocked unmuted autoplay -> keep video playing muted until user interacts
-          video.muted = true;
-          setIsMuted(true);
-          video.play().catch(() => {});
-        });
-    }
-  }, []);
-
-  // Autoplay with sound on load + user gesture fallback
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // 1. Try starting unmuted immediately
-    tryPlayWithSound();
-
-    // 2. Unlock sound on FIRST user interaction anywhere on the screen
-    const handleFirstInteraction = () => {
-      const v = videoRef.current;
-      if (inViewRef.current && v) {
-        v.muted = false;
-        v.volume = 1;
-        v.play().then(() => {
-          setIsMuted(false);
-        }).catch(() => {});
-      }
-      removeInteractionListeners();
-    };
-
-    const removeInteractionListeners = () => {
-      window.removeEventListener("pointerdown", handleFirstInteraction, true);
-      window.removeEventListener("click", handleFirstInteraction, true);
-      window.removeEventListener("touchstart", handleFirstInteraction, true);
-      window.removeEventListener("keydown", handleFirstInteraction, true);
-      window.removeEventListener("wheel", handleFirstInteraction, true);
-      window.removeEventListener("scroll", handleFirstInteraction, true);
-    };
-
-    window.addEventListener("pointerdown", handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener("click", handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener("touchstart", handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener("keydown", handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener("wheel", handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener("scroll", handleFirstInteraction, { capture: true, passive: true });
-
-    return () => {
-      removeInteractionListeners();
-    };
-  }, [tryPlayWithSound]);
-
-  // Scroll detection: when hero leaves viewport, mute sound immediately!
-  // When hero returns to viewport, resume sound automatically!
-  useEffect(() => {
-    const heroEl = heroRef.current;
-    if (!heroEl) return;
-
-    const handleVisibilityChange = (visible: boolean) => {
-      if (inViewRef.current === visible) return;
-      inViewRef.current = visible;
-
-      const video = videoRef.current;
-      if (!video) return;
-
-      if (visible) {
-        // User returned to Hero section: resume sound automatically!
-        video.muted = false;
-        video.volume = 1;
-        video.play().then(() => {
-          setIsMuted(false);
-        }).catch(() => {
-          // If browser policy blocks unmuted, stay muted
-          video.muted = true;
-          setIsMuted(true);
-        });
-      } else {
-        // User left Hero section (scrolled down): stop sound immediately!
-        video.muted = true;
-        setIsMuted(true);
-      }
-    };
-
-    // IntersectionObserver for viewport tracking
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
-        handleVisibilityChange(isVisible);
-      },
-      { threshold: [0, 0.1, 0.2, 0.4, 0.7] }
-    );
-
-    observer.observe(heroEl);
-
-    // Fast scroll check: ensures instant mute/unmute even during fast scrolling
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (heroRef.current) {
-            const rect = heroRef.current.getBoundingClientRect();
-            // Hero is considered visible if bottom is at least 80px into view and top is above bottom of screen
-            const isVisible = rect.bottom > 80 && rect.top < window.innerHeight - 80;
-            handleVisibilityChange(isVisible);
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 2000);
+    return () => clearInterval(timer);
   }, []);
-
-  const toggleSound = (e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    const video = videoRef.current;
-    if (!video) return;
-
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-
-    if (!nextMuted) {
-      video.volume = 1;
-      video.play().catch(() => {});
-    }
-  };
 
   return (
     <section
-      ref={heroRef}
       id="hero"
-      onClick={() => {
-        // Tapping anywhere on the hero unmutes video if muted
-        if (videoRef.current?.muted) {
-          toggleSound();
-        }
-      }}
-      className="relative min-h-[520px] md:min-h-[680px] lg:min-h-[760px] flex items-center justify-center overflow-hidden cursor-pointer"
+      className="relative min-h-[520px] md:min-h-[680px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-slate-950"
     >
-      {/* Background Video */}
+      {/* Background 2-Second Image Slideshow */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          playsInline
-          preload="metadata"
-          poster="/hero/2nd.jpg"
-          className="w-full h-full object-cover"
-        >
-          <source src="/hero/hero%20new.mp4" type="video/mp4" />
-        </video>
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={HERO_IMAGES[currentIndex].src}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+            className="absolute inset-0"
+          >
+            <img
+              src={HERO_IMAGES[currentIndex].src}
+              alt={HERO_IMAGES[currentIndex].alt}
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Subtle Overlay to blend with dark navbar and section transitions */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/65 pointer-events-none z-10" />
 
       {/* Visually hidden heading for SEO and accessibility */}
       <h1 className="sr-only">
-        Vodafone UK, T-Mobile USA &amp; USA TikTok RPM SIM Cards in Pakistan
+        Vodafone UK, Giffgaff UK &amp; International SIM Cards in Pakistan
       </h1>
+
+      {/* Slide Indicator Dots */}
+      <div className="absolute bottom-3.5 right-4 z-20 flex items-center gap-1.5">
+        {HERO_IMAGES.map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setCurrentIndex(idx)}
+            aria-label={`Show slide ${idx + 1}`}
+            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              idx === currentIndex ? "w-6 bg-[#E60000]" : "w-2 bg-white/60 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
 
       {/* View Products & Order CTA Button with 3D Animated Pointer */}
       <div className="absolute bottom-11 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20 max-w-[90vw]">
-        <Link
-          href="/products"
-          onClick={(e) => e.stopPropagation()}
-          className="relative inline-block group"
-        >
+        <Link href="/products" className="relative inline-block group">
           <motion.div
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -250,28 +130,6 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           </motion.div>
         </Link>
       </div>
-
-      {/* Floating Sound Toggle Button */}
-      <motion.button
-        type="button"
-        onClick={toggleSound}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="absolute bottom-2 right-2.5 sm:bottom-3.5 sm:right-4 z-30 flex items-center gap-1.5 sm:gap-2 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/20 shadow-lg cursor-pointer transition-all"
-        aria-label={isMuted ? "Unmute video sound" : "Mute video sound"}
-      >
-        {isMuted ? (
-          <>
-            <VolumeX className="w-4 h-4 text-red-400" />
-            <span>Sound Off</span>
-          </>
-        ) : (
-          <>
-            <Volume2 className="w-4 h-4 text-green-400 animate-pulse" />
-            <span>Sound On</span>
-          </>
-        )}
-      </motion.button>
     </section>
   );
 }
