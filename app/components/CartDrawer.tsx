@@ -57,9 +57,9 @@ export default function CartDrawer({
             {/* Header */}
             <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-red-600" />
+                <ShoppingBag className="w-5 h-5 -pink-" />
                 <h2 className="text-base font-extrabold text-slate-900 tracking-tight">Your Cart</h2>
-                <span className="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-full">
+                <span className="-pink- -pink- text-xs font-bold px-2 py-0.5 rounded-full">
                   {items.reduce((sum, item) => sum + item.quantity, 0)} {items.length === 1 ? "item" : "items"}
                 </span>
               </div>
@@ -114,13 +114,13 @@ export default function CartDrawer({
                           </h4>
                           <button
                             onClick={() => onRemoveItem(item.id)}
-                            className="text-slate-400 hover:text-red-600 transition-colors p-1 cursor-pointer"
+                            className="text-slate-400 -pink- transition-colors p-1 cursor-pointer"
                             title="Remove item"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <span className="text-[10px] font-bold text-red-600 uppercase tracking-wider block mt-0.5">
+                        <span className="text-[10px] font-bold -pink- uppercase tracking-wider block mt-0.5">
                           {item.carrier}
                         </span>
                       </div>
@@ -180,14 +180,14 @@ export default function CartDrawer({
                   </div>
                   <div className="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-slate-100">
                     <span>Total Amount</span>
-                    <span className="text-red-600 text-base">Rs. {subtotal.toLocaleString()}.00</span>
+                    <span className="-pink- text-base">Rs. {subtotal.toLocaleString()}.00</span>
                   </div>
                 </div>
 
                 {/* Redirects to dedicated /checkout page */}
                 <button
                   onClick={() => onCheckout("Cart", subtotal)}
-                  className="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl transition-all shadow-lg shadow-red-600/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full -pink- -pink- text-white font-extrabold text-sm py-3.5 rounded-xl transition-all shadow-lg -pink-/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>PROCEED TO CHECKOUT</span>
                   <ArrowRight className="w-4 h-4" />

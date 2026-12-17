@@ -41,7 +41,7 @@ export default function OrderDetailModal({
           }`}
       >
         {/* Header */}
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shadow-xs shrink-0">
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E11D74] to-[#C01561] text-white flex items-center justify-between shadow-xs shrink-0">
           <div className="flex items-center gap-3">
             <Package className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[2.2] shrink-0" />
             <div>
@@ -76,7 +76,7 @@ export default function OrderDetailModal({
               }`}
           >
             <div className="flex items-center gap-2.5">
-              <Clock className="w-5 h-5 text-[#E60000]" />
+              <Clock className="w-5 h-5 text-[#E11D74]" />
               <div>
                 <div className="text-xs font-black uppercase tracking-wider text-slate-400">Order Status</div>
                 <span
@@ -98,7 +98,7 @@ export default function OrderDetailModal({
               <select
                 value={order.status}
                 onChange={(e) => onStatusChange(order.id, e.target.value as Order["status"])}
-                className={`text-xs font-bold px-4 py-2 rounded-none border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 cursor-pointer transition-all ${
+                className={`text-xs font-bold px-4 py-2 rounded-none border shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#E11D74]/20 cursor-pointer transition-all ${
                   isDarkMode
                     ? "bg-slate-800 border-slate-700 text-white"
                     : order.status === "Delivered"
@@ -131,7 +131,7 @@ export default function OrderDetailModal({
                 }`}
             >
               <div className="flex items-center gap-3">
-                <User className="w-4 h-4 text-[#E60000] shrink-0" />
+                <User className="w-4 h-4 text-[#E11D74] shrink-0" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Name</span>
                   <span className="text-xs font-bold">{order.customerName}</span>
@@ -139,7 +139,7 @@ export default function OrderDetailModal({
               </div>
 
               <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#E60000] shrink-0" />
+                <Phone className="w-4 h-4 text-[#E11D74] shrink-0" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Phone</span>
                   <span className="text-xs font-bold">{order.phone}</span>
@@ -147,7 +147,7 @@ export default function OrderDetailModal({
               </div>
 
               <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#E60000] shrink-0" />
+                <Mail className="w-4 h-4 text-[#E11D74] shrink-0" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Email</span>
                   <span className="text-xs font-bold">
@@ -157,7 +157,7 @@ export default function OrderDetailModal({
               </div>
 
               <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-[#E60000] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#E11D74] shrink-0" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">City</span>
                   <span className="text-xs font-bold">{order.city}</span>
@@ -165,7 +165,7 @@ export default function OrderDetailModal({
               </div>
 
               <div className="sm:col-span-2 flex items-start gap-3 pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
-                <MapPin className="w-4 h-4 text-[#E60000] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#E11D74] shrink-0 mt-0.5" />
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Complete Address</span>
                   <span className="text-xs font-semibold">{order.address}</span>
@@ -199,7 +199,7 @@ export default function OrderDetailModal({
                   </div>
 
                   <div className="text-right">
-                    <div className="text-sm font-black text-[#E60000]">
+                    <div className="text-sm font-black text-[#E11D74]">
                       Rs. {item.price.toLocaleString()}
                     </div>
                     <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-none inline-block">

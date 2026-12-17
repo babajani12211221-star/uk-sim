@@ -6,9 +6,9 @@ import LegalLayout, { P, UL, LI } from "../components/LegalLayout";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | UK SIMs Pakistan",
+  title: "Privacy Policy | uk-sims.pk",
   description:
-    "Read the Privacy Policy of UK SIMs Pakistan (Independent Reseller). Learn how we collect, use, store, and protect your personal information when you order UK & USA SIM cards online.",
+    "Read the Privacy Policy of uk-sims.pk (Independent Reseller). Learn how we collect, use, store, and protect your personal information when you order UK & USA SIM cards online.",
   robots: { index: true, follow: true },
 };
 
@@ -310,7 +310,7 @@ const sections = [
         </UL>
         <P>
           Please also review our{" "}
-          <Link href="/terms-of-service" className="text-[#E60000] font-bold hover:underline">
+          <Link href="/terms-of-service" className="text-[#E11D74] font-bold hover:underline">
             Terms of Service
           </Link>{" "}
           for more information about using our website and services.

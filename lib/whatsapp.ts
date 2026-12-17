@@ -27,7 +27,7 @@ export function getWhatsAppConfirmationMessage(customerName?: string): string {
 
 آپ کے تعاون اور اعتماد کا شکریہ! 🙏❤️
 
-UKSims.pk — Digital Service`;
+uk-sims.pk — Digital Service`;
 }
 
 export function getWhatsAppConfirmationUrl(order: { phone: string; customerName?: string }): string {

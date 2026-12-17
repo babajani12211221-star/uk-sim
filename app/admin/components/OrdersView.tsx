@@ -111,7 +111,7 @@ export default function OrdersView({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <ShoppingBag className="w-6 h-6 text-[#E60000]" />
+            <ShoppingBag className="w-6 h-6 text-[#E11D74]" />
             Master SIM Orders Pipeline
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -131,7 +131,7 @@ export default function OrdersView({
 
           <button
             onClick={() => alert("Redirecting to create manual SIM order...")}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>Manual Order</span>
@@ -153,14 +153,14 @@ export default function OrdersView({
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-none text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${activeTab === tab.id
-                  ? "bg-[#E60000] text-white border-[#E60000] shadow-md shadow-red-600/20"
+                  ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md -pink-/20"
                   : isDarkMode
                     ? "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
                     : "bg-white text-slate-600 border-slate-200/80 hover:bg-slate-100"
                 }`}
             >
               <span>{tab.label}</span>
-              <span className={`text-[10px] font-black px-2 py-0.5 rounded-none ${activeTab === tab.id ? "bg-white text-[#E60000]" : tab.color}`}>
+              <span className={`text-[10px] font-black px-2 py-0.5 rounded-none ${activeTab === tab.id ? "bg-white text-[#E11D74]" : tab.color}`}>
                 {tab.count}
               </span>
             </button>
@@ -173,7 +173,7 @@ export default function OrdersView({
             <select
               value={selectedCityFilter}
               onChange={(e) => setSelectedCityFilter(e.target.value)}
-              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E11D74] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
             >
               <option value="all">All Pakistani Cities</option>
@@ -205,7 +205,7 @@ export default function OrdersView({
             <select
               value={selectedDateFilter}
               onChange={(e) => setSelectedDateFilter(e.target.value)}
-              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E60000] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
+              className={`border rounded-none px-4 py-2 text-xs font-extrabold focus:outline-none focus:border-[#E11D74] appearance-none cursor-pointer pr-8 ${isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
             >
               <option value="all">All Time Range</option>
@@ -223,7 +223,7 @@ export default function OrdersView({
         <div className={`p-4 rounded-none border shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 font-sans ${isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/90 text-slate-900"
           }`}>
           <div className="flex items-center gap-3">
-            <span className="bg-[#E60000] text-white font-extrabold text-xs px-3.5 py-1 rounded-none shadow-2xs">
+            <span className="bg-[#E11D74] text-white font-extrabold text-xs px-3.5 py-1 rounded-none shadow-2xs">
               {selectedOrderIds.length} Orders Selected
             </span>
             <span className={`text-xs font-semibold hidden sm:inline ${isDarkMode ? "text-slate-300" : "text-slate-600"}`}>
@@ -234,7 +234,7 @@ export default function OrdersView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenBulkWhatsappModal}
-              className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+              className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Send Bulk WhatsApp Broadcast ({selectedOrderIds.length})</span>
@@ -276,8 +276,8 @@ export default function OrdersView({
                     className={`p-4 rounded-none border shadow-2xs space-y-3 cursor-pointer transition-all ${
                       selectedOrderIds.includes(order.id)
                         ? isDarkMode
-                          ? "bg-slate-800/95 border-red-500/70 ring-1 ring-red-500/50"
-                          : "bg-red-50/70 border-red-300 ring-1 ring-red-400/40"
+                          ? "bg-slate-800/95 -pink-/70 ring-1 -pink-/50"
+                          : "-pink-/70 -pink- ring-1 -pink-/40"
                         : isDarkMode
                         ? "bg-[#1F2937] border-slate-800 hover:border-slate-700 text-white"
                         : "bg-white border-slate-200/90 hover:border-slate-300 text-slate-900"
@@ -297,8 +297,8 @@ export default function OrdersView({
                               prev.includes(order.id) ? prev.filter((id) => id !== order.id) : [...prev, order.id]
                             );
                           }}
-                          style={{ accentColor: "#E60000" }}
-                          className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] w-4 h-4 cursor-pointer shrink-0"
+                          style={{ accentColor: "#E11D74" }}
+                          className="rounded-none border-slate-300 text-[#E11D74] accent-[#E11D74] w-4 h-4 cursor-pointer shrink-0"
                         />
                         <span className={`font-mono font-black text-xs truncate ${
                           isDarkMode ? "text-white" : "text-slate-900"
@@ -327,7 +327,7 @@ export default function OrdersView({
                           ? "bg-slate-800 text-slate-200 border-slate-700"
                           : "bg-slate-100 text-slate-700 border-slate-200"
                       }`}>
-                        <Clock className="w-3.5 h-3.5 text-[#E60000]" />
+                        <Clock className="w-3.5 h-3.5 text-[#E11D74]" />
                         <span className="text-[10.5px] font-bold font-mono tracking-tight">
                           {dateStr} • {timeStr}
                         </span>
@@ -340,8 +340,8 @@ export default function OrdersView({
                         {/* Red Letter Initial Avatar (like reference image) */}
                         <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 shadow-2xs ${
                           isDarkMode
-                            ? "bg-red-950/60 text-red-400 border border-red-800"
-                            : "bg-red-100 text-[#E60000]"
+                            ? "-pink-/60 -pink- border -pink-"
+                            : "-pink- text-[#E11D74]"
                         }`}>
                           {(order.customerName || "C").charAt(0).toUpperCase()}
                         </div>
@@ -356,7 +356,7 @@ export default function OrdersView({
                             <a
                               href={`tel:${order.phone}`}
                               onClick={(e) => e.stopPropagation()}
-                              className={`inline-flex items-center gap-1 font-bold font-mono hover:text-[#E60000] ${
+                              className={`inline-flex items-center gap-1 font-bold font-mono hover:text-[#E11D74] ${
                                 isDarkMode ? "text-slate-300" : "text-slate-700"
                               }`}
                             >
@@ -522,8 +522,8 @@ export default function OrdersView({
                             setSelectedOrderIds(filteredOrders.map((o) => o.id));
                           }
                         }}
-                        style={{ accentColor: "#E60000" }}
-                        className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                        style={{ accentColor: "#E11D74" }}
+                        className="rounded-none border-slate-300 text-[#E11D74] accent-[#E11D74] focus:ring-[#E11D74] w-4 h-4 cursor-pointer"
                         title="Select / Deselect All Orders"
                       />
                     </th>
@@ -542,7 +542,7 @@ export default function OrdersView({
                       className={`transition-colors group cursor-pointer ${selectedOrderIds.includes(order.id)
                           ? isDarkMode
                             ? "bg-slate-800/80"
-                            : "bg-red-50/40"
+                            : "-pink-/40"
                           : "hover:bg-slate-50/60"
                         }`}
                       onClick={() => onSelectOrderDetails(order)}
@@ -556,8 +556,8 @@ export default function OrdersView({
                               prev.includes(order.id) ? prev.filter((id) => id !== order.id) : [...prev, order.id]
                             );
                           }}
-                          style={{ accentColor: "#E60000" }}
-                          className="rounded-none border-slate-300 text-[#E60000] accent-[#E60000] focus:ring-[#E60000] w-4 h-4 cursor-pointer"
+                          style={{ accentColor: "#E11D74" }}
+                          className="rounded-none border-slate-300 text-[#E11D74] accent-[#E11D74] focus:ring-[#E11D74] w-4 h-4 cursor-pointer"
                         />
                       </td>
 
@@ -584,7 +584,7 @@ export default function OrdersView({
 
                       <td className="py-4 px-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-none bg-red-100 text-[#E60000] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-9 h-9 rounded-none -pink- text-[#E11D74] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
                             {order.customerName.charAt(0)}
                           </div>
                           <div className="min-w-0">
@@ -733,7 +733,7 @@ export default function OrdersView({
                     setItemsPerPage(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className={`border rounded-none px-2 py-1 text-[11px] font-bold cursor-pointer focus:outline-none focus:border-[#E60000] ${
+                  className={`border rounded-none px-2 py-1 text-[11px] font-bold cursor-pointer focus:outline-none focus:border-[#E11D74] ${
                     isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-700 shadow-2xs"
                   }`}
                 >
@@ -770,7 +770,7 @@ export default function OrdersView({
                   <select
                     value={validPage}
                     onChange={(e) => setCurrentPage(Number(e.target.value))}
-                    className={`border rounded-none px-2.5 py-1 text-xs font-black cursor-pointer focus:outline-none focus:border-[#E60000] ${
+                    className={`border rounded-none px-2.5 py-1 text-xs font-black cursor-pointer focus:outline-none focus:border-[#E11D74] ${
                       isDarkMode
                         ? "bg-slate-800 border-slate-700 text-white"
                         : "bg-white border-slate-300 text-slate-900 shadow-2xs"
@@ -837,7 +837,7 @@ export default function OrdersView({
                       onClick={() => setCurrentPage(pageNum)}
                       className={`w-8 h-8 rounded-none text-xs font-black transition-all cursor-pointer flex items-center justify-center ${
                         validPage === pageNum
-                          ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
+                          ? "bg-[#E11D74] text-white shadow-md -pink-/20"
                           : isDarkMode
                           ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
                           : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"

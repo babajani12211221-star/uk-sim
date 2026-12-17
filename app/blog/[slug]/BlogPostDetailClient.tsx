@@ -216,11 +216,11 @@ export default function BlogPostDetailClient({
           
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6 font-sans">
-            <Link href="/" className="hover:text-red-600 transition-colors">
+            <Link href="/" className="-pink- transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-red-600 transition-colors">
+            <Link href="/blog" className="-pink- transition-colors">
               Blog
             </Link>
             <span>/</span>
@@ -248,9 +248,9 @@ export default function BlogPostDetailClient({
                   </Link>
                   <Link
                     href="/blog"
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#E60000] bg-red-50 border border-red-200/60"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#E11D74] -pink- border -pink-/60"
                   >
-                    <FileText className="w-4 h-4 text-[#E60000]" />
+                    <FileText className="w-4 h-4 text-[#E11D74]" />
                     <span>All Articles</span>
                   </Link>
                   <button
@@ -267,7 +267,7 @@ export default function BlogPostDetailClient({
               {tocItems.length > 0 && (
                 <div className="sticky top-28 z-30 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-md space-y-3 font-sans transition-all">
                   <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
-                    <ListOrdered className="w-4 h-4 text-[#E60000]" />
+                    <ListOrdered className="w-4 h-4 text-[#E11D74]" />
                     <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
                       IN THIS ARTICLE
                     </span>
@@ -281,7 +281,7 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-2 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000] shadow-2xs"
+                              ? "-pink-/90 text-[#E11D74] font-black border-l-4 border-[#E11D74] shadow-2xs"
                               : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border-l-4 border-transparent"
                           }`}
                         >
@@ -294,8 +294,8 @@ export default function BlogPostDetailClient({
               )}
 
               {/* Express Delivery Box */}
-              <div className="p-4 rounded-2xl bg-red-50 border border-red-200/80 text-slate-900 space-y-2 shadow-2xs font-sans">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#E60000]">
+              <div className="p-4 rounded-2xl -pink- border -pink-/80 text-slate-900 space-y-2 shadow-2xs font-sans">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#E11D74]">
                   EXPRESS COD SHIPPING
                 </span>
                 <h4 className="text-xs font-black text-slate-900 leading-snug">
@@ -303,7 +303,7 @@ export default function BlogPostDetailClient({
                 </h4>
                 <button
                   onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
-                  className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-[11px] font-black py-2 rounded-xl transition-all cursor-pointer shadow-2xs mt-2 uppercase tracking-wider"
+                  className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-[11px] font-black py-2 rounded-xl transition-all cursor-pointer shadow-2xs mt-2 uppercase tracking-wider"
                 >
                   Order SIM Now
                 </button>
@@ -321,13 +321,13 @@ export default function BlogPostDetailClient({
 
                 {/* Author Avatar & Meta Line */}
                 <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                  <div className="w-9 h-9 rounded-full bg-[#E60000] text-white font-black text-xs flex items-center justify-center shadow-2xs">
+                  <div className="w-9 h-9 rounded-full bg-[#E11D74] text-white font-black text-xs flex items-center justify-center shadow-2xs">
                     {(post.author || "Vodafone SIM Desk").charAt(0)}
                   </div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                     <span className="text-slate-900 font-bold">{post.author || "Vodafone SIM Desk"}</span>
                     <span>•</span>
-                    <span className="bg-red-50 text-[#E60000] border border-red-200/60 px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase">
+                    <span className="-pink- text-[#E11D74] border -pink-/60 px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase">
                       {post.category}
                     </span>
                     <span>•</span>
@@ -351,7 +351,7 @@ export default function BlogPostDetailClient({
               {tocItems.length > 0 && (
                 <div className="lg:hidden p-4 rounded-3xl bg-slate-50/80 border border-slate-200/80 space-y-2.5 font-sans">
                   <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60">
-                    <ListOrdered className="w-4 h-4 text-[#E60000]" />
+                    <ListOrdered className="w-4 h-4 text-[#E11D74]" />
                     <span className="text-[11px] font-black uppercase tracking-wider text-slate-800">
                       IN THIS ARTICLE
                     </span>
@@ -365,7 +365,7 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-1.5 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "bg-red-50/90 text-[#E60000] font-black border-l-4 border-[#E60000]"
+                              ? "-pink-/90 text-[#E11D74] font-black border-l-4 border-[#E11D74]"
                               : "text-slate-700 hover:bg-slate-100/60 font-medium"
                           }`}
                         >
@@ -397,7 +397,7 @@ export default function BlogPostDetailClient({
                           id={hId}
                           className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight pt-6 pb-2.5 border-b border-slate-100 font-sans scroll-mt-28 flex items-center gap-3"
                         >
-                          <span className="w-1.5 h-6 sm:h-7 bg-[#E60000] rounded-full shrink-0 shadow-2xs" />
+                          <span className="w-1.5 h-6 sm:h-7 bg-[#E11D74] rounded-full shrink-0 shadow-2xs" />
                           <span>{renderFormattedInline(titleText)}</span>
                         </h2>
                       );
@@ -412,7 +412,7 @@ export default function BlogPostDetailClient({
                       return (
                         <div key={pIdx} className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 my-5 space-y-3 font-sans shadow-2xs">
                           <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                            <span className="w-6 h-6 rounded-full bg-[#E60000] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                            <span className="w-6 h-6 rounded-full bg-[#E11D74] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
                               ✓
                             </span>
                             <span>{renderFormattedInline(stepTitle)}</span>
@@ -421,7 +421,7 @@ export default function BlogPostDetailClient({
                             <ul className="space-y-2 pl-2 text-xs sm:text-sm font-semibold text-slate-700">
                               {bullets.map((bItem, bIdx) => (
                                 <li key={bIdx} className="flex items-start gap-2.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E60000] mt-2 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#E11D74] mt-2 shrink-0" />
                                   <span className="leading-relaxed">{renderFormattedInline(bItem)}</span>
                                 </li>
                               ))}
@@ -437,7 +437,7 @@ export default function BlogPostDetailClient({
                         <ul key={pIdx} className="space-y-2.5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 font-sans">
                           {listItems.map((item, iIdx) => (
                             <li key={iIdx} className="text-xs sm:text-sm font-semibold text-slate-700 flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#E60000] mt-2 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#E11D74] mt-2 shrink-0" />
                               <span>{renderFormattedInline(item.replace("- ", ""))}</span>
                             </li>
                           ))}
@@ -455,7 +455,7 @@ export default function BlogPostDetailClient({
                             const body = match ? match[2] : item;
                             return (
                               <li key={iIdx} className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3 text-xs sm:text-sm font-semibold text-slate-800">
-                                <span className="w-6 h-6 rounded-full bg-[#E60000] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
+                                <span className="w-6 h-6 rounded-full bg-[#E11D74] text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
                                   {num}
                                 </span>
                                 <span className="pt-0.5 leading-relaxed">{renderFormattedInline(body)}</span>
@@ -481,11 +481,11 @@ export default function BlogPostDetailClient({
                   onClick={handleLike}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     isLiked
-                      ? "bg-red-50 text-[#E60000] border border-red-200"
+                      ? "-pink- text-[#E11D74] border -pink-"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
-                  <ThumbsUp className={`w-4 h-4 ${isLiked ? "fill-[#E60000]" : ""}`} />
+                  <ThumbsUp className={`w-4 h-4 ${isLiked ? "fill-[#E11D74]" : ""}`} />
                   <span>{likesCount} Helpful</span>
                 </button>
 
@@ -500,13 +500,13 @@ export default function BlogPostDetailClient({
 
               {/* Author Bio Box */}
               <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#E60000] text-white font-black text-base flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-[#E11D74] text-white font-black text-base flex items-center justify-center shrink-0 shadow-md">
                   {(post.author || "V").charAt(0)}
                 </div>
                 <div className="space-y-1">
                   <h4 className="text-sm font-extrabold text-slate-900">{post.author || "Vodafone SIM Desk"}</h4>
                   <p className="text-xs text-slate-500 font-medium leading-relaxed">
-                    Telecom &amp; Verification Specialist at UK SIMs Pakistan. Guiding Pakistani freelancers, TikTok Live creators, and e-commerce sellers since 2026.
+                    Telecom &amp; Verification Specialist at uk-sims.pk. Guiding Pakistani freelancers, TikTok Live creators, and e-commerce sellers since 2026.
                   </p>
                 </div>
               </div>
@@ -518,7 +518,7 @@ export default function BlogPostDetailClient({
               {/* Order Package Sticky Card */}
               <div className="bg-white text-slate-900 p-6 rounded-3xl space-y-4 shadow-xl border border-slate-200/80 lg:sticky lg:top-28">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E60000] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200/80">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E11D74] -pink- px-2.5 py-0.5 rounded-full border -pink-/80">
                     Official Physical SIM
                   </span>
                 </div>
@@ -528,7 +528,7 @@ export default function BlogPostDetailClient({
                     Vodafone UK Pay-As-You-Go SIM
                   </h3>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-[#E60000]">Rs. 3,700</span>
+                    <span className="text-2xl font-black text-[#E11D74]">Rs. 3,700</span>
                     <span className="text-xs text-slate-400 line-through">Rs. 5,000</span>
                   </div>
                 </div>
@@ -550,7 +550,7 @@ export default function BlogPostDetailClient({
 
                 <button
                   onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
-                  className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                  className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg -pink-/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>Order SIM Card Now</span>
@@ -575,7 +575,7 @@ export default function BlogPostDetailClient({
                           <Image src={getValidImageUrl(rPost.coverImage)} alt={rPost.title} fill className="object-cover group-hover:scale-105 transition-transform" />
                         </div>
                         <div className="space-y-0.5">
-                          <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#E60000] transition-colors line-clamp-2 leading-snug">
+                          <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#E11D74] transition-colors line-clamp-2 leading-snug">
                             {rPost.title}
                           </h4>
                           <span className="text-[10px] font-bold text-slate-400 uppercase">

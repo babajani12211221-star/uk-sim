@@ -205,7 +205,7 @@ export default function AnalyticsView({
         // Demo visual replica if orders in local database are currently 0:
         const demoValues: Record<number, { val: number; col: string }> = {
           2: { val: 2, col: "#D60000" },
-          3: { val: 3, col: "#E60000" },
+          3: { val: 3, col: "#E11D74" },
           4: { val: 1, col: "#D60000" },
           5: { val: 2, col: "#D60000" },
           6: { val: 3, col: "#700000" },
@@ -326,7 +326,7 @@ export default function AnalyticsView({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <BarChart3 className="w-6 h-6 text-[#E60000] shrink-0" />
+            <BarChart3 className="w-6 h-6 text-[#E11D74] shrink-0" />
             <span>Sales &amp; Geo-Analytics Hub</span>
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -343,8 +343,8 @@ export default function AnalyticsView({
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
               className={`text-xs font-extrabold rounded-none pl-9 pr-7 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
                 isDarkMode
-                  ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
-                  : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
+                  ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E11D74]"
+                  : "bg-white border-slate-200 text-slate-800 focus:border-[#E11D74]"
               }`}
             >
               {MONTH_NAMES.map((name, idx) => (
@@ -361,8 +361,8 @@ export default function AnalyticsView({
             onChange={(e) => setSelectedYear(Number(e.target.value))}
             className={`text-xs font-extrabold rounded-none px-4 py-2 border appearance-none outline-none cursor-pointer transition-all shadow-xs ${
               isDarkMode
-                ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E60000]"
-                : "bg-white border-slate-200 text-slate-800 focus:border-[#E60000]"
+                ? "bg-[#1F2937] border-slate-700 text-white focus:border-[#E11D74]"
+                : "bg-white border-slate-200 text-slate-800 focus:border-[#E11D74]"
             }`}
           >
             {AVAILABLE_YEARS.map((y) => (
@@ -375,7 +375,7 @@ export default function AnalyticsView({
           {/* Export Monthly CSV Pill */}
           <button
             onClick={handleExportMonthlyCSV}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -391,12 +391,12 @@ export default function AnalyticsView({
       >
         {/* Metric 1: Monthly Gross Sales */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
             <DollarSign className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-black text-[#E60000]">
+              <span className="text-xl font-black text-[#E11D74]">
                 Rs. {totalGrossRevenue.toLocaleString()}
               </span>
             </div>
@@ -410,7 +410,7 @@ export default function AnalyticsView({
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
             <PackageCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -429,7 +429,7 @@ export default function AnalyticsView({
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
             <ShoppingBag className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -448,7 +448,7 @@ export default function AnalyticsView({
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-600/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
             <CheckCircle2 className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -488,7 +488,7 @@ export default function AnalyticsView({
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-3 text-xs font-extrabold">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-none bg-[#E60000] shadow-2xs" />
+                  <span className="w-3 h-3 rounded-none bg-[#E11D74] shadow-2xs" />
                   <span>Daily Revenue &amp; Volume</span>
                 </span>
               </div>
@@ -524,14 +524,14 @@ export default function AnalyticsView({
                       const data = payload[0].payload;
                       return (
                         <div className="bg-slate-900 text-white p-3 rounded-none text-xs space-y-1.5 shadow-2xl border border-slate-800 font-sans">
-                          <p className="font-extrabold text-[#E60000]">Day {data.day} {MONTH_NAMES[selectedMonth]}</p>
+                          <p className="font-extrabold text-[#E11D74]">Day {data.day} {MONTH_NAMES[selectedMonth]}</p>
                           <div className="flex items-center justify-between gap-4 font-bold text-white">
                             <span>Revenue:</span>
                             <span className="text-emerald-400 font-black">Rs. {(data.revenue || 0).toLocaleString()}</span>
                           </div>
                           <div className="flex items-center justify-between gap-4 font-bold text-slate-300">
                             <span>Volume:</span>
-                            <span className="text-red-400 font-black">{data.orders} {data.orders === 1 ? "Order" : "Orders"}</span>
+                            <span className="-pink- font-black">{data.orders} {data.orders === 1 ? "Order" : "Orders"}</span>
                           </div>
                         </div>
                       );
@@ -571,9 +571,9 @@ export default function AnalyticsView({
               <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 120 120">
                 <defs>
                   <linearGradient id="redGoalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#E60000" />
+                    <stop offset="0%" stopColor="#E11D74" />
                     <stop offset="60%" stopColor="#FF3333" />
-                    <stop offset="100%" stopColor="#990000" />
+                    <stop offset="100%" stopColor="#831843" />
                   </linearGradient>
                 </defs>
 
@@ -602,9 +602,9 @@ export default function AnalyticsView({
                 />
 
                 {/* Reference Accent Indicator Dots on Ring */}
-                <circle cx="60" cy="14" r="3" fill="#E60000" className="drop-shadow-xs" />
-                <circle cx="106" cy="60" r="3" fill="#FFFFFF" stroke="#E60000" strokeWidth="1.5" />
-                <circle cx="60" cy="106" r="3" fill="#990000" />
+                <circle cx="60" cy="14" r="3" fill="#E11D74" className="drop-shadow-xs" />
+                <circle cx="106" cy="60" r="3" fill="#FFFFFF" stroke="#E11D74" strokeWidth="1.5" />
+                <circle cx="60" cy="106" r="3" fill="#831843" />
               </svg>
 
               {/* Center Content inside Goal Ring */}
@@ -612,7 +612,7 @@ export default function AnalyticsView({
                 <span className={`text-2xl font-black tracking-tight leading-none ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                   {salesGoalPercentage}%
                 </span>
-                <span className="text-[11px] font-black text-[#E60000] mt-1">
+                <span className="text-[11px] font-black text-[#E11D74] mt-1">
                   Rs. {totalGrossRevenue.toLocaleString()}
                 </span>
                 <span className={`text-[9.5px] font-extrabold mt-1 px-2 py-0.5 rounded-none flex items-center gap-0.5 border ${
@@ -682,7 +682,7 @@ export default function AnalyticsView({
                 <span className="text-[10px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-400 block mb-1">
                   Pending
                 </span>
-                <span className="text-lg font-black text-[#E60000] dark:text-rose-400 block">
+                <span className="text-lg font-black text-[#E11D74] dark:text-rose-400 block">
                   {pendingCount}
                 </span>
               </div>
@@ -705,8 +705,8 @@ export default function AnalyticsView({
                 {MONTH_NAMES[selectedMonth]} {selectedYear} Volume
               </p>
             </div>
-            <div className="w-8 h-8 rounded-none bg-red-50 dark:bg-red-950/60 text-[#E60000] flex items-center justify-center border border-red-200/80 dark:border-red-900/40">
-              <Award className="w-5 h-5 text-[#E60000]" />
+            <div className="w-8 h-8 rounded-none -pink- dark:-pink-/60 text-[#E11D74] flex items-center justify-center border -pink-/80 dark:-pink-/40">
+              <Award className="w-5 h-5 text-[#E11D74]" />
             </div>
           </div>
 
@@ -715,7 +715,7 @@ export default function AnalyticsView({
             {topBestSellingPackages.map((item, idx) => {
               const rankColor =
                 idx === 0
-                  ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
+                  ? "bg-[#E11D74] text-white shadow-md -pink-/20"
                   : idx === 1
                   ? "bg-slate-900 text-white dark:bg-slate-700"
                   : "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300";
@@ -744,7 +744,7 @@ export default function AnalyticsView({
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="font-black text-xs block text-[#E60000]">{item.units} Units</span>
+                    <span className="font-black text-xs block text-[#E11D74]">{item.units} Units</span>
                     <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Sold</span>
                   </div>
                 </div>
@@ -785,7 +785,7 @@ export default function AnalyticsView({
                   onClick={() => setCityTabFilter(cityKey)}
                   className={`px-3 py-1.5 rounded-none transition-all cursor-pointer uppercase text-[10px] tracking-wider ${
                     isActive
-                      ? "bg-[#E60000] text-white shadow-md shadow-red-600/20 font-black"
+                      ? "bg-[#E11D74] text-white shadow-md -pink-/20 font-black"
                       : "text-slate-500 hover:text-slate-900 dark:hover:text-white font-extrabold"
                   }`}
                 >
@@ -819,7 +819,7 @@ export default function AnalyticsView({
                     }`}
                   >
                     <td className={`py-3.5 px-3 font-extrabold flex items-center gap-2.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-                      <span className="w-6 h-6 rounded-none bg-[#E60000] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
+                      <span className="w-6 h-6 rounded-none bg-[#E11D74] text-white flex items-center justify-center text-[10px] font-black shadow-xs">
                         #{idx + 1}
                       </span>
                       <span className="capitalize">{c.city}</span>
@@ -832,10 +832,10 @@ export default function AnalyticsView({
                         <div className={`w-28 h-2 rounded-none overflow-hidden ${isDarkMode ? "bg-slate-700" : "bg-slate-200"}`}>
                           <div
                             style={{ width: `${Math.max(6, c.percentage)}%` }}
-                            className="h-full bg-gradient-to-r from-[#E60000] to-rose-500 rounded-none transition-all duration-500"
+                            className="h-full bg-gradient-to-r from-[#E11D74] to-rose-500 rounded-none transition-all duration-500"
                           />
                         </div>
-                        <span className="text-[11px] font-black text-[#E60000]">{c.percentage}%</span>
+                        <span className="text-[11px] font-black text-[#E11D74]">{c.percentage}%</span>
                       </div>
                     </td>
                     <td className={`py-3.5 px-3 text-right font-black ${isDarkMode ? "text-white" : "text-slate-900"}`}>

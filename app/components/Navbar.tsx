@@ -145,7 +145,7 @@ export default function Navbar({
               initial={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-gradient-to-r from-[#B30000] via-[#E60000] to-[#990000] text-white text-[11.5px] py-2 overflow-hidden border-b border-red-700/60 shadow-xs relative"
+              className="bg-gradient-to-r from-[#9D174D] via-[#E11D74] to-[#831843] text-white text-[11.5px] py-2 overflow-hidden border-b -pink-/60 shadow-xs relative"
             >
               <div className="flex animate-marquee whitespace-nowrap items-center hover:[animation-play-state:paused] cursor-pointer">
                 {[...topBarAnnouncements, ...topBarAnnouncements].map((text, idx) => (
@@ -174,7 +174,7 @@ export default function Navbar({
               <Link
                 href="/"
                 className="flex items-center group focus:outline-none"
-                aria-label="UK SIMs Pakistan"
+                aria-label="uk-sims.pk"
               >
                 <div
                   className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden transition-all duration-300 group-hover:scale-105 shadow-md flex items-center justify-center ${isTransparentTheme
@@ -184,7 +184,7 @@ export default function Navbar({
                 >
                   <Image
                     src="/android-chrome-512x512.png"
-                    alt="UK SIMs Pakistan"
+                    alt="uk-sims.pk"
                     width={44}
                     height={44}
                     className="w-full h-full object-contain"
@@ -203,7 +203,7 @@ export default function Navbar({
                       onClick={() => handleNavClick(link)}
                       className={`px-3 py-2 text-sm font-bold transition-colors ${isTransparentTheme
                         ? "text-white/90 hover:text-white"
-                        : "text-slate-800 hover:text-[#E60000]"
+                        : "text-slate-800 hover:text-[#E11D74]"
                         }`}
                     >
                       {link.label}
@@ -219,10 +219,10 @@ export default function Navbar({
                   onClick={() => setSearchOpen(!searchOpen)}
                   title="Search SIM Packages"
                   className={`p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${searchOpen
-                    ? "bg-[#E60000] text-white"
+                    ? "bg-[#E11D74] text-white"
                     : isTransparentTheme
                       ? "text-white hover:bg-white/15"
-                      : "text-slate-700 hover:text-[#E60000] hover:bg-slate-100"
+                      : "text-slate-700 hover:text-[#E11D74] hover:bg-slate-100"
                     }`}
                 >
                   <Search className="w-4.5 h-4.5" />
@@ -234,12 +234,12 @@ export default function Navbar({
                   title="Open Wishlist"
                   className={`relative p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${isTransparentTheme
                     ? "text-white hover:bg-white/15"
-                    : "text-slate-700 hover:text-[#E60000] hover:bg-slate-100"
+                    : "text-slate-700 hover:text-[#E11D74] hover:bg-slate-100"
                     }`}
                 >
                   <Heart className="w-4.5 h-4.5" />
                   {wishlistItems.length > 0 && (
-                    <span className="absolute top-1 right-1 bg-[#E60000] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
+                    <span className="absolute top-1 right-1 bg-[#E11D74] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
                       {wishlistItems.length}
                     </span>
                   )}
@@ -251,7 +251,7 @@ export default function Navbar({
                   title="Open Shopping Cart"
                   className={`relative p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center ${isTransparentTheme
                     ? "text-white hover:bg-white/15"
-                    : "text-slate-700 hover:text-[#E60000] hover:bg-slate-100"
+                    : "text-slate-700 hover:text-[#E11D74] hover:bg-slate-100"
                     }`}
                 >
                   <ShoppingCart className="w-4.5 h-4.5" />
@@ -265,7 +265,7 @@ export default function Navbar({
                 {/* Order SIM Button -> Routes to /products */}
                 <button
                   onClick={handleOrderSimClick}
-                  className="bg-[#E60000] hover:bg-[#CC0000] text-white px-4.5 py-2.5 rounded-xl text-xs font-black transition-all flex items-center gap-2 shadow-md cursor-pointer ml-1 tracking-wider uppercase"
+                  className="bg-[#E11D74] hover:bg-[#C01561] text-white px-4.5 py-2.5 rounded-xl text-xs font-black transition-all flex items-center gap-2 shadow-md cursor-pointer ml-1 tracking-wider uppercase"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   Order SIM
@@ -288,7 +288,7 @@ export default function Navbar({
                 >
                   <Heart className="w-5 h-5" />
                   {wishlistItems.length > 0 && (
-                    <span className="absolute top-1 right-1 bg-[#E60000] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
+                    <span className="absolute top-1 right-1 bg-[#E11D74] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
                       {wishlistItems.length}
                     </span>
                   )}
@@ -300,7 +300,7 @@ export default function Navbar({
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {cartCount > 0 && (
-                    <span className="absolute top-1 right-1 bg-[#E60000] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
+                    <span className="absolute top-1 right-1 bg-[#E11D74] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white shadow-xs">
                       {cartCount}
                     </span>
                   )}
@@ -326,7 +326,7 @@ export default function Navbar({
                 >
                   <div className="max-w-2xl mx-auto bg-white p-2.5 rounded-2xl border border-slate-200 shadow-2xl space-y-2">
                     <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-                      <Search className="w-4.5 h-4.5 text-[#E60000] ml-3 shrink-0" />
+                      <Search className="w-4.5 h-4.5 text-[#E11D74] ml-3 shrink-0" />
                       <input
                         type="text"
                         placeholder="Search Vodafone, T-Mobile, or USA TikTok SIMs..."
@@ -346,7 +346,7 @@ export default function Navbar({
                       )}
                       <button
                         type="submit"
-                        className="bg-[#E60000] text-white text-xs font-black px-5 py-2 rounded-xl cursor-pointer hover:bg-red-700 transition-all shrink-0 uppercase"
+                        className="bg-[#E11D74] text-white text-xs font-black px-5 py-2 rounded-xl cursor-pointer -pink- transition-all shrink-0 uppercase"
                       >
                         Search
                       </button>
@@ -367,24 +367,24 @@ export default function Navbar({
                               key={item.id}
                               href={`/products?search=${encodeURIComponent(item.name)}`}
                               onClick={() => setSearchOpen(false)}
-                              className="flex items-center justify-between p-2.5 hover:bg-red-50/60 rounded-xl transition-all group"
+                              className="flex items-center justify-between p-2.5 -pink-/60 rounded-xl transition-all group"
                             >
                               <div className="flex items-center gap-3">
                                 <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
                                   <Image src={item.image} alt={item.name} fill className="object-cover" />
                                 </div>
                                 <div>
-                                  <h4 className="text-xs font-black text-slate-900 group-hover:text-[#E60000] transition-colors line-clamp-1">
+                                  <h4 className="text-xs font-black text-slate-900 group-hover:text-[#E11D74] transition-colors line-clamp-1">
                                     {item.name}
                                   </h4>
-                                  <span className="text-[10px] font-bold text-[#E60000] uppercase">{item.carrier}</span>
+                                  <span className="text-[10px] font-bold text-[#E11D74] uppercase">{item.carrier}</span>
                                 </div>
                               </div>
                               <div className="flex items-center gap-2">
                                 <span className="text-xs font-black text-slate-900">
                                   Rs. {item.price.toLocaleString()}
                                 </span>
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#E60000] group-hover:translate-x-1 transition-all" />
+                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#E11D74] group-hover:translate-x-1 transition-all" />
                               </div>
                             </Link>
                           ))
@@ -415,7 +415,7 @@ export default function Navbar({
                         setMobileOpen(false);
                         handleNavClick(link);
                       }}
-                      className="px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:text-[#E60000] hover:bg-red-50 rounded-xl transition-all"
+                      className="px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:text-[#E11D74] -pink- rounded-xl transition-all"
                     >
                       {link.label}
                     </Link>
@@ -428,7 +428,7 @@ export default function Navbar({
                       setMobileOpen(false);
                       handleOrderSimClick();
                     }}
-                    className="w-full bg-[#E60000] text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider shadow-md flex items-center justify-center gap-2"
+                    className="w-full bg-[#E11D74] text-white py-3 rounded-xl text-xs font-black uppercase tracking-wider shadow-md flex items-center justify-center gap-2"
                   >
                     <ShoppingCart className="w-4 h-4" /> Order SIM Now
                   </button>

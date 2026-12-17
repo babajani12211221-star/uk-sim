@@ -231,7 +231,7 @@ export default function DashboardView({
         const colors = [
           isDarkMode ? "#374151" : "#FDE4E4", // S (Soft Light Pink)
           "#D60000",                           // M (Vivid Red)
-          "#E60000",                           // T (Vivid Bright Red)
+          "#E11D74",                           // T (Vivid Bright Red)
           "#700000",                           // W (Deep Dark Maroon)
           isDarkMode ? "#374151" : "#FDE4E4", // T (Soft Light Pink)
           isDarkMode ? "#374151" : "#FDE4E4", // F (Soft Light Pink)
@@ -314,7 +314,7 @@ export default function DashboardView({
       // Consistent high-end rank numbering badges: #1 Red/Amber, #2 Dark Slate, #3 Slate
       let rankBadgeClass = "";
       if (rank === 1) {
-        rankBadgeClass = "bg-[#E60000] text-white shadow-md shadow-red-600/30 font-black";
+        rankBadgeClass = "bg-[#E11D74] text-white shadow-md -pink-/30 font-black";
       } else if (rank === 2) {
         rankBadgeClass = "bg-gradient-to-br from-slate-700 to-slate-900 text-white font-black shadow-2xs";
       } else {
@@ -325,10 +325,10 @@ export default function DashboardView({
       let tagBg = "";
       if (rank === 1 && item.count > 0) {
         tag = "SELLING MOST";
-        tagBg = "bg-[#E60000] text-white font-black";
+        tagBg = "bg-[#E11D74] text-white font-black";
       } else if (item.demandPct >= 50) {
         tag = "HIGH DEMAND";
-        tagBg = "bg-red-50 text-[#E60000] border border-red-200 dark:bg-red-950/40 dark:border-red-800 font-extrabold";
+        tagBg = "-pink- text-[#E11D74] border -pink- dark:-pink-/40 dark:-pink- font-extrabold";
       }
 
       return {
@@ -385,7 +385,7 @@ export default function DashboardView({
 
           <button
             onClick={onOpenAddProduct}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>New SIM Order</span>
@@ -396,7 +396,7 @@ export default function DashboardView({
       {/* 4 METRIC CARDS MATCHING SCREENSHOT */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: Solid Red TOTAL SIM ORDERS */}
-        <div className="bg-[#E60000] text-white p-6 rounded-none shadow-xl flex flex-col justify-between h-[180px] relative overflow-hidden">
+        <div className="bg-[#E11D74] text-white p-6 rounded-none shadow-xl flex flex-col justify-between h-[180px] relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-xs font-black uppercase tracking-wider text-white/90">
               TOTAL SIM ORDERS
@@ -414,7 +414,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 2: TOTAL REVENUE (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -438,7 +438,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 3: IN-TRANSIT COD (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -464,7 +464,7 @@ export default function DashboardView({
         </div>
 
         {/* Card 4: PENDING VERIFICATION (Default White -> Hover Red) */}
-        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:shadow-xl cursor-pointer ${
+        <div className={`group border p-6 rounded-none shadow-2xs flex flex-col justify-between h-[180px] transition-all duration-300 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:shadow-xl cursor-pointer ${
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <div className="flex items-center justify-between">
@@ -502,7 +502,7 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => setChartType("area")}
-                  className={`px-2 py-0.5 rounded-none transition-all cursor-pointer ${chartType === "area" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
+                  className={`px-2 py-0.5 rounded-none transition-all cursor-pointer ${chartType === "area" ? "bg-[#E11D74] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
                     }`}
                 >
                   Wave Graph
@@ -510,14 +510,14 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => setChartType("bar")}
-                  className={`px-2 py-0.5 rounded-none transition-all cursor-pointer ${chartType === "bar" ? "bg-[#E60000] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
+                  className={`px-2 py-0.5 rounded-none transition-all cursor-pointer ${chartType === "bar" ? "bg-[#E11D74] text-white shadow-2xs" : "text-slate-400 hover:text-slate-600"
                     }`}
                 >
                   Bars
                 </button>
               </div>
 
-              <span className="text-[10px] font-extrabold text-[#E60000] bg-red-50 px-2.5 py-1 rounded-none border border-red-200 shrink-0">
+              <span className="text-[10px] font-extrabold text-[#E11D74] -pink- px-2.5 py-1 rounded-none border -pink- shrink-0">
                 {growthText}
               </span>
             </div>
@@ -539,8 +539,8 @@ export default function DashboardView({
                 <AreaChart data={weeklyAnalyticsData} margin={{ top: 15, right: 10, left: -25, bottom: 0 }}>
                   <defs>
                     <linearGradient id="redGradientArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#E60000" stopOpacity={0.45} />
-                      <stop offset="95%" stopColor="#E60000" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#E11D74" stopOpacity={0.45} />
+                      <stop offset="95%" stopColor="#E11D74" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? "#374151" : "#F1F5F9"} />
@@ -571,7 +571,7 @@ export default function DashboardView({
                             <p className="text-white font-extrabold text-xs whitespace-nowrap">
                               Rs. {(data.revenue || 0).toLocaleString()}
                             </p>
-                            <p className="text-[#E60000] font-bold text-[10.5px] whitespace-nowrap">
+                            <p className="text-[#E11D74] font-bold text-[10.5px] whitespace-nowrap">
                               {data.orders} SIM {data.orders === 1 ? "Order" : "Orders"} Dispatched
                             </p>
                           </div>
@@ -580,7 +580,7 @@ export default function DashboardView({
                       return null;
                     }}
                   />
-                  <Area type="monotone" dataKey="orders" stroke="#E60000" strokeWidth={3} fillOpacity={1} fill="url(#redGradientArea)" />
+                  <Area type="monotone" dataKey="orders" stroke="#E11D74" strokeWidth={3} fillOpacity={1} fill="url(#redGradientArea)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -632,7 +632,7 @@ export default function DashboardView({
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                 DAILY SALES TARGET
               </span>
-              <span className="text-[10px] font-extrabold text-[#E60000] bg-red-50 px-2.5 py-1 rounded-none border border-red-200">
+              <span className="text-[10px] font-extrabold text-[#E11D74] -pink- px-2.5 py-1 rounded-none border -pink-">
                 {dailyTargetPct}% Target Met
               </span>
             </div>
@@ -648,16 +648,16 @@ export default function DashboardView({
           <div className={`border p-3 rounded-none space-y-1.5 ${isDarkMode ? "bg-slate-800/80 border-slate-700" : "bg-slate-50 border-slate-200/80"}`}>
             <div className={`flex justify-between text-[11px] font-bold ${isDarkMode ? "text-slate-300" : "text-slate-700"}`}>
               <span>Daily Target Progress</span>
-              <span className="text-[#E60000] font-black">{dailyTargetPct}%</span>
+              <span className="text-[#E11D74] font-black">{dailyTargetPct}%</span>
             </div>
             <div className={`w-full h-2.5 rounded-none overflow-hidden ${isDarkMode ? "bg-slate-700" : "bg-slate-200"}`}>
-              <div style={{ width: `${dailyTargetPct}%` }} className="h-full bg-[#E60000] rounded-none transition-all duration-500" />
+              <div style={{ width: `${dailyTargetPct}%` }} className="h-full bg-[#E11D74] rounded-none transition-all duration-500" />
             </div>
           </div>
 
           <button
             onClick={onOpenAddProduct}
-            className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-[11px] font-extrabold py-3.5 rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-red-600/20 uppercase tracking-wider"
+            className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-[11px] font-extrabold py-3.5 rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md -pink-/20 uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>ADD NEW SIM PACKAGE</span>
@@ -671,8 +671,8 @@ export default function DashboardView({
             <h3 className={`text-sm font-black truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Popular SIM Packages</h3>
             <div className={`flex items-center p-0.5 rounded-none text-[9px] font-extrabold shrink-0 ${isDarkMode ? "bg-slate-800" : "bg-slate-100"}`}>
               <button onClick={() => setRankFilter("all")} className={`px-2 py-0.5 rounded-none ${rankFilter === "all" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-400"}`}>All</button>
-              <button onClick={() => setRankFilter("sales")} className={`px-2 py-0.5 rounded-none ${rankFilter === "sales" ? "bg-[#E60000] text-white" : "text-slate-400"}`}>Top Sold</button>
-              <button onClick={() => setRankFilter("demand")} className={`px-2 py-0.5 rounded-none ${rankFilter === "demand" ? "bg-[#E60000] text-white" : "text-slate-400"}`}>Demand</button>
+              <button onClick={() => setRankFilter("sales")} className={`px-2 py-0.5 rounded-none ${rankFilter === "sales" ? "bg-[#E11D74] text-white" : "text-slate-400"}`}>Top Sold</button>
+              <button onClick={() => setRankFilter("demand")} className={`px-2 py-0.5 rounded-none ${rankFilter === "demand" ? "bg-[#E11D74] text-white" : "text-slate-400"}`}>Demand</button>
             </div>
           </div>
 
@@ -698,7 +698,7 @@ export default function DashboardView({
 
                 <div className="text-right shrink-0">
                   <span className="font-black block text-[11px]">{item.soldText}</span>
-                  <span className="text-[9px] font-extrabold text-red-500">{item.demandText}</span>
+                  <span className="text-[9px] font-extrabold -pink-">{item.demandText}</span>
                 </div>
               </div>
             ))}
@@ -718,7 +718,7 @@ export default function DashboardView({
               </h3>
             </div>
 
-            <button onClick={() => setActiveTab("orders")} className="text-xs font-bold text-slate-400 hover:text-[#E60000] cursor-pointer">
+            <button onClick={() => setActiveTab("orders")} className="text-xs font-bold text-slate-400 hover:text-[#E11D74] cursor-pointer">
               View All ({orders.length}) →
             </button>
           </div>
@@ -733,7 +733,7 @@ export default function DashboardView({
                     }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-none bg-gradient-to-br from-red-500 to-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-none bg-gradient-to-br -pink- to-[#E11D74] text-white font-black text-xs flex items-center justify-center shrink-0">
                       {(order.customerName || order.name || "C").charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
@@ -805,7 +805,7 @@ export default function DashboardView({
                   <path d="M 20 90 A 80 80 0 0 1 180 90" fill="none" stroke="#F1F5F9" strokeWidth="20" strokeLinecap="round" />
                   <path d="M 20 90 A 80 80 0 0 1 180 90" fill="none" stroke="#F59E0B" strokeWidth="20" strokeLinecap="round" strokeDasharray={`${penDash} ${perimeter}`} strokeDashoffset={`-${delDash + disDash}`} />
                   <path d="M 20 90 A 80 80 0 0 1 180 90" fill="none" stroke="#3B82F6" strokeWidth="20" strokeLinecap="round" strokeDasharray={`${disDash} ${perimeter}`} strokeDashoffset={`-${delDash}`} />
-                  <path d="M 20 90 A 80 80 0 0 1 180 90" fill="none" stroke="#E60000" strokeWidth="20" strokeLinecap="round" strokeDasharray={`${delDash} ${perimeter}`} strokeDashoffset="0" />
+                  <path d="M 20 90 A 80 80 0 0 1 180 90" fill="none" stroke="#E11D74" strokeWidth="20" strokeLinecap="round" strokeDasharray={`${delDash} ${perimeter}`} strokeDashoffset="0" />
                 </svg>
 
                 <div className="absolute bottom-0 text-center">
@@ -820,7 +820,7 @@ export default function DashboardView({
 
               <div className="flex items-center justify-between text-[10px] font-bold pt-2 border-t border-slate-100 dark:border-slate-800">
                 <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
-                  <span className="w-2.5 h-2.5 rounded-none bg-[#E60000]" /> Delivered ({del})
+                  <span className="w-2.5 h-2.5 rounded-none bg-[#E11D74]" /> Delivered ({del})
                 </span>
                 <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                   <span className="w-2.5 h-2.5 rounded-none bg-blue-500" /> In-Transit ({dis})
@@ -833,11 +833,11 @@ export default function DashboardView({
           );
         })()}
         {/* Column 3: Time Tracker / Courier Dispatch Cutoff Timer (4 Cols) */}
-        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-none text-white flex flex-col justify-between min-h-[290px] shadow-xl border border-red-950/60 relative overflow-hidden group">
+        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-none text-white flex flex-col justify-between min-h-[290px] shadow-xl border -pink-/60 relative overflow-hidden group">
           {/* Efficient Abstract Wave Curve Overlay */}
           <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden select-none">
             <svg className="w-full h-full" viewBox="0 0 300 200" preserveAspectRatio="none">
-              <path d="M-40,80 C60,-20 160,180 260,30 C360,-80 460,160 560,80 L560,300 L-40,300 Z" fill="#E60000" />
+              <path d="M-40,80 C60,-20 160,180 260,30 C360,-80 460,160 560,80 L560,300 L-40,300 Z" fill="#E11D74" />
             </svg>
           </div>
 
@@ -868,7 +868,7 @@ export default function DashboardView({
                     max="24"
                     value={customHoursInput}
                     onChange={(e) => setCustomHoursInput(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-none px-2.5 py-1.5 focus:outline-none focus:border-[#E60000]"
+                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-none px-2.5 py-1.5 focus:outline-none focus:border-[#E11D74]"
                   />
                 </div>
                 <div className="flex-1">
@@ -879,7 +879,7 @@ export default function DashboardView({
                     max="59"
                     value={customMinsInput}
                     onChange={(e) => setCustomMinsInput(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-none px-2.5 py-1.5 focus:outline-none focus:border-[#E60000]"
+                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-none px-2.5 py-1.5 focus:outline-none focus:border-[#E11D74]"
                   />
                 </div>
               </div>
@@ -888,7 +888,7 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => handleSetCustomTimer(parseInt(customHoursInput || "0", 10), parseInt(customMinsInput || "0", 10))}
-                  className="flex-1 bg-[#E60000] hover:bg-red-700 text-white text-[10px] font-black py-1.5 rounded-none transition-all cursor-pointer shadow-md"
+                  className="flex-1 bg-[#E11D74] -pink- text-white text-[10px] font-black py-1.5 rounded-none transition-all cursor-pointer shadow-md"
                 >
                   Save &amp; Start
                 </button>
@@ -911,7 +911,7 @@ export default function DashboardView({
           ) : (
             /* Big Bold Clean Digital Clock matching reference screenshot 01:24:08 */
             <div className="text-center z-10 my-auto py-2">
-              <div className={`text-4xl sm:text-5xl font-sans font-black tracking-tight text-white drop-shadow-2xl ${timerSeconds === 0 ? "text-red-400 animate-pulse" : ""}`}>
+              <div className={`text-4xl sm:text-5xl font-sans font-black tracking-tight text-white drop-shadow-2xl ${timerSeconds === 0 ? "-pink- animate-pulse" : ""}`}>
                 {formatTimer(timerSeconds)}
               </div>
             </div>
@@ -923,13 +923,13 @@ export default function DashboardView({
             <button
               type="button"
               onClick={handleTogglePause}
-              className="w-12 h-12 rounded-none bg-white text-[#990000] hover:bg-slate-100 active:scale-95 flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none"
+              className="w-12 h-12 rounded-none bg-white text-[#831843] hover:bg-slate-100 active:scale-95 flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none"
               title={timerPaused ? "Resume Timer" : "Pause Timer"}
             >
               {timerPaused ? (
-                <Play className="w-5 h-5 fill-current text-[#990000] ml-0.5" />
+                <Play className="w-5 h-5 fill-current text-[#831843] ml-0.5" />
               ) : (
-                <Pause className="w-5 h-5 fill-current text-[#990000]" />
+                <Pause className="w-5 h-5 fill-current text-[#831843]" />
               )}
             </button>
 
@@ -937,7 +937,7 @@ export default function DashboardView({
             <button
               type="button"
               onClick={handleResetTimer}
-              className="w-12 h-12 rounded-none bg-[#E60000] hover:bg-[#CC0000] active:scale-95 text-white flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none border border-red-400/30"
+              className="w-12 h-12 rounded-none bg-[#E11D74] hover:bg-[#C01561] active:scale-95 text-white flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none border -pink-/30"
               title="Reset Timer"
             >
               <div className="w-4 h-4 rounded-none bg-white" />

@@ -184,7 +184,7 @@ export default function ProductFormModal({
         {/* Header */}
         <div className={`flex items-center justify-between border-b pb-4 shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
           <div className="flex items-center gap-3">
-            <Package className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
+            <Package className="w-7 h-7 sm:w-8 sm:h-8 text-[#E11D74] stroke-[2.2] shrink-0" />
             <div>
               <h3 className={`text-lg sm:text-xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                 {editingProductId ? "Edit SIM Product" : "Add New SIM Product"}
@@ -206,7 +206,7 @@ export default function ProductFormModal({
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-none bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-xs font-bold flex items-center gap-2 shrink-0">
+          <div className="p-3 rounded-none -pink- dark:-pink-/40 border -pink- dark:-pink-/50 -pink- dark:-pink- text-xs font-bold flex items-center gap-2 shrink-0">
             <span>⚠️</span>
             <span>{errorMsg}</span>
           </div>
@@ -224,7 +224,7 @@ export default function ProductFormModal({
               placeholder="e.g. Official Vodafone UK Pay-As-You-Go SIM Card"
               value={productForm.name}
               onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-              className={`w-full text-xs font-semibold rounded-none px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+              className={`w-full text-xs font-semibold rounded-none px-4 py-3 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all ${
                 isDarkMode
                   ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
                   : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
@@ -252,7 +252,7 @@ export default function ProductFormModal({
                     setProductForm((prev) => ({ ...prev, category: val }));
                   }
                 }}
-                className={`w-full text-xs font-bold rounded-none px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer ${
+                className={`w-full text-xs font-bold rounded-none px-4 py-3 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all cursor-pointer ${
                   isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
               >
@@ -273,7 +273,7 @@ export default function ProductFormModal({
                     setCustomCategoryText(text);
                     setProductForm((prev) => ({ ...prev, category: text }));
                   }}
-                  className={`w-full mt-2 rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] shadow-2xs ${
+                  className={`w-full mt-2 rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E11D74] shadow-2xs ${
                     isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                   }`}
                 />
@@ -303,7 +303,7 @@ export default function ProductFormModal({
                     originalPrice: calculatedOriginal > newPrice ? calculatedOriginal : Math.round(newPrice * 1.5),
                   }));
                 }}
-                className={`w-full text-xs font-bold rounded-none px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all font-mono ${
+                className={`w-full text-xs font-bold rounded-none px-4 py-3 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all font-mono ${
                   isDarkMode ? "bg-slate-800/80 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                 }`}
               />
@@ -329,8 +329,8 @@ export default function ProductFormModal({
                     originalPrice: newOriginal,
                   }));
                 }}
-                className={`w-full border text-[#E60000] text-xs font-black rounded-none px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all cursor-pointer ${
-                  isDarkMode ? "bg-red-950/30 border-red-900/50" : "bg-red-50/60 border-red-200"
+                className={`w-full border text-[#E11D74] text-xs font-black rounded-none px-4 py-3 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all cursor-pointer ${
+                  isDarkMode ? "-pink-/30 -pink-/50" : "-pink-/60 -pink-"
                 }`}
               >
                 <option value={0}>0% OFF (No Discount)</option>
@@ -366,7 +366,7 @@ export default function ProductFormModal({
               placeholder="Enter detailed description of the SIM package (e.g. OTP verification support, roaming features, compatibility, delivery notes)..."
               value={productForm.description}
               onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-              className={`w-full text-xs font-medium rounded-none px-4 py-3 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all resize-y ${
+              className={`w-full text-xs font-medium rounded-none px-4 py-3 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all resize-y ${
                 isDarkMode
                   ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
                   : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
@@ -382,7 +382,7 @@ export default function ProductFormModal({
             <div className="space-y-2">
               {[0, 1, 2].map((idx) => (
                 <div key={idx} className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-none bg-[#E60000] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                  <span className="w-6 h-6 rounded-none bg-[#E11D74] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
                     ✓
                   </span>
                   <input
@@ -394,7 +394,7 @@ export default function ProductFormModal({
                       updated[idx] = e.target.value;
                       setFeaturePoints(updated);
                     }}
-                    className={`flex-1 text-xs font-semibold rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                    className={`flex-1 text-xs font-semibold rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all ${
                       isDarkMode
                         ? "bg-slate-800/80 border-slate-700 text-white placeholder:text-slate-500"
                         : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
@@ -437,11 +437,11 @@ export default function ProductFormModal({
                     placeholder="/uploads/my-sim.jpg or https://..."
                     value={productForm.image}
                     onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
-                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all ${
                       isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                     }`}
                   />
-                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                  <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md -pink-/25 active:scale-[0.98]">
                     {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -476,7 +476,7 @@ export default function ProductFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+              className="bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md -pink-/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
               <span>{saving ? "Saving..." : "Save Product"}</span>

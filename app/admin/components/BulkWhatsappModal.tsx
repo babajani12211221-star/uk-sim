@@ -42,7 +42,7 @@ export default function BulkWhatsappModal({
           isDarkMode ? "bg-[#111827] border-slate-800 text-white" : "bg-white border-slate-200 text-slate-900"
         }`}
       >
-        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E60000] to-[#CC0000] text-white flex items-center justify-between shrink-0">
+        <div className="p-5 sm:p-6 bg-gradient-to-r from-[#E11D74] to-[#C01561] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 text-white stroke-[2.2] shrink-0" />
             <h2 className="text-sm sm:text-base font-black">Bulk WhatsApp Broadcast ({selectedOrders.length} Customers)</h2>
@@ -59,13 +59,13 @@ export default function BulkWhatsappModal({
 
           <div>
             <label className="block text-[11px] font-extrabold uppercase text-slate-400 mb-1.5">
-              Broadcast Message Template (Use <code className="text-[#E60000] font-mono">{"{{Name}}"}</code> tag)
+              Broadcast Message Template (Use <code className="text-[#E11D74] font-mono">{"{{Name}}"}</code> tag)
             </label>
             <textarea
               rows={5}
               value={broadcastMessage}
               onChange={(e) => setBroadcastMessage(e.target.value)}
-              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -80,7 +80,7 @@ export default function BulkWhatsappModal({
             </button>
             <button
               onClick={handleSendBulk}
-              className="bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold px-6 py-2.5 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
+              className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold px-6 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Launch ({selectedOrders.length}) Broadcasts</span>

@@ -133,7 +133,7 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Article Not Found | UK SIMs Pakistan",
+      title: "Article Not Found | uk-sims.pk",
       description: "The requested SIM guide article could not be found.",
     };
   }
@@ -144,7 +144,7 @@ export async function generateMetadata({
     : `${siteUrl}${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`;
 
   return {
-    title: `${post.title} | UK SIMs Pakistan`,
+    title: `${post.title} | uk-sims.pk`,
     description: post.excerpt,
     keywords: [
       post.category,
@@ -161,7 +161,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       url: canonicalUrl,
-      siteName: "UK SIMs Pakistan",
+      siteName: "uk-sims.pk",
       type: "article",
       publishedTime: post.date,
       authors: [post.author],

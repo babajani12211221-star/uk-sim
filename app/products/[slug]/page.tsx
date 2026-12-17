@@ -222,7 +222,7 @@ export default function ProductDetailPage({
       availability: "https://schema.org/InStock",
       seller: {
         "@type": "Organization",
-        name: "UK SIMs Pakistan",
+        name: "uk-sims.pk",
       },
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
@@ -379,7 +379,7 @@ export default function ProductDetailPage({
                       <span className="text-base sm:text-lg text-slate-400 line-through font-medium">
                         Rs. {currentOriginal.toLocaleString()}
                       </span>
-                      <span className="bg-red-100 text-brand-red text-xs font-black px-2.5 py-1 rounded-md">
+                      <span className="-pink- text-brand-red text-xs font-black px-2.5 py-1 rounded-md">
                         {discountPercent}% OFF
                       </span>
                     </div>
@@ -404,7 +404,7 @@ export default function ProductDetailPage({
                         ]
                     ).map((feat, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                        <span className="w-4 h-4 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+                        <span className="w-4 h-4 rounded-full bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-xs">
                           <Check className="w-2.5 h-2.5 stroke-[3]" />
                         </span>
                         <span>{feat}</span>
@@ -450,7 +450,7 @@ export default function ProductDetailPage({
                     {/* Primary Order Button */}
                     <button
                       onClick={handleOrder}
-                      className="w-full btn-ripple bg-gradient-to-r from-brand-red to-brand-red-dark hover:from-brand-red-dark hover:to-red-800 text-white py-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl shadow-red-500/25 transition-all text-center cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full btn-ripple bg-gradient-to-r from-brand-red to-brand-red-dark hover:from-brand-red-dark hover:-pink- text-white py-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl -pink-/25 transition-all text-center cursor-pointer flex items-center justify-center gap-2"
                     >
                       BUY NOW - CASH ON DELIVERY
                     </button>

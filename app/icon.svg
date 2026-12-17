@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="ukRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F21818" />
-      <stop offset="100%" stop-color="#A80000" />
+    <linearGradient id="ukPinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E8B" />
+      <stop offset="100%" stop-color="#BE185D" />
     </linearGradient>
     <filter id="ringShadow" x="-15%" y="-15%" width="130%" height="130%">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.24"/>
     </filter>
   </defs>
 
-  <!-- Red Circle Backdrop -->
-  <circle cx="256" cy="256" r="244" fill="url(#ukRedGrad)" />
+  <!-- Pink Circle Backdrop -->
+  <circle cx="256" cy="256" r="244" fill="url(#ukPinkGrad)" />
 
   <!-- Subtle Modified White Open Ring (Tilted Accent) -->
   <g transform="rotate(-22 256 256)" filter="url(#ringShadow)">

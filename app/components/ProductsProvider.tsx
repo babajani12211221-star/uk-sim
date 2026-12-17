@@ -35,7 +35,7 @@ export const INITIAL_PRODUCTS: ProductItem[] = [
 🇬🇧 UK SIM
 🚚 پاکستان بھر میں ڈیلیوری
 
-🌐 Website: www.uksims.pk
+🌐 Website: www.uk-sims.pk
 
 🔥 آج ہی آرڈر کریں!
 

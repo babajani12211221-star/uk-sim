@@ -75,24 +75,24 @@ export default function AdminSidebar({
           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-none text-xs font-bold transition-all cursor-pointer relative outline-none focus:outline-none select-none ${isActive
               ? isDarkMode
                 ? "bg-slate-800 text-white shadow-xs font-black"
-                : "bg-red-50/90 text-[#E60000] shadow-2xs border border-red-200/60 font-black"
+                : "-pink-/90 text-[#E11D74] shadow-2xs border -pink-/60 font-black"
               : isDarkMode
-                ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
-                : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+                ? "text-slate-300 -pink-/30 -pink-"
+                : "text-slate-700 -pink-/70 hover:text-[#E11D74]"
             }`}
         >
           {isActive && (
-            <span className="absolute left-0 top-2 bottom-2 w-1.5 rounded-none bg-[#E60000]" />
+            <span className="absolute left-0 top-2 bottom-2 w-1.5 rounded-none bg-[#E11D74]" />
           )}
           <div className="flex items-center gap-3 min-w-0">
             {isActive ? (
-              <div className="w-7 h-7 rounded-none bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-7 h-7 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-xs">
                 <IconComponent className="w-4 h-4" />
               </div>
             ) : (
               <IconComponent className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
-                  ? "text-slate-400 group-hover:text-red-400"
-                  : "text-slate-500 group-hover:text-[#E60000]"
+                  ? "text-slate-400 group--pink-"
+                  : "text-slate-500 group-hover:text-[#E11D74]"
                 }`} />
             )}
             {!sidebarCollapsed && <span className="truncate">{label}</span>}
@@ -160,14 +160,14 @@ export default function AdminSidebar({
             /* Expanded Header: Logo + Optional mobile close button */
             <>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-none bg-[#E60000] text-white flex items-center justify-center font-black shadow-md shadow-red-600/30 shrink-0">
+                <div className="w-9 h-9 rounded-none bg-[#E11D74] text-white flex items-center justify-center font-black shadow-md -pink-/30 shrink-0">
                   <Wifi className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className={`text-lg font-black tracking-tight leading-none ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                     Vodafone
                   </h2>
-                  <span className="text-[9px] font-extrabold text-[#E60000] tracking-widest uppercase block mt-0.5">
+                  <span className="text-[9px] font-extrabold text-[#E11D74] tracking-widest uppercase block mt-0.5">
                     PAKISTAN HUB
                   </span>
                 </div>
@@ -250,7 +250,7 @@ export default function AdminSidebar({
             "catalog",
             "Manage SIM Catalog",
             Package,
-            <span className="bg-[#E60000] text-white text-[10px] font-black px-2 py-0.5 rounded-none">
+            <span className="bg-[#E11D74] text-white text-[10px] font-black px-2 py-0.5 rounded-none">
               {productsCount}
             </span>
           )}
@@ -286,13 +286,13 @@ export default function AdminSidebar({
             href="/"
             target="_blank"
             className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-none text-xs font-bold transition-all group outline-none focus:outline-none select-none ${isDarkMode
-                ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
-                : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+                ? "text-slate-300 -pink-/30 -pink-"
+                : "text-slate-700 -pink-/70 hover:text-[#E11D74]"
               }`}
           >
             <Globe className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
-                ? "text-slate-400 group-hover:text-red-400"
-                : "text-slate-500 group-hover:text-[#E60000]"
+                ? "text-slate-400 group--pink-"
+                : "text-slate-500 group-hover:text-[#E11D74]"
               }`} />
             {!sidebarCollapsed && <span>Live Storefront</span>}
           </Link>
@@ -301,13 +301,13 @@ export default function AdminSidebar({
           <button
             onClick={onLogout}
             className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-none text-xs font-bold transition-all cursor-pointer group outline-none focus:outline-none select-none ${isDarkMode
-                ? "text-slate-300 hover:bg-red-950/30 hover:text-red-400"
-                : "text-slate-700 hover:bg-red-50/70 hover:text-[#E60000]"
+                ? "text-slate-300 -pink-/30 -pink-"
+                : "text-slate-700 -pink-/70 hover:text-[#E11D74]"
               }`}
           >
             <LogOut className={`w-4 h-4 shrink-0 transition-colors ${isDarkMode
-                ? "text-slate-400 group-hover:text-red-400"
-                : "text-slate-500 group-hover:text-[#E60000]"
+                ? "text-slate-400 group--pink-"
+                : "text-slate-500 group-hover:text-[#E11D74]"
               }`} />
             {!sidebarCollapsed && <span>Logout</span>}
           </button>

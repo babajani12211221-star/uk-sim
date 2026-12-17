@@ -173,7 +173,7 @@ export async function POST(req: NextRequest): Promise<NextResponse<SubmitOrderSu
     while (!isUnique && attempts < 10) {
       attempts++;
       const randCode = Math.floor(1000 + Math.random() * 9000);
-      orderId = `VOD-${dateTag}-${randCode}`;
+      orderId = `UKS-${dateTag}-${randCode}`;
       if (isDatabaseConfigured) {
         try {
           const existing = await prisma.order.findFirst({ where: { orderNumber: orderId } });

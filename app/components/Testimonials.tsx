@@ -207,7 +207,7 @@ export default function Testimonials() {
               >
                 {/* Floating Profile Avatar Over Top Border */}
                 <div className="absolute -top-10 left-1/2 -translate-x-1/2">
-                  <div className="w-20 h-20 rounded-full p-0.5 bg-white border-2 border-[#E60000] shadow-[0_0_20px_rgba(230,0,0,0.35)] overflow-hidden">
+                  <div className="w-20 h-20 rounded-full p-0.5 bg-white border-2 border-[#E11D74] shadow-[0_0_20px_rgba(230,0,0,0.35)] overflow-hidden">
                     <img
                       src={activeReview.image}
                       alt={activeReview.name}
@@ -218,7 +218,7 @@ export default function Testimonials() {
 
                 {/* Double Quote Mark Icon */}
                 <div className="mt-3 mb-2 flex justify-center">
-                  <span className="text-[#E60000]/25 text-3xl font-serif leading-none select-none">
+                  <span className="text-[#E11D74]/25 text-3xl font-serif leading-none select-none">
                     &ldquo;&ldquo;
                   </span>
                 </div>
@@ -234,11 +234,11 @@ export default function Testimonials() {
                 </h3>
 
                 {/* Verified Customer Badge */}
-                <div className="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-[#E60000] tracking-widest uppercase">
+                <div className="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-[#E11D74] tracking-widest uppercase">
                   {/* Scalloped Red Verified Badge SVG */}
                   <svg viewBox="0 0 512 512" className="w-4 h-4 flex-shrink-0">
                     <path
-                      fill="#E60000"
+                      fill="#E11D74"
                       d="M512 256c0 30.1-13.6 57-35 75.1 7.2 28.7 1 59.8-17.1 82.2s-46.6 33-75.3 28.6c-18.1 21.4-45 35-75.1 35s-57-13.6-75.1-35c-28.7 4.4-57.2-6.2-75.3-28.6s-24.3-53.5-17.1-82.2c-21.4-18.1-35-45-35-75.1s13.6-57 35-75.1c-7.2-28.7-1-59.8 17.1-82.2s46.6-33 75.3-28.6c18.1-21.4 45-35 75.1-35s57 13.6 75.1 35c28.7-4.4 57.2 6.2 75.3 28.6s24.3 53.5 17.1 82.2c21.4 18.1 35 45 35 75.1z"
                     />
                     <path
@@ -263,7 +263,7 @@ export default function Testimonials() {
               onClick={() => setCurrent(idx)}
               className={`transition-all duration-300 rounded-full ${
                 current === idx
-                  ? "w-6 h-2 bg-[#E60000]"
+                  ? "w-6 h-2 bg-[#E11D74]"
                   : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
               }`}
               aria-label={`Go to slide ${idx + 1}`}

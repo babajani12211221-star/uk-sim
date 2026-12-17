@@ -80,7 +80,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           
           {/* Header Title Section */}
           <div className="text-center space-y-3 mb-10">
-            <span className="text-[11px] font-black uppercase tracking-widest text-[#E60000] bg-red-50 px-3.5 py-1 rounded-full border border-red-200/80 inline-block">
+            <span className="text-[11px] font-black uppercase tracking-widest text-[#E11D74] -pink- px-3.5 py-1 rounded-full border -pink-/80 inline-block">
               Vodafone &amp; International SIM Guides
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -104,7 +104,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     onClick={() => setActiveCategory(cat)}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                       isActive
-                        ? "bg-[#E60000] text-white shadow-md shadow-red-600/20"
+                        ? "bg-[#E11D74] text-white shadow-md -pink-/20"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
@@ -130,7 +130,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   placeholder="Search SIM guides, OTP tutorials..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-full pl-10 pr-4 py-2.5 text-xs font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all font-sans"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-full pl-10 pr-4 py-2.5 text-xs font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all font-sans"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-3 right-3 bg-[#E60000] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                      <span className="absolute top-3 right-3 bg-[#E11D74] text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
                         {post.category}
                       </span>
                     </div>
@@ -185,7 +185,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                         </span>
                       </div>
 
-                      <h3 className="text-base font-extrabold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#E60000] transition-colors">
+                      <h3 className="text-base font-extrabold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#E11D74] transition-colors">
                         <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                       </h3>
 
@@ -201,7 +201,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     </span>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="text-xs font-black text-[#E60000] hover:underline flex items-center gap-1 transition-all"
+                      className="text-xs font-black text-[#E11D74] hover:underline flex items-center gap-1 transition-all"
                     >
                       Read Article <ArrowRight className="w-3.5 h-3.5" />
                     </Link>

@@ -92,7 +92,7 @@ export default function StatsCounterStrip() {
                 key={stat.id}
                 className="flex flex-col items-center justify-center text-center px-4 py-1 space-y-0.5"
               >
-                <h3 className="text-2xl sm:text-3xl font-black text-[#E60000] tracking-tight leading-none">
+                <h3 className="text-2xl sm:text-3xl font-black text-[#E11D74] tracking-tight leading-none">
                   <CounterNumber
                     from={0}
                     to={stat.number}

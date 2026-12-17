@@ -122,7 +122,7 @@ export default function PhotoReviews() {
   return (
     <section className="py-16 sm:py-20 md:py-24 bg-[#F1F3F7] text-slate-900 relative overflow-hidden border-y border-slate-200/70 font-sans select-none">
       {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-red-500/5 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] -pink-/5 blur-[120px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-8 sm:mb-10">
         {/* Header */}
@@ -205,7 +205,7 @@ export default function PhotoReviews() {
 
                   {/* Bottom Content overlay */}
                   <div className="absolute bottom-5 left-5 right-5 z-10 text-white space-y-1 pointer-events-none">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white px-2.5 py-0.5 rounded-md inline-block shadow-xs">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider -pink- text-white px-2.5 py-0.5 rounded-md inline-block shadow-xs">
                       {item.location}
                     </span>
                     <h3 className="text-base font-extrabold tracking-tight leading-snug text-white">

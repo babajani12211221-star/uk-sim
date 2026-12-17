@@ -156,7 +156,7 @@ export default function BlogFormModal({
         {/* Header */}
         <div className={`p-5 sm:p-6 border-b flex items-center justify-between shrink-0 ${isDarkMode ? "border-slate-800" : "border-slate-100"}`}>
           <div className="flex items-center gap-3">
-            <FileText className="w-7 h-7 sm:w-8 sm:h-8 text-[#E60000] stroke-[2.2] shrink-0" />
+            <FileText className="w-7 h-7 sm:w-8 sm:h-8 text-[#E11D74] stroke-[2.2] shrink-0" />
             <div>
               <h2 className={`text-lg sm:text-xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                 {editingArticle ? "Edit Blog Article" : "Upload New Blog Article"}
@@ -195,7 +195,7 @@ export default function BlogFormModal({
               placeholder="e.g. Official Vodafone UK SIM Card in Pakistan (2026)..."
               value={blogForm.title}
               onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })}
-              className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -219,7 +219,7 @@ export default function BlogFormModal({
                     setBlogForm((prev) => ({ ...prev, category: val }));
                   }
                 }}
-                className={`w-full border rounded-none px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-bold focus:outline-none focus:border-[#E11D74] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               >
@@ -238,10 +238,10 @@ export default function BlogFormModal({
                     placeholder="Type custom category name..."
                     value={customCategoryText}
                     onChange={(e) => setCustomCategoryText(e.target.value)}
-                    className={`w-full border rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E60000] animate-in fade-in slide-in-from-top-1 ${
+                    className={`w-full border rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E11D74] animate-in fade-in slide-in-from-top-1 ${
                       isDarkMode
                         ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
-                        : "bg-white border-red-300 text-slate-900 placeholder-slate-400 shadow-xs"
+                        : "bg-white -pink- text-slate-900 placeholder-slate-400 shadow-xs"
                     }`}
                   />
                 </div>
@@ -258,7 +258,7 @@ export default function BlogFormModal({
                 placeholder="e.g. Vodafone SIM Desk"
                 value={blogForm.author}
                 onChange={(e) => setBlogForm({ ...blogForm, author: e.target.value })}
-                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -273,7 +273,7 @@ export default function BlogFormModal({
                 placeholder="e.g. 8 min read"
                 value={blogForm.readTime}
                 onChange={(e) => setBlogForm({ ...blogForm, readTime: e.target.value })}
-                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+                className={`w-full border rounded-none px-4 py-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                   isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                 }`}
               />
@@ -312,11 +312,11 @@ export default function BlogFormModal({
                     placeholder="/uploads/... or /vodafone/... or https://..."
                     value={blogForm.coverImage}
                     onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
-                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E60000] focus:ring-2 focus:ring-red-500/10 shadow-2xs transition-all ${
+                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all ${
                       isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                     }`}
                   />
-                  <label className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-red-600/25 active:scale-[0.98]">
+                  <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md -pink-/25 active:scale-[0.98]">
                     {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -347,7 +347,7 @@ export default function BlogFormModal({
               placeholder="Brief 1-2 sentence overview of the article..."
               value={blogForm.excerpt}
               onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })}
-              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -363,7 +363,7 @@ export default function BlogFormModal({
               placeholder="Write your article content here..."
               value={blogForm.content}
               onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })}
-              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -383,7 +383,7 @@ export default function BlogFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="bg-gradient-to-r from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md shadow-red-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+              className="bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md -pink-/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
               <span>{saving ? "Publishing..." : (blogForm.id ? "Update Article" : "Publish Article")}</span>

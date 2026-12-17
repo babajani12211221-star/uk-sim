@@ -10,8 +10,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 pb-12">
           {/* Column 1: Brand Info */}
           <div>
-            <h3 className="text-xl font-bold text-red-500 mb-4">
-              UK SIMs Pakistan
+            <h3 className="text-xl font-bold -pink- mb-4">
+              uk-sims.pk
             </h3>
             <p className="text-white/60 text-sm max-w-xs mb-6 leading-relaxed">
               Independent third-party reseller of original UK &amp; USA SIM cards in Pakistan. Helping
@@ -20,7 +20,7 @@ export default function Footer() {
             {/* Social Buttons */}
             <div className="flex items-center gap-3 mt-5">
               <a
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
                 href="#"
                 aria-label="Instagram"
               >
@@ -33,7 +33,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
                 href="#"
                 aria-label="Facebook"
               >
@@ -46,7 +46,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E60000] hover:border-[#E60000] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-slate-400 hover:bg-[#E11D74] hover:border-[#E11D74] hover:text-white hover:-translate-y-[1px] transition-all duration-300 group social-btn"
                 href="#"
                 aria-label="X Twitter"
               >
@@ -118,19 +118,19 @@ export default function Footer() {
 
         {/* GIANT CENTER WATERMARK TEXT */}
         <div className="py-8 my-4 text-center overflow-hidden select-none">
-          <h2 className="text-6xl sm:text-8xl md:text-[130px] lg:text-[150px] font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#E60000] via-[#CC0000]/80 to-[#880000]/40 opacity-90 leading-none drop-shadow-2xl">
-            UK SIMS PK
+          <h2 className="text-6xl sm:text-8xl md:text-[130px] lg:text-[150px] font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#E11D74] via-[#C01561]/80 to-[#701A3C]/40 opacity-90 leading-none drop-shadow-2xl">
+            UK-SIMS.PK
           </h2>
         </div>
 
         {/* Reseller Legal Disclaimer Banner */}
         <div className="my-6 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-400 leading-relaxed text-center max-w-4xl mx-auto">
-          <span className="font-semibold text-slate-300">Legal Disclaimer:</span> uksims.pk is an independent third-party reseller of overseas physical SIM cards in Pakistan. We are not officially affiliated with, endorsed by, sponsored by, or an official representative of Vodafone Group Plc, T-Mobile US, or any telecom network operator. All product names, logos, and trademarks belong to their respective owners.
+          <span className="font-semibold text-slate-300">Legal Disclaimer:</span> uk-sims.pk is an independent third-party reseller of overseas physical SIM cards in Pakistan. We are not officially affiliated with, endorsed by, sponsored by, or an official representative of Vodafone Group Plc, T-Mobile US, or any telecom network operator. All product names, logos, and trademarks belong to their respective owners.
         </div>
 
         {/* Bottom Copyright Bar */}
         <div className="border-t border-white/10 pt-6 flex items-center justify-center text-xs text-white/40">
-          <p>© 2026 UK SIMs Pakistan. All rights reserved.</p>
+          <p>© 2026 uk-sims.pk. All rights reserved.</p>
         </div>
       </div>
     </footer>

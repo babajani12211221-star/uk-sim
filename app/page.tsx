@@ -123,7 +123,7 @@ const productSchemaVodafone = {
     availability: "https://schema.org/InStock",
     seller: {
       "@type": "Organization",
-      name: "UK SIMs Pakistan",
+      name: "uk-sims.pk",
     },
     hasMerchantReturnPolicy: merchantReturnPolicy,
     shippingDetails: shippingDetails,
@@ -173,7 +173,7 @@ const productSchemaTikTok = {
     availability: "https://schema.org/InStock",
     seller: {
       "@type": "Organization",
-      name: "UK SIMs Pakistan",
+      name: "uk-sims.pk",
     },
     hasMerchantReturnPolicy: merchantReturnPolicy,
     shippingDetails: shippingDetails,

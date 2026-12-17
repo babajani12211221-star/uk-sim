@@ -235,7 +235,7 @@ function ProductsContent() {
               {/* Header */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <h3 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[#E60000]" />
+                  <SlidersHorizontal className="w-4 h-4 text-[#E11D74]" />
                   Filter Options
                 </h3>
                 {(selectedCategory !== "all" || searchQuery || bestSellersOnly || selectedRating > 0 || priceMax < 20000) && (
@@ -260,7 +260,7 @@ function ProductsContent() {
                     placeholder="Search SIM packages..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-xs font-medium focus:outline-none focus:bg-white focus:border-red-600 transition-all"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-8 py-2 text-xs font-medium focus:outline-none focus:bg-white -pink- transition-all"
                   />
                   {searchQuery && (
                     <button
@@ -297,12 +297,12 @@ function ProductsContent() {
                         key={cat.id}
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`flex items-center justify-between text-xs font-medium px-3 py-2 rounded-xl transition-all cursor-pointer ${isSelected
-                            ? "bg-red-50 text-[#E60000] font-extrabold border border-red-200 shadow-2xs"
+                            ? "-pink- text-[#E11D74] font-extrabold border -pink- shadow-2xs"
                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                           }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${isSelected ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300 bg-white"
+                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${isSelected ? "bg-[#E11D74] border-[#E11D74] text-white" : "border-slate-300 bg-white"
                             }`}>
                             {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                           </div>
@@ -323,7 +323,7 @@ function ProductsContent() {
                   <h4 className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
                     Price Range
                   </h4>
-                  <span className="text-xs font-extrabold text-[#E60000] bg-red-50 px-2 py-0.5 rounded-md border border-red-200">
+                  <span className="text-xs font-extrabold text-[#E11D74] -pink- px-2 py-0.5 rounded-md border -pink-">
                     Rs. 2,000 - Rs. {priceMax.toLocaleString()}
                   </span>
                 </div>
@@ -334,7 +334,7 @@ function ProductsContent() {
                   step="500"
                   value={priceMax}
                   onChange={(e) => setPriceMax(Number(e.target.value))}
-                  className="w-full accent-[#E60000] cursor-pointer h-1.5 bg-slate-200 rounded-lg"
+                  className="w-full accent-[#E11D74] cursor-pointer h-1.5 bg-slate-200 rounded-lg"
                 />
                 <div className="flex items-center justify-between text-[10px] font-bold text-slate-400">
                   <span>Rs. 2,000</span>
@@ -387,7 +387,7 @@ function ProductsContent() {
                   onClick={() => setBestSellersOnly(!bestSellersOnly)}
                   className="flex items-center gap-2.5 text-xs text-slate-700 font-semibold cursor-pointer px-1 py-1"
                 >
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${bestSellersOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
+                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${bestSellersOnly ? "bg-[#E11D74] border-[#E11D74] text-white" : "border-slate-300"
                     }`}>
                     {bestSellersOnly && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
@@ -404,7 +404,7 @@ function ProductsContent() {
                   onClick={() => setInStockOnly(!inStockOnly)}
                   className="flex items-center gap-2.5 text-xs text-slate-700 font-semibold cursor-pointer px-1 py-1"
                 >
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${inStockOnly ? "bg-[#E60000] border-[#E60000] text-white" : "border-slate-300"
+                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${inStockOnly ? "bg-[#E11D74] border-[#E11D74] text-white" : "border-slate-300"
                     }`}>
                     {inStockOnly && <Check className="w-3 h-3 stroke-[3]" />}
                   </div>
@@ -423,25 +423,25 @@ function ProductsContent() {
 
                   {/* Active Filter Pills (matching design in mockup image) */}
                   {selectedCategory !== "all" && (
-                    <span className="bg-[#E60000] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
+                    <span className="bg-[#E11D74] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
                       Category: {selectedCategory}
                       <X className="w-3 h-3 cursor-pointer hover:opacity-80" onClick={() => setSelectedCategory("all")} />
                     </span>
                   )}
                   {bestSellersOnly && (
-                    <span className="bg-[#E60000] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
+                    <span className="bg-[#E11D74] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
                       Best Seller
                       <X className="w-3 h-3 cursor-pointer hover:opacity-80" onClick={() => setBestSellersOnly(false)} />
                     </span>
                   )}
                   {inStockOnly && (
-                    <span className="bg-[#E60000] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
+                    <span className="bg-[#E11D74] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
                       In Stock
                       <X className="w-3 h-3 cursor-pointer hover:opacity-80" onClick={() => setInStockOnly(false)} />
                     </span>
                   )}
                   {priceMax < 20000 && (
-                    <span className="bg-[#E60000] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
+                    <span className="bg-[#E11D74] text-white px-3 py-1 rounded-md text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs">
                       Price: ≤ Rs.{priceMax.toLocaleString()}
                       <X className="w-3 h-3 cursor-pointer hover:opacity-80" onClick={() => setPriceMax(20000)} />
                     </span>
@@ -510,7 +510,7 @@ function ProductsContent() {
                             {/* Top-Left Discount Pill Badge (Matches design in mockup image) */}
                             {discountPercent > 0 && (
                               <div className="absolute top-3 left-3 z-10">
-                                <span className="bg-[#E60000] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                                <span className="bg-[#E11D74] text-white text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
                                   {discountPercent}% OFF
                                 </span>
                               </div>
@@ -521,10 +521,10 @@ function ProductsContent() {
                               <button
                                 onClick={(e) => handleToggleWishlist(product, e)}
                                 title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 hover:text-red-500 transition-all cursor-pointer"
+                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 -pink- transition-all cursor-pointer"
                               >
                                 <Heart
-                                  className={`w-4 h-4 transition-colors ${isWishlisted ? "text-red-600 fill-red-600" : "text-slate-700"
+                                  className={`w-4 h-4 transition-colors ${isWishlisted ? "-pink- fill-red-600" : "text-slate-700"
                                     }`}
                                 />
                               </button>
@@ -532,7 +532,7 @@ function ProductsContent() {
                               <button
                                 onClick={() => setQuickViewProduct(product)}
                                 title="Quick View"
-                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 -pink- transition-colors cursor-pointer"
                               >
                                 <Eye className="w-4 h-4" />
                               </button>
@@ -540,7 +540,7 @@ function ProductsContent() {
                               <button
                                 onClick={() => handleAddToCart(product)}
                                 title="Quick Add to Cart"
-                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md shadow-sm border border-slate-200 flex items-center justify-center text-slate-700 -pink- transition-colors cursor-pointer"
                               >
                                 <ShoppingCart className="w-4 h-4" />
                               </button>
@@ -560,14 +560,14 @@ function ProductsContent() {
 
                           {/* Product Title */}
                           <Link href={`/products/${product.id}`}>
-                            <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#E60000] transition-colors cursor-pointer">
+                            <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug mb-2 line-clamp-2 group-hover:text-[#E11D74] transition-colors cursor-pointer">
                               {product.name}
                             </h3>
                           </Link>
 
                           {/* Prices */}
                           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold mb-4">
-                            <span className="text-[#E60000] font-black text-sm sm:text-base">
+                            <span className="text-[#E11D74] font-black text-sm sm:text-base">
                               Rs.{product.price.toLocaleString()}.00
                             </span>
                             <span className="text-slate-400 line-through font-medium text-xs">
@@ -587,7 +587,7 @@ function ProductsContent() {
 
                             <button
                               onClick={() => openCheckout(product.name, product.price, product.image, product.category, product.id)}
-                              className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold py-2 px-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
+                              className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold py-2 px-2 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
                             >
                               <span className="truncate">Buy Now</span>
                             </button>
@@ -604,7 +604,7 @@ function ProductsContent() {
                 <button className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer">
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <button className="w-8 h-8 rounded-full bg-[#E60000] text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
+                <button className="w-8 h-8 rounded-full bg-[#E11D74] text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
                   1
                 </button>
                 <button className="w-8 h-8 rounded-full border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center hover:bg-slate-50 cursor-pointer">
@@ -663,7 +663,7 @@ function ProductsContent() {
               <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Price</span>
-                  <span className="text-xl font-bold text-[#E60000]">
+                  <span className="text-xl font-bold text-[#E11D74]">
                     Rs. {quickViewProduct.price.toLocaleString()}.00
                   </span>
                 </div>

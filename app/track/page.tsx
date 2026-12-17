@@ -176,7 +176,7 @@ function TrackContent() {
           <button
             onClick={() => handleTrack()}
             disabled={loading}
-            className="bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-md shadow-red-600/20 cursor-pointer uppercase tracking-wider flex items-center gap-2 shrink-0 disabled:opacity-50"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-md -pink-/20 cursor-pointer uppercase tracking-wider flex items-center gap-2 shrink-0 disabled:opacity-50"
           >
             {loading ? (
               <RefreshCw className="w-4 h-4 animate-spin" />
@@ -204,7 +204,7 @@ function TrackContent() {
                   {/* Order Overview Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
                     <div>
-                      <span className="text-[10px] font-black uppercase text-[#E60000] tracking-widest block mb-1">
+                      <span className="text-[10px] font-black uppercase text-[#E11D74] tracking-widest block mb-1">
                         CONFIRMED SIM ORDER
                       </span>
                       <h2 className="text-2xl font-black text-slate-900">
@@ -255,7 +255,7 @@ function TrackContent() {
                           style={{
                             width: `${((getStepIndex(foundOrder.status) - 1) / 3) * 100}%`,
                           }}
-                          className="h-full bg-[#E60000] transition-all duration-500 rounded-full"
+                          className="h-full bg-[#E11D74] transition-all duration-500 rounded-full"
                         />
                       </div>
 
@@ -273,7 +273,7 @@ function TrackContent() {
                             <div
                               className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                                 isCompleted
-                                  ? "bg-[#E60000] text-white shadow-md shadow-red-600/30 ring-4 ring-red-100"
+                                  ? "bg-[#E11D74] text-white shadow-md -pink-/30 ring-4 -pink-"
                                   : "bg-white text-slate-400 border-2 border-slate-200"
                               }`}
                             >
@@ -303,7 +303,7 @@ function TrackContent() {
                       <h4 className="font-extrabold text-slate-900 text-sm">{foundOrder.customerName}</h4>
                       <p className="text-slate-600 font-semibold">{foundOrder.phone}</p>
                       <p className="text-slate-700">{foundOrder.address}</p>
-                      <span className="text-xs font-bold text-[#E60000] block pt-1">
+                      <span className="text-xs font-bold text-[#E11D74] block pt-1">
                         📍 {foundOrder.city}, Pakistan
                       </span>
                     </div>

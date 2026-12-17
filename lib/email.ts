@@ -50,14 +50,14 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
 </head>
 <body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#334155;">
   <div style="max-width:760px;width:100%;margin:32px auto;background-color:#ffffff;border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);border:1px solid #e2e8f0;">
-    <div style="background:#E60000;height:5px;width:100%;"></div>
+    <div style="background:#E11D74;height:5px;width:100%;"></div>
     
     <div style="padding:36px 44px 24px;border-bottom:1px solid #f1f5f9;">
       <table style="width:100%;border-collapse:collapse;">
         <tr>
           <td>
-            <div style="color:#E60000;font-weight:700;font-size:13px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;">
-              UK SIMs Pakistan
+            <div style="color:#E11D74;font-weight:700;font-size:13px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;">
+              uk-sims.pk
             </div>
             <h1 style="margin:0;font-size:22px;font-weight:700;color:#0f172a;">
               New Order Received
@@ -80,13 +80,13 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
         <table style="width:100%;border-collapse:collapse;">
           <tr>
             <td style="vertical-align:top;">
-              <div style="font-size:11px;font-weight:700;color:#E60000;text-transform:uppercase;margin-bottom:4px;">
+              <div style="font-size:11px;font-weight:700;color:#E11D74;text-transform:uppercase;margin-bottom:4px;">
                 ${itemCarrier}
               </div>
               <div style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.4;margin-bottom:8px;">
                 ${itemName}
               </div>
-              <div style="font-size:18px;font-weight:800;color:#E60000;">
+              <div style="font-size:18px;font-weight:800;color:#E11D74;">
                 ${formattedPrice} <span style="font-size:12px;color:#64748b;font-weight:500;">(Cash on Delivery)</span>
               </div>
             </td>
@@ -127,7 +127,7 @@ export function buildOrderEmailHtml(data: OrderEmailData): string {
     </div>
 
     <div style="padding:22px 40px;background:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;font-size:12px;color:#94a3b8;">
-      UK SIMs Pakistan • Automated Dispatch System
+      uk-sims.pk • Automated Dispatch System
     </div>
   </div>
 </body>
@@ -170,7 +170,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
       const html = buildOrderEmailHtml(orderData);
 
       await transporter.sendMail({
-        from: `UK SIMs Pakistan <${gmailUser}>`,
+        from: `uk-sims.pk <${gmailUser}>`,
         to: recipientList.join(", "),
         subject: emailSubject,
         html,
@@ -194,7 +194,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
         const html = buildOrderEmailHtml(orderData);
 
         await fallbackTransporter.sendMail({
-          from: `UK SIMs Pakistan <${gmailUser}>`,
+          from: `uk-sims.pk <${gmailUser}>`,
           to: recipientList.join(", "),
           subject: emailSubject,
           html,
@@ -210,7 +210,7 @@ export async function sendOrderConfirmationEmail(orderData: OrderEmailData): Pro
   // 2. Try Resend API if RESEND_API_KEY is configured
   if (resendApiKey) {
     try {
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "UK SIMs Pakistan <orders@resend.dev>";
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "uk-sims.pk <orders@resend.dev>";
       const resend = new Resend(resendApiKey);
       const emailSubject = `📦 New SIM Order #${orderData.orderId} - ${orderData.customerName} (${orderData.city})`;
       const html = buildOrderEmailHtml(orderData);
@@ -249,9 +249,9 @@ export async function sendOtpEmailResend(email: string, otp: string): Promise<bo
 <head><meta charset="utf-8"></head>
 <body style="font-family:sans-serif;background:#f1f5f9;padding:20px;">
   <div style="max-width:500px;margin:0 auto;background:#fff;padding:30px;border-radius:16px;">
-    <h2 style="color:#E60000;">Admin Password Reset</h2>
+    <h2 style="color:#E11D74;">Admin Password Reset</h2>
     <p>Use verification code below to reset your password:</p>
-    <div style="font-size:32px;font-weight:900;letter-spacing:6px;color:#E60000;margin:20px 0;">${otp}</div>
+    <div style="font-size:32px;font-weight:900;letter-spacing:6px;color:#E11D74;margin:20px 0;">${otp}</div>
     <p style="font-size:12px;color:#64748b;">Valid for 10 minutes.</p>
   </div>
 </body>

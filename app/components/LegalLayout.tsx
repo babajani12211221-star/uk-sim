@@ -17,7 +17,7 @@ export function UL({ children }: { children: ReactNode }) {
 export function LI({ children }: { children: ReactNode }) {
   return (
     <li className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#E60000] mt-[7px] shrink-0" />
+      <span className="w-1.5 h-1.5 rounded-full bg-[#E11D74] mt-[7px] shrink-0" />
       <span>{children}</span>
     </li>
   );
@@ -71,9 +71,9 @@ export default function LegalLayout({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Card */}
         <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E60000] via-[#EA0089] to-[#E60000]" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E11D74] via-[#EA0089] to-[#E11D74]" />
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 bg-red-50 text-[#E60000] border border-red-200 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 -pink- text-[#E11D74] border -pink- px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
               <FileText className="w-3 h-3" /> {badge}
             </span>
             <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-500 border border-slate-200 px-3 py-1 rounded-full text-[10px] font-bold">
@@ -93,7 +93,7 @@ export default function LegalLayout({
           <aside className="lg:col-span-3 lg:sticky lg:top-28">
             <div className="bg-white border border-slate-200/80 rounded-3xl p-5 shadow-2xs">
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-                <List className="w-4 h-4 text-[#E60000]" /> Table of Contents
+                <List className="w-4 h-4 text-[#E11D74]" /> Table of Contents
               </h4>
               <ul className="space-y-1">
                 {sections.map((s, i) => (
@@ -102,11 +102,11 @@ export default function LegalLayout({
                       href={`#${s.id}`}
                       className={`block text-xs font-bold px-3 py-2 rounded-xl transition-all ${
                         activeId === s.id
-                          ? "bg-red-50 text-[#E60000] border border-red-200"
+                          ? "-pink- text-[#E11D74] border -pink-"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
                       }`}
                     >
-                      <span className="inline-flex w-5 text-[#E60000]/70 font-black">
+                      <span className="inline-flex w-5 text-[#E11D74]/70 font-black">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {s.title}
@@ -132,7 +132,7 @@ export default function LegalLayout({
                 className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs scroll-mt-32"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#E60000] text-white flex items-center justify-center text-sm font-black shrink-0 shadow-md shadow-red-600/20">
+                  <div className="w-10 h-10 rounded-2xl bg-[#E11D74] text-white flex items-center justify-center text-sm font-black shrink-0 shadow-md -pink-/20">
                     {i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -146,7 +146,7 @@ export default function LegalLayout({
             ))}
 
             {/* Contact CTA */}
-            <div className="bg-gradient-to-r from-[#E60000] to-[#CC0000] rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-red-600/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#E11D74] to-[#C01561] rounded-3xl p-6 sm:p-8 text-white shadow-lg -pink-/20 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="text-base sm:text-lg font-black tracking-tight">
                   Questions about this document?
@@ -157,7 +157,7 @@ export default function LegalLayout({
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 bg-white text-[#E60000] text-xs font-black px-5 py-3 rounded-full hover:bg-red-50 transition-all shadow-md shrink-0"
+                className="inline-flex items-center gap-2 bg-white text-[#E11D74] text-xs font-black px-5 py-3 rounded-full -pink- transition-all shadow-md shrink-0"
               >
                 Browse Products <ArrowUpRight className="w-4 h-4" />
               </Link>

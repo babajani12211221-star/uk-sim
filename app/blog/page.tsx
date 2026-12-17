@@ -9,7 +9,7 @@ export const revalidate = 60; // Incremental Static Regeneration (ISR) cache 60s
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Overseas SIM Guides & OTP Verification Tutorials | UK SIMs Pakistan",
+  title: "Overseas SIM Guides & OTP Verification Tutorials | uk-sims.pk",
   description:
     "Learn how to activate TikTok Live streaming in Pakistan, receive Wise / PayPal OTPs, and verify UK bank accounts using genuine Vodafone UK & T-Mobile USA SIM cards.",
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description:
       "Step-by-step guides for enabling TikTok Live, UK bank OTPs, and US PayPal verification in Pakistan.",
     url: `${siteUrl}/blog`,
-    siteName: "UK SIMs Pakistan",
+    siteName: "uk-sims.pk",
     type: "website",
   },
 };

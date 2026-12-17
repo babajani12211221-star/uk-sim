@@ -65,13 +65,13 @@ interface CarrierTheme {
 }
 
 const defaultTheme: CarrierTheme = {
-  primaryColor: "#E60000",
-  badgeBg: "bg-red-50",
-  badgeText: "text-red-600",
-  badgeBorder: "border-red-200/60",
-  btnGradient: "from-[#E60000] to-[#CC0000] hover:from-[#CC0000] hover:to-[#B30000]",
-  btnShadow: "shadow-red-500/25",
-  accentBorder: "border-red-600 ring-2 ring-red-600/30",
+  primaryColor: "#E11D74",
+  badgeBg: "-pink-",
+  badgeText: "-pink-",
+  badgeBorder: "-pink-/60",
+  btnGradient: "from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D]",
+  btnShadow: "-pink-/25",
+  accentBorder: "-pink- ring-2 -pink-/30",
 };
 
 function getCarrierTheme(carrierStr: string): CarrierTheme {
@@ -318,7 +318,7 @@ export default function ProductCard({
                     >
                       {isCardMuted ? (
                         <>
-                          <VolumeX className="w-3.5 h-3.5 text-red-400" />
+                          <VolumeX className="w-3.5 h-3.5 -pink-" />
                           <span>Muted</span>
                         </>
                       ) : (
@@ -372,7 +372,7 @@ export default function ProductCard({
                             <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950" />
                           )}
                           <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                            <div className="w-7 h-7 rounded-full bg-[#E60000] text-white flex items-center justify-center shadow-md">
+                            <div className="w-7 h-7 rounded-full bg-[#E11D74] text-white flex items-center justify-center shadow-md">
                               <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                             </div>
                           </div>
@@ -420,7 +420,7 @@ export default function ProductCard({
               <span
                 className={`text-[10px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-full shadow-2xs ${
                   isStock
-                    ? "bg-red-50/90 text-[#E60000] border border-red-200/80"
+                    ? "-pink-/90 text-[#E11D74] border -pink-/80"
                     : "bg-slate-100 text-slate-600 border border-slate-200"
                 }`}
               >
@@ -460,7 +460,7 @@ export default function ProductCard({
                   ]
               ).map((feat, idx) => (
                 <li key={idx} className="flex items-center gap-2 text-xs md:text-sm font-semibold text-slate-700">
-                  <span className="w-4 h-4 rounded-full bg-[#E60000] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <span className="w-4 h-4 rounded-full bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </span>
                   <span>{feat}</span>

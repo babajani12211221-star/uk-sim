@@ -51,7 +51,7 @@ export default function WhatsAppView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <MessageCircle className="w-6 h-6 text-[#E60000] shrink-0" />
+            <MessageCircle className="w-6 h-6 text-[#E11D74] shrink-0" />
             <span>WhatsApp Dispatch &amp; Customer Console</span>
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -67,7 +67,7 @@ export default function WhatsAppView({
         }`}>
           <div className="flex items-center justify-between">
             <h3 className={`text-sm font-black flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-              <Users className="w-4 h-4 text-[#E60000]" /> Select Customer
+              <Users className="w-4 h-4 text-[#E11D74]" /> Select Customer
             </h3>
             <span className="text-[10px] font-bold text-slate-400">
               {orders.length} Active Orders
@@ -81,7 +81,7 @@ export default function WhatsAppView({
               placeholder="Search customer by name, phone, or order ID..."
               value={waSearchQuery}
               onChange={(e) => setWaSearchQuery(e.target.value)}
-              className={`w-full border rounded-none pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none pl-10 pr-4 py-2 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200/80 text-slate-900"
               }`}
             />
@@ -107,7 +107,7 @@ export default function WhatsAppView({
                     }}
                     className={`p-3 rounded-none border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? "bg-red-50/70 border-red-200 ring-2 ring-red-500/20 shadow-2xs"
+                        ? "-pink-/70 -pink- ring-2 -pink-/20 shadow-2xs"
                         : isDarkMode
                           ? "bg-slate-800/80 border-slate-700/80 hover:bg-slate-700/80"
                           : "bg-slate-50/60 hover:bg-slate-100/80 border-slate-200/80"
@@ -115,7 +115,7 @@ export default function WhatsAppView({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 ${
-                        isSelected ? "bg-[#E60000] text-white shadow-xs" : "bg-red-100/80 text-[#E60000]"
+                        isSelected ? "bg-[#E11D74] text-white shadow-xs" : "-pink-/80 text-[#E11D74]"
                       }`}>
                         {order.customerName.charAt(0)}
                       </div>
@@ -140,7 +140,7 @@ export default function WhatsAppView({
           isDarkMode ? "bg-[#1F2937] border-slate-800 text-white" : "bg-white border-slate-200/80 text-slate-900"
         }`}>
           <h3 className={`text-sm font-black flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <MessageCircle className="w-4 h-4 text-[#E60000]" /> Compose Dispatch Message
+            <MessageCircle className="w-4 h-4 text-[#E11D74]" /> Compose Dispatch Message
           </h3>
 
           <div className="space-y-3 text-xs">
@@ -156,7 +156,7 @@ export default function WhatsAppView({
                   onClick={() => setWaMessageType(t.id)}
                   className={`px-3 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                     waMessageType === t.id
-                      ? "bg-[#E60000] text-white border-[#E60000]"
+                      ? "bg-[#E11D74] text-white border-[#E11D74]"
                       : isDarkMode
                         ? "bg-slate-800 text-slate-300 border-slate-700"
                         : "bg-slate-100 text-slate-700 border-slate-200"
@@ -174,7 +174,7 @@ export default function WhatsAppView({
                 setWaMessageType("custom");
                 setWaCustomText(e.target.value);
               }}
-              className={`w-full border rounded-none p-3.5 text-xs font-medium focus:outline-none focus:border-[#E60000] ${
+              className={`w-full border rounded-none p-3.5 text-xs font-medium focus:outline-none focus:border-[#E11D74] ${
                 isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
               }`}
             />
@@ -183,7 +183,7 @@ export default function WhatsAppView({
             <div className="space-y-2 pt-2">
               <div className="flex items-center justify-between">
                 <span className={`text-xs font-black uppercase tracking-wider flex items-center gap-1.5 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-                  <MessageCircle className="w-4 h-4 text-[#E60000]" /> Live WhatsApp Customer Preview
+                  <MessageCircle className="w-4 h-4 text-[#E11D74]" /> Live WhatsApp Customer Preview
                 </span>
                 <span className="text-[10px] font-extrabold text-slate-500 dark:text-slate-400">
                   Customer: {waSelectedOrder?.customerName || waCustomerName}
@@ -218,7 +218,7 @@ export default function WhatsAppView({
                 }}
                 className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 text-xs font-bold rounded-none border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center gap-1.5"
               >
-                {waCopied ? <Check className="w-4 h-4 text-[#E60000]" /> : <Copy className="w-4 h-4 text-slate-500" />}
+                {waCopied ? <Check className="w-4 h-4 text-[#E11D74]" /> : <Copy className="w-4 h-4 text-slate-500" />}
                 <span>{waCopied ? "Copied!" : "Copy Text"}</span>
               </button>
             </div>

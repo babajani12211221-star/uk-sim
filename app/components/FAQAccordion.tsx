@@ -64,7 +64,7 @@ export default function FAQAccordion() {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className={`bg-white rounded-3xl transition-all duration-300 overflow-hidden border ${
                   isOpen
-                    ? "border-red-200 shadow-lg shadow-red-500/5 ring-1 ring-red-100"
+                    ? "-pink- shadow-lg -pink-/5 ring-1 -pink-"
                     : "border-transparent shadow-xs hover:border-gray-200"
                 }`}
               >
@@ -82,7 +82,7 @@ export default function FAQAccordion() {
                     className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
                       isOpen
                         ? "bg-gray-100 text-gray-800"
-                        : "bg-[#0F172A] text-white hover:bg-[#E60000]"
+                        : "bg-[#0F172A] text-white hover:bg-[#E11D74]"
                     }`}
                   >
                     {isOpen ? (

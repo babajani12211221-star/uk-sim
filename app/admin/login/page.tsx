@@ -108,14 +108,14 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
       {/* Ambient Red Background Accent */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-red-500/10 rounded-none blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 -pink-/10 rounded-none blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full bg-white border border-slate-200/80 rounded-none p-8 sm:p-10 shadow-xl relative z-10 space-y-6">
         {/* Header Branding */}
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             {mode === "login"
-              ? "UK SIMs Pakistan Admin"
+              ? "uk-sims.pk Admin"
               : mode === "forgot"
               ? "Reset Admin Password"
               : "Enter OTP Verification"}
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
         </div>
 
         {errorMsg && (
-          <div className="p-4 rounded-none bg-red-50 border border-red-200 text-[#E60000] text-xs font-bold animate-in fade-in">
+          <div className="p-4 rounded-none -pink- border -pink- text-[#E11D74] text-xs font-bold animate-in fade-in">
             {errorMsg}
           </div>
         )}
@@ -157,7 +157,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="sweetsameer135@gmail.com"
-                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all"
                 />
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function AdminLoginPage() {
                     setSuccessMsg("");
                     setMode("forgot");
                   }}
-                  className="text-xs font-bold text-[#E60000] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#E11D74] hover:underline cursor-pointer"
                 >
                   Forgot Password?
                 </button>
@@ -187,7 +187,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all"
                 />
                 <button
                   type="button"
@@ -208,7 +208,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-red-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <Lock className="w-4 h-4" />
                 <span>{loading ? "Authenticating..." : "Sign In to Admin Dashboard"}</span>
@@ -232,7 +232,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="sweetsameer135@gmail.com"
-                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-4 py-3.5 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-red-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <span>{loading ? "Sending Security Code..." : "Send Verification OTP"}</span>
               </button>
@@ -279,7 +279,7 @@ export default function AdminLoginPage() {
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                 placeholder="123456"
-                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-center tracking-widest text-lg font-mono font-bold rounded-none py-3 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-center tracking-widest text-lg font-mono font-bold rounded-none py-3 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all"
               />
             </div>
 
@@ -296,7 +296,7 @@ export default function AdminLoginPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password"
-                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E60000] transition-all"
+                  className="w-full bg-slate-50 border border-slate-200/80 text-slate-900 text-xs font-bold rounded-none pl-11 pr-11 py-3.5 focus:outline-none focus:bg-white focus:border-[#E11D74] transition-all"
                 />
                 <button
                   type="button"
@@ -317,7 +317,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E60000] hover:bg-[#CC0000] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-red-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <span>{loading ? "Updating Password..." : "Reset Password & Sign In"}</span>
               </button>

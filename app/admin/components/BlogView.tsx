@@ -57,7 +57,7 @@ export default function BlogView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <FileText className="w-6 h-6 text-[#E60000]" />
+            <FileText className="w-6 h-6 text-[#E11D74]" />
             Blog Articles &amp; SEO Content Manager
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -67,7 +67,7 @@ export default function BlogView({
 
         <button
           onClick={() => onOpenBlogModal(null)}
-          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Upload New Article</span>
@@ -87,7 +87,7 @@ export default function BlogView({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? "bg-[#E60000] text-white shadow-xs"
+                    ? "bg-[#E11D74] text-white shadow-xs"
                     : isDarkMode
                     ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -118,7 +118,7 @@ export default function BlogView({
             placeholder="Search articles..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full pl-9 pr-4 py-2 rounded-none border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#E60000]/20 ${
+            className={`w-full pl-9 pr-4 py-2 rounded-none border text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#E11D74]/20 ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
                 : "bg-white border-slate-200/80 text-slate-900 placeholder-slate-400"
@@ -145,7 +145,7 @@ export default function BlogView({
             >
               <div className="space-y-3">
                 <div className="relative aspect-[16/9] rounded-none overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
-                  <span className="absolute top-3 left-3 z-10 bg-[#E60000] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-none shadow-md">
+                  <span className="absolute top-3 left-3 z-10 bg-[#E11D74] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-none shadow-md">
                     {article.category || "SIM Guide"}
                   </span>
                   <Image
@@ -184,7 +184,7 @@ export default function BlogView({
                   }`}
                   title="Preview Article Live"
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#E60000]" />
+                  <Eye className="w-3.5 h-3.5 text-[#E11D74]" />
                   <span>Preview</span>
                 </Link>
 
@@ -206,12 +206,12 @@ export default function BlogView({
                     onClick={() => onDeleteBlog(article.id, article.title)}
                     className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
                       isDarkMode
-                        ? "bg-red-950/40 hover:bg-red-900/60 text-red-400 border-red-900/60"
-                        : "bg-red-50 hover:bg-red-100 text-[#E60000] border-red-200/80"
+                        ? "-pink-/40 -pink-/60 -pink- -pink-/60"
+                        : "-pink- -pink- text-[#E11D74] -pink-/80"
                     }`}
                     title="Delete Article"
                   >
-                    <Trash2 className="w-3.5 h-3.5 text-[#E60000]" />
+                    <Trash2 className="w-3.5 h-3.5 text-[#E11D74]" />
                     <span>Delete</span>
                   </button>
                 </div>

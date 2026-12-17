@@ -45,7 +45,7 @@ export default function ProductsView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-4">
         <div>
           <h1 className={`text-2xl font-black tracking-tight flex items-center gap-2 ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-            <PackageCheck className="w-6 h-6 text-[#E60000]" />
+            <PackageCheck className="w-6 h-6 text-[#E11D74]" />
             Manage SIM Catalog &amp; Categories
           </h1>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -55,7 +55,7 @@ export default function ProductsView({
 
         <button
           onClick={onOpenAddProduct}
-          className="bg-[#E60000] hover:bg-[#CC0000] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-red-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New SIM Package</span>
@@ -67,7 +67,7 @@ export default function ProductsView({
         {/* Category Filter Pills */}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-extrabold text-slate-400 mr-1 flex items-center gap-1">
-            <Tag className="w-3.5 h-3.5 text-[#E60000]" /> Category:
+            <Tag className="w-3.5 h-3.5 text-[#E11D74]" /> Category:
           </span>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
@@ -78,7 +78,7 @@ export default function ProductsView({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold transition-all cursor-pointer border shadow-2xs ${
                   isSelected
-                    ? "bg-[#E60000] text-white border-[#E60000] shadow-sm"
+                    ? "bg-[#E11D74] text-white border-[#E11D74] shadow-sm"
                     : isDarkMode
                     ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
                     : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
@@ -98,7 +98,7 @@ export default function ProductsView({
             placeholder="Search catalog..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className={`w-full text-xs font-medium pl-9 pr-8 py-2 rounded-none border transition-all focus:outline-none focus:border-[#E60000] ${
+            className={`w-full text-xs font-medium pl-9 pr-8 py-2 rounded-none border transition-all focus:outline-none focus:border-[#E11D74] ${
               isDarkMode
                 ? "bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
                 : "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400"
@@ -127,7 +127,7 @@ export default function ProductsView({
                 setSelectedCategory("all");
                 setSearchQuery("");
               }}
-              className="text-xs font-bold text-[#E60000] hover:underline cursor-pointer"
+              className="text-xs font-bold text-[#E11D74] hover:underline cursor-pointer"
             >
               Reset Filters
             </button>
@@ -159,7 +159,7 @@ export default function ProductsView({
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E60000] bg-red-50 px-2.5 py-0.5 rounded-none border border-red-200 inline-block">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E11D74] -pink- px-2.5 py-0.5 rounded-none border -pink- inline-block">
                     {prod.category}
                   </span>
                   <h3 className={`text-base font-black mt-1.5 leading-snug ${isDarkMode ? "text-white" : "text-slate-900"}`}>

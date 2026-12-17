@@ -8,7 +8,7 @@ import Footer from "./components/Footer";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-[#E60000] selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-[#E11D74] selection:text-white">
       {/* Header */}
       <header>
         <Navbar />
@@ -64,7 +64,7 @@ export default function NotFound() {
           >
             <Link
               href="/"
-              className="w-full sm:w-auto bg-[#E60000] hover:bg-[#CC0000] text-white px-7 py-3.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 group cursor-pointer"
+              className="w-full sm:w-auto bg-[#E11D74] hover:bg-[#C01561] text-white px-7 py-3.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg -pink-/20 group cursor-pointer"
             >
               <Home className="w-4 h-4" />
               Return to Homepage
@@ -74,7 +74,7 @@ export default function NotFound() {
               href="/products"
               className="w-full sm:w-auto bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 px-7 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <ShoppingCart className="w-4 h-4 text-[#E60000]" />
+              <ShoppingCart className="w-4 h-4 text-[#E11D74]" />
               Browse SIM Cards
             </Link>
           </motion.div>
