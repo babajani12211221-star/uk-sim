@@ -85,7 +85,7 @@ export default function Hero({ onOrderClick }: { onOrderClick?: () => void }) {
           <motion.div
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="flex items-center gap-2 sm:gap-3 bg-[#E11D74] hover:bg-[#C01561] active:bg-[#9D174D] text-white font-black text-sm sm:text-lg md:text-xl px-5 sm:px-9 py-2.5 sm:py-3.5 md:px-10 md:py-4 rounded-full shadow-2xl -pink-/40 hover:-pink-/60 transition-all duration-200 cursor-pointer select-none whitespace-nowrap"
+            className="flex items-center gap-2 sm:gap-3 bg-[#E11D74] hover:bg-[#C01561] active:bg-[#9D174D] text-white font-black text-sm sm:text-lg md:text-xl px-5 sm:px-9 py-2.5 sm:py-3.5 md:px-10 md:py-4 rounded-full shadow-2xl shadow-pink-600/40 hover:shadow-pink-600/60 transition-all duration-200 cursor-pointer select-none whitespace-nowrap"
           >
             <span>View Products &amp; Order</span>
             <ArrowRight className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />

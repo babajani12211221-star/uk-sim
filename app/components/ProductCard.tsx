@@ -66,12 +66,12 @@ interface CarrierTheme {
 
 const defaultTheme: CarrierTheme = {
   primaryColor: "#E11D74",
-  badgeBg: "-pink-",
-  badgeText: "-pink-",
-  badgeBorder: "-pink-/60",
+  badgeBg: "bg-pink-50",
+  badgeText: "text-pink-600",
+  badgeBorder: "border-pink-200/60",
   btnGradient: "from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D]",
-  btnShadow: "-pink-/25",
-  accentBorder: "-pink- ring-2 -pink-/30",
+  btnShadow: "shadow-pink-500/25",
+  accentBorder: "border-pink-600 ring-2 ring-pink-600/30",
 };
 
 function getCarrierTheme(carrierStr: string): CarrierTheme {
@@ -318,7 +318,7 @@ export default function ProductCard({
                     >
                       {isCardMuted ? (
                         <>
-                          <VolumeX className="w-3.5 h-3.5 -pink-" />
+                          <VolumeX className="w-3.5 h-3.5 text-pink-400" />
                           <span>Muted</span>
                         </>
                       ) : (
@@ -420,7 +420,7 @@ export default function ProductCard({
               <span
                 className={`text-[10px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-full shadow-2xs ${
                   isStock
-                    ? "-pink-/90 text-[#E11D74] border -pink-/80"
+                    ? "bg-pink-50/90 text-[#E11D74] border border-pink-200/80"
                     : "bg-slate-100 text-slate-600 border border-slate-200"
                 }`}
               >

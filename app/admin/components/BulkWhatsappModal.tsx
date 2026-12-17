@@ -80,7 +80,7 @@ export default function BulkWhatsappModal({
             </button>
             <button
               onClick={handleSendBulk}
-              className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold px-6 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
+              className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold px-6 py-2.5 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 uppercase tracking-wider cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Launch ({selectedOrders.length}) Broadcasts</span>

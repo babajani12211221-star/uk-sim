@@ -73,7 +73,7 @@ export default function LegalLayout({
         <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-2xs relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#E11D74] via-[#EA0089] to-[#E11D74]" />
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="inline-flex items-center gap-1.5 -pink- text-[#E11D74] border -pink- px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 bg-pink-50 text-[#E11D74] border border-pink-200 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
               <FileText className="w-3 h-3" /> {badge}
             </span>
             <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-500 border border-slate-200 px-3 py-1 rounded-full text-[10px] font-bold">
@@ -102,7 +102,7 @@ export default function LegalLayout({
                       href={`#${s.id}`}
                       className={`block text-xs font-bold px-3 py-2 rounded-xl transition-all ${
                         activeId === s.id
-                          ? "-pink- text-[#E11D74] border -pink-"
+                          ? "bg-pink-50 text-[#E11D74] border border-pink-200"
                           : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent"
                       }`}
                     >
@@ -132,7 +132,7 @@ export default function LegalLayout({
                 className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-2xs scroll-mt-32"
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-2xl bg-[#E11D74] text-white flex items-center justify-center text-sm font-black shrink-0 shadow-md -pink-/20">
+                  <div className="w-10 h-10 rounded-2xl bg-[#E11D74] text-white flex items-center justify-center text-sm font-black shrink-0 shadow-md shadow-pink-600/20">
                     {i + 1}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -146,7 +146,7 @@ export default function LegalLayout({
             ))}
 
             {/* Contact CTA */}
-            <div className="bg-gradient-to-r from-[#E11D74] to-[#C01561] rounded-3xl p-6 sm:p-8 text-white shadow-lg -pink-/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#E11D74] to-[#C01561] rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-pink-600/20 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="text-base sm:text-lg font-black tracking-tight">
                   Questions about this document?
@@ -157,7 +157,7 @@ export default function LegalLayout({
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 bg-white text-[#E11D74] text-xs font-black px-5 py-3 rounded-full -pink- transition-all shadow-md shrink-0"
+                className="inline-flex items-center gap-2 bg-white text-[#E11D74] text-xs font-black px-5 py-3 rounded-full hover:bg-pink-50 transition-all shadow-md shrink-0"
               >
                 Browse Products <ArrowUpRight className="w-4 h-4" />
               </Link>

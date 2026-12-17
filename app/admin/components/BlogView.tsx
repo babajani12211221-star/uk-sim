@@ -67,7 +67,7 @@ export default function BlogView({
 
         <button
           onClick={() => onOpenBlogModal(null)}
-          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Upload New Article</span>
@@ -206,8 +206,8 @@ export default function BlogView({
                     onClick={() => onDeleteBlog(article.id, article.title)}
                     className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
                       isDarkMode
-                        ? "-pink-/40 -pink-/60 -pink- -pink-/60"
-                        : "-pink- -pink- text-[#E11D74] -pink-/80"
+                        ? "bg-pink-950/40 hover:bg-pink-900/60 text-pink-400 border-pink-900/60"
+                        : "bg-pink-50 hover:bg-pink-100 text-[#E11D74] border-pink-200/80"
                     }`}
                     title="Delete Article"
                   >

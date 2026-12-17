@@ -80,7 +80,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           
           {/* Header Title Section */}
           <div className="text-center space-y-3 mb-10">
-            <span className="text-[11px] font-black uppercase tracking-widest text-[#E11D74] -pink- px-3.5 py-1 rounded-full border -pink-/80 inline-block">
+            <span className="text-[11px] font-black uppercase tracking-widest text-[#E11D74] bg-pink-50 px-3.5 py-1 rounded-full border border-pink-200/80 inline-block">
               Vodafone &amp; International SIM Guides
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -104,7 +104,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     onClick={() => setActiveCategory(cat)}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                       isActive
-                        ? "bg-[#E11D74] text-white shadow-md -pink-/20"
+                        ? "bg-[#E11D74] text-white shadow-md shadow-pink-600/20"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >

@@ -451,7 +451,7 @@ export default function ProfileView({
                         isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                       }`}
                     />
-                    <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-4 py-2.5 rounded-none cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md -pink-/25 active:scale-[0.98]">
+                    <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-4 py-2.5 rounded-none cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md shadow-pink-600/25 active:scale-[0.98]">
                       {uploadingAvatar ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                       <span>{uploadingAvatar ? "Uploading..." : "Upload Image"}</span>
                       <input type="file" accept="image/*" onChange={handleAvatarFileUpload} className="hidden" />
@@ -473,7 +473,7 @@ export default function ProfileView({
                         isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-slate-50 border-slate-200 text-slate-900"
                       }`}
                     />
-                    <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-4 py-2.5 rounded-none cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md -pink-/25 active:scale-[0.98]">
+                    <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-4 py-2.5 rounded-none cursor-pointer transition-all flex items-center gap-1.5 shrink-0 shadow-md shadow-pink-600/25 active:scale-[0.98]">
                       {uploadingCover ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                       <span>{uploadingCover ? "Uploading..." : "Upload Image"}</span>
                       <input type="file" accept="image/*" onChange={handleCoverFileUpload} className="hidden" />
@@ -486,7 +486,7 @@ export default function ProfileView({
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-7 py-3.5 rounded-none transition-all shadow-md -pink-/20 uppercase tracking-wider cursor-pointer flex items-center gap-2"
+                  className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-7 py-3.5 rounded-none transition-all shadow-md shadow-pink-600/20 uppercase tracking-wider cursor-pointer flex items-center gap-2"
                 >
                   {savingProfile ? <RefreshCw className="w-4 h-4 animate-spin" /> : "Save Profile Details"}
                 </button>
@@ -605,7 +605,7 @@ export default function ProfileView({
                       }}
                       className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold transition-all cursor-pointer border ${
                         (adjustModalTarget === "cover" ? coverYPos : avatarYPos) === 0
-                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md -pink-/30 font-black"
+                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md shadow-pink-600/30 font-black"
                           : "bg-slate-100 hover:bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 border-slate-200/90 dark:border-slate-700"
                       }`}
                     >
@@ -621,7 +621,7 @@ export default function ProfileView({
                       }}
                       className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold transition-all cursor-pointer border ${
                         (adjustModalTarget === "cover" ? coverYPos : avatarYPos) === 50
-                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md -pink-/30 font-black"
+                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md shadow-pink-600/30 font-black"
                           : "bg-slate-100 hover:bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 border-slate-200/90 dark:border-slate-700"
                       }`}
                     >
@@ -637,7 +637,7 @@ export default function ProfileView({
                       }}
                       className={`px-3.5 py-1.5 rounded-none text-xs font-extrabold transition-all cursor-pointer border ${
                         (adjustModalTarget === "cover" ? coverYPos : avatarYPos) === 100
-                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md -pink-/30 font-black"
+                          ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md shadow-pink-600/30 font-black"
                           : "bg-slate-100 hover:bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 border-slate-200/90 dark:border-slate-700"
                       }`}
                     >
@@ -670,7 +670,7 @@ export default function ProfileView({
                     persistProfileData({ coverYPos, coverZoom, avatarYPos, avatarZoom });
                     setAdjustModalTarget(null);
                   }}
-                  className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-7 py-3 rounded-none transition-all shadow-md -pink-/30 uppercase tracking-wider cursor-pointer"
+                  className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-7 py-3 rounded-none transition-all shadow-md shadow-pink-600/30 uppercase tracking-wider cursor-pointer"
                 >
                   Apply &amp; Done
                 </button>

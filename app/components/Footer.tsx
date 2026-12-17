@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 pb-12">
           {/* Column 1: Brand Info */}
           <div>
-            <h3 className="text-xl font-bold -pink- mb-4">
+            <h3 className="text-xl font-bold text-pink-500 mb-4">
               uk-sims.pk
             </h3>
             <p className="text-white/60 text-sm max-w-xs mb-6 leading-relaxed">

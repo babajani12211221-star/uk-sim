@@ -176,7 +176,7 @@ function TrackContent() {
           <button
             onClick={() => handleTrack()}
             disabled={loading}
-            className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-md -pink-/20 cursor-pointer uppercase tracking-wider flex items-center gap-2 shrink-0 disabled:opacity-50"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs px-6 sm:px-8 py-3.5 rounded-full transition-all shadow-md shadow-pink-600/20 cursor-pointer uppercase tracking-wider flex items-center gap-2 shrink-0 disabled:opacity-50"
           >
             {loading ? (
               <RefreshCw className="w-4 h-4 animate-spin" />
@@ -273,7 +273,7 @@ function TrackContent() {
                             <div
                               className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
                                 isCompleted
-                                  ? "bg-[#E11D74] text-white shadow-md -pink-/30 ring-4 -pink-"
+                                  ? "bg-[#E11D74] text-white shadow-md shadow-pink-600/30 ring-4 ring-pink-100"
                                   : "bg-white text-slate-400 border-2 border-slate-200"
                               }`}
                             >

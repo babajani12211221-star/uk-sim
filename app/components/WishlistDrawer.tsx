@@ -49,11 +49,11 @@ export default function WishlistDrawer({
             className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between font-sans border-l border-slate-200"
           >
             {/* Header */}
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between -pink-/40">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-pink-50/40">
               <div className="flex items-center gap-2">
-                <Heart className="w-5 h-5 -pink- fill-red-600" />
+                <Heart className="w-5 h-5 text-pink-600 fill-pink-600" />
                 <h2 className="text-base font-extrabold text-slate-900 tracking-tight">Your Wishlist</h2>
-                <span className="-pink- text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                <span className="bg-pink-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
                   {items.length} {items.length === 1 ? "item" : "items"}
                 </span>
               </div>
@@ -69,7 +69,7 @@ export default function WishlistDrawer({
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center p-8">
-                  <div className="w-16 h-16 rounded-full -pink- flex items-center justify-center -pink- mb-4">
+                  <div className="w-16 h-16 rounded-full bg-pink-50 flex items-center justify-center text-pink-400 mb-4">
                     <Heart className="w-8 h-8" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900 mb-1">Your wishlist is empty</h3>
@@ -108,13 +108,13 @@ export default function WishlistDrawer({
                           </h4>
                           <button
                             onClick={() => onRemoveItem(item.id)}
-                            className="text-slate-400 -pink- transition-colors p-1 cursor-pointer"
+                            className="text-slate-400 hover:text-pink-600 transition-colors p-1 cursor-pointer"
                             title="Remove from Wishlist"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <span className="text-[10px] font-bold -pink- uppercase tracking-wider block mt-0.5">
+                        <span className="text-[10px] font-bold text-pink-600 uppercase tracking-wider block mt-0.5">
                           {item.carrier}
                         </span>
                       </div>

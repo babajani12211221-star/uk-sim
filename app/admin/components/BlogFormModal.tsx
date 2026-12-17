@@ -241,7 +241,7 @@ export default function BlogFormModal({
                     className={`w-full border rounded-none px-4 py-2.5 text-xs font-bold focus:outline-none focus:border-[#E11D74] animate-in fade-in slide-in-from-top-1 ${
                       isDarkMode
                         ? "bg-slate-800 border-slate-700 text-white placeholder-slate-400"
-                        : "bg-white -pink- text-slate-900 placeholder-slate-400 shadow-xs"
+                        : "bg-white border-pink-300 text-slate-900 placeholder-slate-400 shadow-xs"
                     }`}
                   />
                 </div>
@@ -312,11 +312,11 @@ export default function BlogFormModal({
                     placeholder="/uploads/... or /vodafone/... or https://..."
                     value={blogForm.coverImage}
                     onChange={(e) => setBlogForm({ ...blogForm, coverImage: e.target.value })}
-                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:-pink-/10 shadow-2xs transition-all ${
+                    className={`flex-1 text-xs font-mono font-medium rounded-none px-4 py-2.5 focus:outline-none focus:border-[#E11D74] focus:ring-2 focus:ring-pink-500/10 shadow-2xs transition-all ${
                       isDarkMode ? "bg-slate-800 border-slate-700 text-white" : "bg-white border-slate-200 text-slate-900"
                     }`}
                   />
-                  <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md -pink-/25 active:scale-[0.98]">
+                  <label className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black px-5 py-2.5 rounded-none cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 shadow-md shadow-pink-600/25 active:scale-[0.98]">
                     {uploadingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                     <span>{uploadingImage ? "Uploading..." : "Upload Image"}</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -383,7 +383,7 @@ export default function BlogFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md -pink-/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
+              className="bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] text-white text-xs font-black px-8 py-2.5 rounded-none transition-all shadow-md shadow-pink-500/25 uppercase tracking-wider cursor-pointer active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
               <span>{saving ? "Publishing..." : (blogForm.id ? "Update Article" : "Publish Article")}</span>

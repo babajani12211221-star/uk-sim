@@ -281,7 +281,7 @@ function CheckoutContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Full Name <span className="-pink-">*</span>
+                      Full Name <span className="text-pink-500">*</span>
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -298,7 +298,7 @@ function CheckoutContent() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Mobile / WhatsApp Number <span className="-pink-">*</span>
+                      Mobile / WhatsApp Number <span className="text-pink-500">*</span>
                     </label>
                     <div className="relative">
                       <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -339,7 +339,7 @@ function CheckoutContent() {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      City <span className="-pink-">*</span>
+                      City <span className="text-pink-500">*</span>
                     </label>
                     <select
                       value={formData.city}
@@ -374,7 +374,7 @@ function CheckoutContent() {
                 {/* Full Address */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Complete Street Address <span className="-pink-">*</span>
+                    Complete Street Address <span className="text-pink-500">*</span>
                   </label>
                   <div className="relative">
                     <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -424,7 +424,7 @@ function CheckoutContent() {
                     DELIVERY METHOD
                   </label>
 
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl -pink-/60 border-2 border-[#E11D74] flex items-center justify-between">
+                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-pink-50/60 border-2 border-[#E11D74] flex items-center justify-between">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#E11D74] text-white flex items-center justify-center text-xs font-bold shrink-0">
                         ✓
@@ -444,7 +444,7 @@ function CheckoutContent() {
                 <button
                   type="submit"
                   disabled={isSubmitting || orderItems.length === 0}
-                  className="w-full bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-4 rounded-xl sm:rounded-2xl transition-all shadow-lg -pink-/25 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-4 disabled:opacity-50"
+                  className="w-full bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-4 rounded-xl sm:rounded-2xl transition-all shadow-lg shadow-pink-600/25 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-4 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -587,7 +587,7 @@ function CheckoutContent() {
             <div className="flex items-center gap-3 pt-4">
               <Link
                 href={`/track?id=${generatedOrderId}`}
-                className="flex-1 bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold py-4 rounded-full transition-all text-center uppercase tracking-wider shadow-md -pink-/20"
+                className="flex-1 bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold py-4 rounded-full transition-all text-center uppercase tracking-wider shadow-md shadow-pink-600/20"
               >
                 Track Order Live
               </Link>

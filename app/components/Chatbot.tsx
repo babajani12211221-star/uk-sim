@@ -222,7 +222,7 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-r -pink- -pink- text-white rounded-full flex items-center justify-center shadow-xl -pink-/30 transition-all border border-white/20"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-r from-pink-600 to-pink-700 text-white rounded-full flex items-center justify-center shadow-xl shadow-pink-600/30 transition-all border border-white/20"
         aria-label="Open AI Chatbot"
       >
         <AnimatePresence mode="wait">
@@ -261,7 +261,7 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
             className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#E11D74] via-[#C01561] to-[#831843] text-white p-4 flex items-center justify-between border-b -pink- shadow-md">
+            <div className="bg-gradient-to-r from-[#E11D74] via-[#C01561] to-[#831843] text-white p-4 flex items-center justify-between border-b border-pink-800 shadow-md">
               <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/25 shadow-inner">
                   <Bot className="w-5 h-5 text-white" />
@@ -308,7 +308,7 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
                       className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs ${
                         msg.sender === "user"
                           ? "bg-slate-800 text-white"
-                          : "-pink- text-white"
+                          : "bg-pink-600 text-white"
                       }`}
                     >
                       {msg.sender === "user" ? (
@@ -321,7 +321,7 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
                     <div
                       className={`p-3 rounded-2xl text-xs md:text-sm whitespace-pre-line leading-relaxed shadow-xs ${
                         msg.sender === "user"
-                          ? "-pink- text-white rounded-tr-none"
+                          ? "bg-pink-600 text-white rounded-tr-none"
                           : "bg-white text-gray-800 border border-gray-200/80 rounded-tl-none"
                       }`}
                     >
@@ -340,10 +340,10 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
                         <button
                           key={reply}
                           onClick={() => handleQuickReply(reply)}
-                          className="text-xs bg-white -pink- -pink- text-gray-700 font-medium px-3 py-1.5 rounded-full border border-gray-200 shadow-2xs transition-all flex items-center gap-1 group"
+                          className="text-xs bg-white hover:bg-pink-50 hover:text-pink-600 text-gray-700 font-medium px-3 py-1.5 rounded-full border border-gray-200 shadow-2xs transition-all flex items-center gap-1 group"
                         >
                           {reply}
-                          <ChevronRight className="w-3 h-3 text-gray-400 group--pink- transition-colors" />
+                          <ChevronRight className="w-3 h-3 text-gray-400 group-hover:text-pink-600 transition-colors" />
                         </button>
                       ))}
                     </div>
@@ -353,13 +353,13 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
 
               {isTyping && (
                 <div className="flex items-center gap-2 text-gray-400 text-xs">
-                  <div className="w-7 h-7 rounded-full -pink- text-white flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-full bg-pink-600 text-white flex items-center justify-center">
                     <Bot className="w-4 h-4" />
                   </div>
                   <div className="bg-white px-3 py-2 rounded-xl border border-gray-200 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 -pink- rounded-full animate-bounce" />
-                    <span className="w-1.5 h-1.5 -pink- rounded-full animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 -pink- rounded-full animate-bounce [animation-delay:0.4s]" />
+                    <span className="w-1.5 h-1.5 bg-pink-600 rounded-full animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-pink-600 rounded-full animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 bg-pink-600 rounded-full animate-bounce [animation-delay:0.4s]" />
                   </div>
                 </div>
               )}
@@ -375,12 +375,12 @@ export default function Chatbot({ onOrderClick: _onOrderClick }: { onOrderClick?
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                className="flex-1 bg-gray-100 text-gray-800 text-xs md:text-sm px-3.5 py-2.5 rounded-xl border border-transparent -pink- focus:bg-white focus:outline-none transition-all"
+                className="flex-1 bg-gray-100 text-gray-800 text-xs md:text-sm px-3.5 py-2.5 rounded-xl border border-transparent focus:border-pink-500 focus:bg-white focus:outline-none transition-all"
               />
               <button
                 onClick={() => handleSend()}
                 disabled={!input.trim()}
-                className="w-10 h-10 -pink- -pink- disabled:opacity-40 text-white rounded-xl flex items-center justify-center transition-colors shadow-sm"
+                className="w-10 h-10 bg-pink-600 hover:bg-pink-700 disabled:opacity-40 text-white rounded-xl flex items-center justify-center transition-colors shadow-sm"
                 aria-label="Send message"
               >
                 <Send className="w-4 h-4" />

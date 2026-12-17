@@ -145,7 +145,7 @@ export default function Navbar({
               initial={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-gradient-to-r from-[#9D174D] via-[#E11D74] to-[#831843] text-white text-[11.5px] py-2 overflow-hidden border-b -pink-/60 shadow-xs relative"
+              className="bg-gradient-to-r from-[#9D174D] via-[#E11D74] to-[#831843] text-white text-[11.5px] py-2 overflow-hidden border-b border-pink-700/60 shadow-xs relative"
             >
               <div className="flex animate-marquee whitespace-nowrap items-center hover:[animation-play-state:paused] cursor-pointer">
                 {[...topBarAnnouncements, ...topBarAnnouncements].map((text, idx) => (
@@ -346,7 +346,7 @@ export default function Navbar({
                       )}
                       <button
                         type="submit"
-                        className="bg-[#E11D74] text-white text-xs font-black px-5 py-2 rounded-xl cursor-pointer -pink- transition-all shrink-0 uppercase"
+                        className="bg-[#E11D74] text-white text-xs font-black px-5 py-2 rounded-xl cursor-pointer hover:bg-pink-700 transition-all shrink-0 uppercase"
                       >
                         Search
                       </button>
@@ -367,7 +367,7 @@ export default function Navbar({
                               key={item.id}
                               href={`/products?search=${encodeURIComponent(item.name)}`}
                               onClick={() => setSearchOpen(false)}
-                              className="flex items-center justify-between p-2.5 -pink-/60 rounded-xl transition-all group"
+                              className="flex items-center justify-between p-2.5 hover:bg-pink-50/60 rounded-xl transition-all group"
                             >
                               <div className="flex items-center gap-3">
                                 <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
@@ -415,7 +415,7 @@ export default function Navbar({
                         setMobileOpen(false);
                         handleNavClick(link);
                       }}
-                      className="px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:text-[#E11D74] -pink- rounded-xl transition-all"
+                      className="px-4 py-2.5 text-sm font-extrabold text-slate-800 hover:text-[#E11D74] hover:bg-pink-50 rounded-xl transition-all"
                     >
                       {link.label}
                     </Link>

@@ -64,7 +64,7 @@ export default function FAQAccordion() {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className={`bg-white rounded-3xl transition-all duration-300 overflow-hidden border ${
                   isOpen
-                    ? "-pink- shadow-lg -pink-/5 ring-1 -pink-"
+                    ? "border-pink-200 shadow-lg shadow-pink-500/5 ring-1 ring-pink-100"
                     : "border-transparent shadow-xs hover:border-gray-200"
                 }`}
               >

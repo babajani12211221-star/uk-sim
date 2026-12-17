@@ -161,7 +161,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
             <div className="pt-2">
               <button
                 type="submit"
-                className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-8 py-3 rounded-none transition-all shadow-md -pink-/20 uppercase tracking-wider cursor-pointer"
+                className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-8 py-3 rounded-none transition-all shadow-md shadow-pink-600/20 uppercase tracking-wider cursor-pointer"
               >
                 Save Configuration Settings
               </button>
@@ -183,7 +183,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
             <div className={`p-3 rounded-none text-xs font-bold flex items-center gap-2 ${
               passMsg.includes("successfully")
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                : "-pink- -pink- border -pink-"
+                : "bg-pink-50 text-pink-700 border border-pink-200"
             }`}>
               <Check className="w-4 h-4" />
               <span>{passMsg}</span>
@@ -258,7 +258,7 @@ export default function SettingsView({ isDarkMode }: SettingsViewProps) {
             <button
               type="submit"
               disabled={isSubmittingPass}
-              className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold py-3.5 rounded-none transition-all shadow-md -pink-/20 uppercase tracking-wider cursor-pointer mt-2 disabled:opacity-50"
+              className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold py-3.5 rounded-none transition-all shadow-md shadow-pink-600/20 uppercase tracking-wider cursor-pointer mt-2 disabled:opacity-50"
             >
               {isSubmittingPass ? "Updating Password..." : "Update Password"}
             </button>

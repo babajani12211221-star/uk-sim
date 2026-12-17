@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
       {/* Ambient Red Background Accent */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 -pink-/10 rounded-none blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/10 rounded-none blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full bg-white border border-slate-200/80 rounded-none p-8 sm:p-10 shadow-xl relative z-10 space-y-6">
         {/* Header Branding */}
@@ -130,7 +130,7 @@ export default function AdminLoginPage() {
         </div>
 
         {errorMsg && (
-          <div className="p-4 rounded-none -pink- border -pink- text-[#E11D74] text-xs font-bold animate-in fade-in">
+          <div className="p-4 rounded-none bg-pink-50 border border-pink-200 text-[#E11D74] text-xs font-bold animate-in fade-in">
             {errorMsg}
           </div>
         )}
@@ -208,7 +208,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-pink-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <Lock className="w-4 h-4" />
                 <span>{loading ? "Authenticating..." : "Sign In to Admin Dashboard"}</span>
@@ -241,7 +241,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-pink-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <span>{loading ? "Sending Security Code..." : "Send Verification OTP"}</span>
               </button>
@@ -317,7 +317,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg -pink-/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white font-extrabold text-xs py-4 rounded-none shadow-lg shadow-pink-600/20 transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider"
               >
                 <span>{loading ? "Updating Password..." : "Reset Password & Sign In"}</span>
               </button>

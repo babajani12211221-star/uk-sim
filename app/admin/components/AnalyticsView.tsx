@@ -375,7 +375,7 @@ export default function AnalyticsView({
           {/* Export Monthly CSV Pill */}
           <button
             onClick={handleExportMonthlyCSV}
-            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -391,7 +391,7 @@ export default function AnalyticsView({
       >
         {/* Metric 1: Monthly Gross Sales */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-600/20">
             <DollarSign className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -410,7 +410,7 @@ export default function AnalyticsView({
 
         {/* Metric 2: Total Monthly Orders */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-600/20">
             <PackageCheck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -429,7 +429,7 @@ export default function AnalyticsView({
 
         {/* Metric 3: Average Order Value */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-600/20">
             <ShoppingBag className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -448,7 +448,7 @@ export default function AnalyticsView({
 
         {/* Metric 4: Fulfillment Rate */}
         <div className="flex items-center gap-3.5 px-3 py-1">
-          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md -pink-/20">
+          <div className="w-10 h-10 rounded-none bg-[#E11D74] text-white flex items-center justify-center shrink-0 shadow-md shadow-pink-600/20">
             <CheckCircle2 className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -531,7 +531,7 @@ export default function AnalyticsView({
                           </div>
                           <div className="flex items-center justify-between gap-4 font-bold text-slate-300">
                             <span>Volume:</span>
-                            <span className="-pink- font-black">{data.orders} {data.orders === 1 ? "Order" : "Orders"}</span>
+                            <span className="text-pink-400 font-black">{data.orders} {data.orders === 1 ? "Order" : "Orders"}</span>
                           </div>
                         </div>
                       );
@@ -705,7 +705,7 @@ export default function AnalyticsView({
                 {MONTH_NAMES[selectedMonth]} {selectedYear} Volume
               </p>
             </div>
-            <div className="w-8 h-8 rounded-none -pink- dark:-pink-/60 text-[#E11D74] flex items-center justify-center border -pink-/80 dark:-pink-/40">
+            <div className="w-8 h-8 rounded-none bg-pink-50 dark:bg-pink-950/60 text-[#E11D74] flex items-center justify-center border border-pink-200/80 dark:border-pink-900/40">
               <Award className="w-5 h-5 text-[#E11D74]" />
             </div>
           </div>
@@ -715,7 +715,7 @@ export default function AnalyticsView({
             {topBestSellingPackages.map((item, idx) => {
               const rankColor =
                 idx === 0
-                  ? "bg-[#E11D74] text-white shadow-md -pink-/20"
+                  ? "bg-[#E11D74] text-white shadow-md shadow-pink-600/20"
                   : idx === 1
                   ? "bg-slate-900 text-white dark:bg-slate-700"
                   : "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300";
@@ -785,7 +785,7 @@ export default function AnalyticsView({
                   onClick={() => setCityTabFilter(cityKey)}
                   className={`px-3 py-1.5 rounded-none transition-all cursor-pointer uppercase text-[10px] tracking-wider ${
                     isActive
-                      ? "bg-[#E11D74] text-white shadow-md -pink-/20 font-black"
+                      ? "bg-[#E11D74] text-white shadow-md shadow-pink-600/20 font-black"
                       : "text-slate-500 hover:text-slate-900 dark:hover:text-white font-extrabold"
                   }`}
                 >

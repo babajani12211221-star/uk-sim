@@ -250,7 +250,7 @@ export default function CheckoutModal({
                         />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[9.5px] font-extrabold uppercase text-[#E11D74] -pink- px-2 py-0.5 rounded-md inline-block border -pink-">
+                        <span className="text-[9.5px] font-extrabold uppercase text-[#E11D74] bg-pink-50 px-2 py-0.5 rounded-md inline-block border border-pink-200">
                           {pkgCarrier}
                         </span>
                         <h4 className="text-xs font-black text-slate-900 truncate mt-0.5 leading-snug">
@@ -273,7 +273,7 @@ export default function CheckoutModal({
                 {/* Full Name */}
                 <div className="space-y-1">
                   <label className="block text-xs font-bold text-slate-700">
-                    Full Name <span className="-pink-">*</span>
+                    Full Name <span className="text-pink-500">*</span>
                   </label>
                   <div className="relative">
                     <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -283,17 +283,17 @@ export default function CheckoutModal({
                       value={form.fullName}
                       onChange={(e) => handleChange("fullName", e.target.value)}
                       className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                        errors.fullName ? "-pink- -pink-" : "border-slate-200 focus:border-[#E11D74]"
+                        errors.fullName ? "border-pink-400 focus:border-pink-500" : "border-slate-200 focus:border-[#E11D74]"
                       }`}
                     />
                   </div>
-                  {errors.fullName && <p className="text-[11px] -pink- font-semibold">{errors.fullName}</p>}
+                  {errors.fullName && <p className="text-[11px] text-pink-500 font-semibold">{errors.fullName}</p>}
                 </div>
 
                 {/* Phone Number */}
                 <div className="space-y-1">
                   <label className="block text-xs font-bold text-slate-700">
-                    Phone Number (Calling) <span className="-pink-">*</span>
+                    Phone Number (Calling) <span className="text-pink-500">*</span>
                   </label>
                   <div className="relative">
                     <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -305,18 +305,18 @@ export default function CheckoutModal({
                       value={form.phone}
                       onChange={(e) => handleChange("phone", e.target.value)}
                       className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                        errors.phone ? "-pink- -pink-" : "border-slate-200 focus:border-[#E11D74]"
+                        errors.phone ? "border-pink-400 focus:border-pink-500" : "border-slate-200 focus:border-[#E11D74]"
                       }`}
                     />
                   </div>
-                  {errors.phone && <p className="text-[11px] -pink- font-semibold">{errors.phone}</p>}
+                  {errors.phone && <p className="text-[11px] text-pink-500 font-semibold">{errors.phone}</p>}
                 </div>
 
                 {/* WhatsApp Number with Quick 'Same as Phone' helper */}
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold text-slate-700">
-                      WhatsApp Number <span className="-pink-">*</span>
+                      WhatsApp Number <span className="text-pink-500">*</span>
                     </label>
                     {form.phone && form.phone.length >= 10 && (
                       <button
@@ -325,7 +325,7 @@ export default function CheckoutModal({
                           setForm((prev) => ({ ...prev, whatsapp: prev.phone }));
                           if (errors.whatsapp) setErrors((prev) => ({ ...prev, whatsapp: "" }));
                         }}
-                        className="text-[10px] font-extrabold text-[#E11D74] -pink- -pink- px-2.5 py-0.5 rounded-full border -pink- cursor-pointer flex items-center gap-1 active:scale-95 transition-all"
+                        className="text-[10px] font-extrabold text-[#E11D74] hover:text-pink-700 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200 cursor-pointer flex items-center gap-1 active:scale-95 transition-all"
                       >
                         <span>✓ Same as Phone</span>
                       </button>
@@ -341,17 +341,17 @@ export default function CheckoutModal({
                       value={form.whatsapp}
                       onChange={(e) => handleChange("whatsapp", e.target.value)}
                       className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                        errors.whatsapp ? "-pink- -pink-" : "border-slate-200 focus:border-[#E11D74]"
+                        errors.whatsapp ? "border-pink-400 focus:border-pink-500" : "border-slate-200 focus:border-[#E11D74]"
                       }`}
                     />
                   </div>
-                  {errors.whatsapp && <p className="text-[11px] -pink- font-semibold">{errors.whatsapp}</p>}
+                  {errors.whatsapp && <p className="text-[11px] text-pink-500 font-semibold">{errors.whatsapp}</p>}
                 </div>
 
                 {/* Complete Address */}
                 <div className="space-y-1">
                   <label className="block text-xs font-bold text-slate-700">
-                    Complete Delivery Address <span className="-pink-">*</span>
+                    Complete Delivery Address <span className="text-pink-500">*</span>
                   </label>
                   <div className="relative">
                     <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -361,17 +361,17 @@ export default function CheckoutModal({
                       value={form.address}
                       onChange={(e) => handleChange("address", e.target.value)}
                       className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                        errors.address ? "-pink- -pink-" : "border-slate-200 focus:border-[#E11D74]"
+                        errors.address ? "border-pink-400 focus:border-pink-500" : "border-slate-200 focus:border-[#E11D74]"
                       }`}
                     />
                   </div>
-                  {errors.address && <p className="text-[11px] -pink- font-semibold">{errors.address}</p>}
+                  {errors.address && <p className="text-[11px] text-pink-500 font-semibold">{errors.address}</p>}
                 </div>
 
                 {/* City with Quick Select Pills */}
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold text-slate-700">
-                    City Name <span className="-pink-">*</span>
+                    City Name <span className="text-pink-500">*</span>
                   </label>
                   <div className="relative">
                     <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -381,7 +381,7 @@ export default function CheckoutModal({
                       value={form.city}
                       onChange={(e) => handleChange("city", e.target.value)}
                       className={`w-full bg-slate-50 border rounded-xl pl-10 pr-4 py-3 sm:py-2.5 text-base sm:text-xs text-slate-900 font-semibold placeholder-slate-400 focus:outline-none focus:bg-white transition-all ${
-                        errors.city ? "-pink- -pink-" : "border-slate-200 focus:border-[#E11D74]"
+                        errors.city ? "border-pink-400 focus:border-pink-500" : "border-slate-200 focus:border-[#E11D74]"
                       }`}
                     />
                   </div>
@@ -406,7 +406,7 @@ export default function CheckoutModal({
                       </button>
                     ))}
                   </div>
-                  {errors.city && <p className="text-[11px] -pink- font-semibold">{errors.city}</p>}
+                  {errors.city && <p className="text-[11px] text-pink-500 font-semibold">{errors.city}</p>}
                 </div>
 
                 {/* Payment Badge & Guarantee */}
@@ -424,7 +424,7 @@ export default function CheckoutModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-4 rounded-xl sm:rounded-2xl transition-all shadow-xl -pink-/25 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
+                  className="w-full bg-gradient-to-r from-[#E11D74] to-[#C01561] hover:from-[#C01561] hover:to-[#9D174D] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-4 rounded-xl sm:rounded-2xl transition-all shadow-xl shadow-pink-600/25 cursor-pointer uppercase tracking-wider flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
                 >
                   {loading ? (
                     <>

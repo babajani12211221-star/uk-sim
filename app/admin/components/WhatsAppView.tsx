@@ -107,7 +107,7 @@ export default function WhatsAppView({
                     }}
                     className={`p-3 rounded-none border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? "-pink-/70 -pink- ring-2 -pink-/20 shadow-2xs"
+                        ? "bg-pink-50/70 border-pink-200 ring-2 ring-pink-500/20 shadow-2xs"
                         : isDarkMode
                           ? "bg-slate-800/80 border-slate-700/80 hover:bg-slate-700/80"
                           : "bg-slate-50/60 hover:bg-slate-100/80 border-slate-200/80"
@@ -115,7 +115,7 @@ export default function WhatsAppView({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 ${
-                        isSelected ? "bg-[#E11D74] text-white shadow-xs" : "-pink-/80 text-[#E11D74]"
+                        isSelected ? "bg-[#E11D74] text-white shadow-xs" : "bg-pink-100/80 text-[#E11D74]"
                       }`}>
                         {order.customerName.charAt(0)}
                       </div>

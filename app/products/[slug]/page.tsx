@@ -379,7 +379,7 @@ export default function ProductDetailPage({
                       <span className="text-base sm:text-lg text-slate-400 line-through font-medium">
                         Rs. {currentOriginal.toLocaleString()}
                       </span>
-                      <span className="-pink- text-brand-red text-xs font-black px-2.5 py-1 rounded-md">
+                      <span className="bg-pink-100 text-brand-red text-xs font-black px-2.5 py-1 rounded-md">
                         {discountPercent}% OFF
                       </span>
                     </div>
@@ -450,7 +450,7 @@ export default function ProductDetailPage({
                     {/* Primary Order Button */}
                     <button
                       onClick={handleOrder}
-                      className="w-full btn-ripple bg-gradient-to-r from-brand-red to-brand-red-dark hover:from-brand-red-dark hover:-pink- text-white py-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl -pink-/25 transition-all text-center cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full btn-ripple bg-gradient-to-r from-brand-red to-brand-red-dark hover:from-brand-red-dark hover:to-pink-800 text-white py-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider shadow-xl shadow-pink-500/25 transition-all text-center cursor-pointer flex items-center justify-center gap-2"
                     >
                       BUY NOW - CASH ON DELIVERY
                     </button>

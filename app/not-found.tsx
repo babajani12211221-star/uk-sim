@@ -64,7 +64,7 @@ export default function NotFound() {
           >
             <Link
               href="/"
-              className="w-full sm:w-auto bg-[#E11D74] hover:bg-[#C01561] text-white px-7 py-3.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg -pink-/20 group cursor-pointer"
+              className="w-full sm:w-auto bg-[#E11D74] hover:bg-[#C01561] text-white px-7 py-3.5 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20 group cursor-pointer"
             >
               <Home className="w-4 h-4" />
               Return to Homepage

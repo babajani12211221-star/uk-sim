@@ -314,7 +314,7 @@ export default function DashboardView({
       // Consistent high-end rank numbering badges: #1 Red/Amber, #2 Dark Slate, #3 Slate
       let rankBadgeClass = "";
       if (rank === 1) {
-        rankBadgeClass = "bg-[#E11D74] text-white shadow-md -pink-/30 font-black";
+        rankBadgeClass = "bg-[#E11D74] text-white shadow-md shadow-pink-600/30 font-black";
       } else if (rank === 2) {
         rankBadgeClass = "bg-gradient-to-br from-slate-700 to-slate-900 text-white font-black shadow-2xs";
       } else {
@@ -328,7 +328,7 @@ export default function DashboardView({
         tagBg = "bg-[#E11D74] text-white font-black";
       } else if (item.demandPct >= 50) {
         tag = "HIGH DEMAND";
-        tagBg = "-pink- text-[#E11D74] border -pink- dark:-pink-/40 dark:-pink- font-extrabold";
+        tagBg = "bg-pink-50 text-[#E11D74] border border-pink-200 dark:bg-pink-950/40 dark:border-pink-800 font-extrabold";
       }
 
       return {
@@ -385,7 +385,7 @@ export default function DashboardView({
 
           <button
             onClick={onOpenAddProduct}
-            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>New SIM Order</span>
@@ -517,7 +517,7 @@ export default function DashboardView({
                 </button>
               </div>
 
-              <span className="text-[10px] font-extrabold text-[#E11D74] -pink- px-2.5 py-1 rounded-none border -pink- shrink-0">
+              <span className="text-[10px] font-extrabold text-[#E11D74] bg-pink-50 px-2.5 py-1 rounded-none border border-pink-200 shrink-0">
                 {growthText}
               </span>
             </div>
@@ -632,7 +632,7 @@ export default function DashboardView({
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                 DAILY SALES TARGET
               </span>
-              <span className="text-[10px] font-extrabold text-[#E11D74] -pink- px-2.5 py-1 rounded-none border -pink-">
+              <span className="text-[10px] font-extrabold text-[#E11D74] bg-pink-50 px-2.5 py-1 rounded-none border border-pink-200">
                 {dailyTargetPct}% Target Met
               </span>
             </div>
@@ -657,7 +657,7 @@ export default function DashboardView({
 
           <button
             onClick={onOpenAddProduct}
-            className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-[11px] font-extrabold py-3.5 rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md -pink-/20 uppercase tracking-wider"
+            className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-[11px] font-extrabold py-3.5 rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 shadow-md shadow-pink-600/20 uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>ADD NEW SIM PACKAGE</span>
@@ -698,7 +698,7 @@ export default function DashboardView({
 
                 <div className="text-right shrink-0">
                   <span className="font-black block text-[11px]">{item.soldText}</span>
-                  <span className="text-[9px] font-extrabold -pink-">{item.demandText}</span>
+                  <span className="text-[9px] font-extrabold text-pink-500">{item.demandText}</span>
                 </div>
               </div>
             ))}
@@ -733,7 +733,7 @@ export default function DashboardView({
                     }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-none bg-gradient-to-br -pink- to-[#E11D74] text-white font-black text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-none bg-gradient-to-br from-pink-500 to-[#E11D74] text-white font-black text-xs flex items-center justify-center shrink-0">
                       {(order.customerName || order.name || "C").charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
@@ -833,7 +833,7 @@ export default function DashboardView({
           );
         })()}
         {/* Column 3: Time Tracker / Courier Dispatch Cutoff Timer (4 Cols) */}
-        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-none text-white flex flex-col justify-between min-h-[290px] shadow-xl border -pink-/60 relative overflow-hidden group">
+        <div className="lg:col-span-4 bg-gradient-to-br from-[#0D0203] via-[#1A0305] to-[#280407] p-6 rounded-none text-white flex flex-col justify-between min-h-[290px] shadow-xl border border-pink-950/60 relative overflow-hidden group">
           {/* Efficient Abstract Wave Curve Overlay */}
           <div className="absolute inset-0 opacity-40 pointer-events-none overflow-hidden select-none">
             <svg className="w-full h-full" viewBox="0 0 300 200" preserveAspectRatio="none">
@@ -888,7 +888,7 @@ export default function DashboardView({
                 <button
                   type="button"
                   onClick={() => handleSetCustomTimer(parseInt(customHoursInput || "0", 10), parseInt(customMinsInput || "0", 10))}
-                  className="flex-1 bg-[#E11D74] -pink- text-white text-[10px] font-black py-1.5 rounded-none transition-all cursor-pointer shadow-md"
+                  className="flex-1 bg-[#E11D74] hover:bg-pink-700 text-white text-[10px] font-black py-1.5 rounded-none transition-all cursor-pointer shadow-md"
                 >
                   Save &amp; Start
                 </button>
@@ -911,7 +911,7 @@ export default function DashboardView({
           ) : (
             /* Big Bold Clean Digital Clock matching reference screenshot 01:24:08 */
             <div className="text-center z-10 my-auto py-2">
-              <div className={`text-4xl sm:text-5xl font-sans font-black tracking-tight text-white drop-shadow-2xl ${timerSeconds === 0 ? "-pink- animate-pulse" : ""}`}>
+              <div className={`text-4xl sm:text-5xl font-sans font-black tracking-tight text-white drop-shadow-2xl ${timerSeconds === 0 ? "text-pink-400 animate-pulse" : ""}`}>
                 {formatTimer(timerSeconds)}
               </div>
             </div>
@@ -937,7 +937,7 @@ export default function DashboardView({
             <button
               type="button"
               onClick={handleResetTimer}
-              className="w-12 h-12 rounded-none bg-[#E11D74] hover:bg-[#C01561] active:scale-95 text-white flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none border -pink-/30"
+              className="w-12 h-12 rounded-none bg-[#E11D74] hover:bg-[#C01561] active:scale-95 text-white flex items-center justify-center shadow-2xl transition-all cursor-pointer select-none border border-pink-400/30"
               title="Reset Timer"
             >
               <div className="w-4 h-4 rounded-none bg-white" />

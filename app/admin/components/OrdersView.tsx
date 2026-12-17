@@ -131,7 +131,7 @@ export default function OrdersView({
 
           <button
             onClick={() => alert("Redirecting to create manual SIM order...")}
-            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Plus className="w-4 h-4" />
             <span>Manual Order</span>
@@ -153,7 +153,7 @@ export default function OrdersView({
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-none text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 border ${activeTab === tab.id
-                  ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md -pink-/20"
+                  ? "bg-[#E11D74] text-white border-[#E11D74] shadow-md shadow-pink-600/20"
                   : isDarkMode
                     ? "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
                     : "bg-white text-slate-600 border-slate-200/80 hover:bg-slate-100"
@@ -234,7 +234,7 @@ export default function OrdersView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenBulkWhatsappModal}
-              className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+              className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-5 py-2.5 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Send Bulk WhatsApp Broadcast ({selectedOrderIds.length})</span>
@@ -276,8 +276,8 @@ export default function OrdersView({
                     className={`p-4 rounded-none border shadow-2xs space-y-3 cursor-pointer transition-all ${
                       selectedOrderIds.includes(order.id)
                         ? isDarkMode
-                          ? "bg-slate-800/95 -pink-/70 ring-1 -pink-/50"
-                          : "-pink-/70 -pink- ring-1 -pink-/40"
+                          ? "bg-slate-800/95 border-pink-500/70 ring-1 ring-pink-500/50"
+                          : "bg-pink-50/70 border-pink-300 ring-1 ring-pink-400/40"
                         : isDarkMode
                         ? "bg-[#1F2937] border-slate-800 hover:border-slate-700 text-white"
                         : "bg-white border-slate-200/90 hover:border-slate-300 text-slate-900"
@@ -340,8 +340,8 @@ export default function OrdersView({
                         {/* Red Letter Initial Avatar (like reference image) */}
                         <div className={`w-9 h-9 rounded-none font-black text-xs flex items-center justify-center shrink-0 shadow-2xs ${
                           isDarkMode
-                            ? "-pink-/60 -pink- border -pink-"
-                            : "-pink- text-[#E11D74]"
+                            ? "bg-pink-950/60 text-pink-400 border border-pink-800"
+                            : "bg-pink-100 text-[#E11D74]"
                         }`}>
                           {(order.customerName || "C").charAt(0).toUpperCase()}
                         </div>
@@ -542,7 +542,7 @@ export default function OrdersView({
                       className={`transition-colors group cursor-pointer ${selectedOrderIds.includes(order.id)
                           ? isDarkMode
                             ? "bg-slate-800/80"
-                            : "-pink-/40"
+                            : "bg-pink-50/40"
                           : "hover:bg-slate-50/60"
                         }`}
                       onClick={() => onSelectOrderDetails(order)}
@@ -584,7 +584,7 @@ export default function OrdersView({
 
                       <td className="py-4 px-4 align-middle">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-none -pink- text-[#E11D74] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-9 h-9 rounded-none bg-pink-100 text-[#E11D74] font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
                             {order.customerName.charAt(0)}
                           </div>
                           <div className="min-w-0">
@@ -837,7 +837,7 @@ export default function OrdersView({
                       onClick={() => setCurrentPage(pageNum)}
                       className={`w-8 h-8 rounded-none text-xs font-black transition-all cursor-pointer flex items-center justify-center ${
                         validPage === pageNum
-                          ? "bg-[#E11D74] text-white shadow-md -pink-/20"
+                          ? "bg-[#E11D74] text-white shadow-md shadow-pink-600/20"
                           : isDarkMode
                           ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
                           : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"

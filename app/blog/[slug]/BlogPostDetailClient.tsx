@@ -216,11 +216,11 @@ export default function BlogPostDetailClient({
           
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6 font-sans">
-            <Link href="/" className="-pink- transition-colors">
+            <Link href="/" className="hover:text-pink-600 transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/blog" className="-pink- transition-colors">
+            <Link href="/blog" className="hover:text-pink-600 transition-colors">
               Blog
             </Link>
             <span>/</span>
@@ -248,7 +248,7 @@ export default function BlogPostDetailClient({
                   </Link>
                   <Link
                     href="/blog"
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#E11D74] -pink- border -pink-/60"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#E11D74] bg-pink-50 border border-pink-200/60"
                   >
                     <FileText className="w-4 h-4 text-[#E11D74]" />
                     <span>All Articles</span>
@@ -281,7 +281,7 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-2 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "-pink-/90 text-[#E11D74] font-black border-l-4 border-[#E11D74] shadow-2xs"
+                              ? "bg-pink-50/90 text-[#E11D74] font-black border-l-4 border-[#E11D74] shadow-2xs"
                               : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium border-l-4 border-transparent"
                           }`}
                         >
@@ -294,7 +294,7 @@ export default function BlogPostDetailClient({
               )}
 
               {/* Express Delivery Box */}
-              <div className="p-4 rounded-2xl -pink- border -pink-/80 text-slate-900 space-y-2 shadow-2xs font-sans">
+              <div className="p-4 rounded-2xl bg-pink-50 border border-pink-200/80 text-slate-900 space-y-2 shadow-2xs font-sans">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[#E11D74]">
                   EXPRESS COD SHIPPING
                 </span>
@@ -327,7 +327,7 @@ export default function BlogPostDetailClient({
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                     <span className="text-slate-900 font-bold">{post.author || "Vodafone SIM Desk"}</span>
                     <span>•</span>
-                    <span className="-pink- text-[#E11D74] border -pink-/60 px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase">
+                    <span className="bg-pink-50 text-[#E11D74] border border-pink-200/60 px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase">
                       {post.category}
                     </span>
                     <span>•</span>
@@ -365,7 +365,7 @@ export default function BlogPostDetailClient({
                           onClick={() => scrollToHeading(item.id)}
                           className={`w-full text-left text-xs transition-all rounded-xl py-1.5 px-3 flex items-start gap-2 cursor-pointer ${
                             isActive
-                              ? "-pink-/90 text-[#E11D74] font-black border-l-4 border-[#E11D74]"
+                              ? "bg-pink-50/90 text-[#E11D74] font-black border-l-4 border-[#E11D74]"
                               : "text-slate-700 hover:bg-slate-100/60 font-medium"
                           }`}
                         >
@@ -481,7 +481,7 @@ export default function BlogPostDetailClient({
                   onClick={handleLike}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     isLiked
-                      ? "-pink- text-[#E11D74] border -pink-"
+                      ? "bg-pink-50 text-[#E11D74] border border-pink-200"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -518,7 +518,7 @@ export default function BlogPostDetailClient({
               {/* Order Package Sticky Card */}
               <div className="bg-white text-slate-900 p-6 rounded-3xl space-y-4 shadow-xl border border-slate-200/80 lg:sticky lg:top-28">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E11D74] -pink- px-2.5 py-0.5 rounded-full border -pink-/80">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#E11D74] bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200/80">
                     Official Physical SIM
                   </span>
                 </div>
@@ -550,7 +550,7 @@ export default function BlogPostDetailClient({
 
                 <button
                   onClick={() => openCheckout("Vodafone UK 1 SIM Card", vodafonePrice)}
-                  className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg -pink-/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                  className="w-full bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-black py-3.5 rounded-full transition-all shadow-lg shadow-pink-600/20 flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>Order SIM Card Now</span>

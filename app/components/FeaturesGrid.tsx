@@ -54,7 +54,7 @@ export default function FeaturesGrid() {
             <motion.div
               key={f.title}
               variants={itemVariants}
-              className="group relative overflow-hidden text-center p-6 sm:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/70 -pink-/60 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+              className="group relative overflow-hidden text-center p-6 sm:p-7 rounded-2xl bg-slate-50/80 border border-slate-200/70 hover:border-pink-200/60 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
             >
               {/* Bottom Red Ambient Gradient (Fades in on Hover) */}
               <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#E11D74]/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-b-2xl" />
@@ -63,7 +63,7 @@ export default function FeaturesGrid() {
               <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E11D74]/80 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center rounded-b-2xl" />
 
               <div className="relative z-10">
-                <div className="w-12 h-12 mx-auto mb-4 -pink- rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:bg-[#E11D74] transition-all duration-300 border -pink-">
+                <div className="w-12 h-12 mx-auto mb-4 bg-pink-50 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:bg-[#E11D74] transition-all duration-300 border border-pink-100">
                   <f.icon className="w-6 h-6 text-[#E11D74] group-hover:text-white transition-colors duration-300" />
                 </div>
                 <h3 className="text-base font-extrabold text-[#0F172A] tracking-tight mb-1.5 group-hover:text-[#E11D74] transition-colors">

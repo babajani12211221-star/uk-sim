@@ -55,7 +55,7 @@ export default function ProductsView({
 
         <button
           onClick={onOpenAddProduct}
-          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md -pink-/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
+          className="bg-[#E11D74] hover:bg-[#C01561] text-white text-xs font-extrabold px-6 py-3 rounded-none transition-all shadow-md shadow-pink-600/20 flex items-center gap-2 cursor-pointer uppercase tracking-wider shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add New SIM Package</span>
@@ -159,7 +159,7 @@ export default function ProductsView({
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E11D74] -pink- px-2.5 py-0.5 rounded-none border -pink- inline-block">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#E11D74] bg-pink-50 px-2.5 py-0.5 rounded-none border border-pink-200 inline-block">
                     {prod.category}
                   </span>
                   <h3 className={`text-base font-black mt-1.5 leading-snug ${isDarkMode ? "text-white" : "text-slate-900"}`}>
